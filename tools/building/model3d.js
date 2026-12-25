@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { D, H, COLOR, VC, css, scene, X, Z, box, floors, roomMeshes, roof, label, wayPoints, shortest } from './scene3d.js';
+import { D, H, COLOR, VC, css, scene, sky, sun, M, X, Z, box, floors, roomMeshes, roof, label, wayPoints, shortest } from './scene3d.js';
 const $ = id => document.getElementById(id);
 
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true });
@@ -17,12 +17,16 @@ const state = { floor: 0, net: false, names: !embed, spread: embed }; let route 
 const yOf = i => i * D.STOREY + (state.spread && !state.floor ? i * 9 : 0);
 function show() {
   floors.forEach(({ g, net, names }, i) => { g.visible = !state.floor || i + 1 === state.floor || !!(route && route.floors.has(i + 1)); g.position.y = yOf(i); net.visible = state.net; const open = state.floor || state.spread; names.visible = state.names && !state.net && !route && !!open && (state.floor ? i + 1 === state.floor : true); });
-  roof.visible = !state.floor && !state.spread && !route; roof.position.y = 12;
+  roof.visible = !state.floor && !state.spread && !route; roof.position.y = 12; light();
   document.querySelectorAll('[data-floor]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.floor === state.floor)); for (const k of ['net', 'names', 'spread']) $(k).setAttribute('aria-pressed', state[k]);
   $('spread').disabled = !!state.floor; $('names').disabled = state.net || !!route || (!state.floor && !state.spread); $('legend').innerHTML = state.net ? Object.entries(D.vlans).filter(([, v]) => !state.floor || v[1] === state.floor).map(([k, v]) => `<li><i style="background:${css(VC[k])}"></i>VLAN ${k} ${v[0]}</li>`).join('') : Object.entries({ public: 'Public', clinical: 'Clinics and tests', ward: 'Patient rooms', critical: 'Emergency, ICU, operating', support: 'Stores and services', staff: 'Staff', core: 'Lifts, stairs, toilets' }).map(([k, v]) => `<li><i style="background:${css(COLOR[k])}"></i>${v}</li>`).join('');
   if (route) drawRoute(); if (pick) mark(pick); dirty = true;
 }
-let dirty = true, fly = null; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let dirty = true, fly = null;
+// Dark colours: the same building in the evening, with light in the windows. An open building is lit more, so that the room colours match the list.
+function light() { const n = document.documentElement.dataset.theme === 'dark', open = !roof.visible; scene.background.set(n ? 0x0d1a28 : 0xdfe8ef); scene.fog.color.copy(scene.background); sky.color.set(n ? (open ? 0xe6edf8 : 0xb9cdea) : 0xffffff); sky.groundColor.set(n ? 0x3b4a5a : 0x9fb0a0); sky.intensity = n ? (open ? 1.45 : 0.85) : 1.7; sun.color.set(n ? 0xc3d5ff : 0xfff4e0); sun.intensity = n ? 0.8 : 2.2; M.glass.emissive.set(n ? 0xffc873 : 0); M.glass.emissiveIntensity = 0.75; dirty = true; }
+addEventListener('themechange', light);
+ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const far = () => Math.max(1, 1.75 / camera.aspect);                               // a narrow window needs more distance
 function look(px, py, pz, tx, ty, tz) { const to = { p: new THREE.Vector3(px, py, pz), t: new THREE.Vector3(tx, ty, tz) }; to.p.sub(to.t).multiplyScalar(far()).add(to.t); if (still) { camera.position.copy(to.p); controls.target.copy(to.t); dirty = true; } else fly = { p0: camera.position.clone(), t0: controls.target.clone(), ...to, s: performance.now() }; }
 const home = () => state.floor ? look(-14, 52, 46, 0, (state.floor - 1) * 4, 2) : state.spread ? look(-52, 52, 78, 0, 14, 0) : look(-48, 36, 66, 0, 4, 2);

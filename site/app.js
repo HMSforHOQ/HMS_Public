@@ -257,7 +257,15 @@ $('#viewer-size').onclick = () => full(!vbody.classList.contains('full'));
 $('#viewer-close').onclick = () => viewer.close();
 viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
 viewer.addEventListener('close', () => $('#viewer-img').removeAttribute('src'));
-relayout();
+relayout(); addEventListener('themechange', relayout);
+
+/* A link to a department (as from Exit in the 3D page) stays on it while pictures above still load, until the visitor moves. */
+const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+if (goal && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+  const hold = new ResizeObserver(() => goal.scrollIntoView({ behavior: 'instant' })), free = () => hold.disconnect();
+  hold.observe($('#page')); addEventListener('load', () => { goal.scrollIntoView({ behavior: 'instant' }); setTimeout(free, 3000); });
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, free, { once: true, passive: true }));
+}
 
 /* ---------- Moments: each plays once, when its department comes into view ---------- */
 if (!calm && 'IntersectionObserver' in window) {
