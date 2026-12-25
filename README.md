@@ -2,6 +2,8 @@
 
 **Care. Data. Control.** One hospital, designed from the database up to the building: a desktop application, its MySQL database, the network that carries it, and the building it runs in.
 
+**[Open the 3D hospital model](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/)** in your browser, nothing to install.
+
 ![Dashboard](media/screenshots/dashboard.png)
 
 | | |
@@ -32,9 +34,9 @@ VLANs per department, routing between floors, an access list that protects the d
 ![Network topology](diagrams/network/network_topology.png)
 
 ### Building and 3D model
-Architectural, structural, electrical, mechanical, civil and network sheets: [all 16 sheets (PDF)](diagrams/building/HMS_Building_Drawings.pdf). For the 3D model, download [index.html](diagrams/building/3d/index.html) and open it in a browser; it works without internet, shows the network and finds the shortest way between two rooms.
+Architectural, structural, electrical, mechanical, civil and network sheets: [all 16 sheets (PDF)](diagrams/building/HMS_Building_Drawings.pdf). The [3D model](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/) opens in the browser, shows the network and finds the shortest way between two rooms.
 
-![3D model](media/screenshots/building_3d.jpg)
+[![3D model](media/screenshots/building_3d.jpg)](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/)
 
 ### Analysis and design
 [Use cases](diagrams/analysis/use_case_diagram.png), [data flow](diagrams/analysis/dfd_level1.png), [appointment process](diagrams/analysis/bpmn1_appointment.png), [billing process](diagrams/analysis/bpmn2_dispense_billing.png), [class hierarchy](diagrams/uml/class_hierarchy.png)
