@@ -56,3 +56,5 @@ Demo accounts, settings, tests and project layout are in the [guide](docs/GUIDE.
 ## About this project
 
 HMS began as a university course project in 2026. This version was rebuilt and extended afterwards, with AI assistance (Claude Code).
+
+By **Hashim ALQassab**: [portfolio](https://hoqsyber.github.io/portfolio/), [LinkedIn](https://www.linkedin.com/in/hashimalqassab).
