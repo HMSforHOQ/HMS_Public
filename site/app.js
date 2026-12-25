@@ -2,6 +2,7 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const svg = (tag, attrs = {}, text) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+const icon = (k) => { const s = svg('svg', { class: 'ic', 'aria-hidden': 'true' }); s.append(svg('use', { href: '#i-' + k })); return s; };
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
 
 /* ---------- Floor lines: from each directory row, down the left side, to its department ---------- */
@@ -9,7 +10,7 @@ const links = $$('.directory a');
 $$('[data-line]').forEach((e) => e.style.setProperty('--c', `var(--${e.dataset.line})`));
 function drawLines() {
   const box = $('#lines'), page = $('#page').getBoundingClientRect();
-  box.replaceChildren();
+  box.replaceChildren(); lines = [];
   if (innerWidth <= 900) return;
   const n = links.length, pitch = 11, x0 = 30, lane = (i) => x0 + i * pitch, r = 14;
   const y = links.map((a) => { const b = a.getBoundingClientRect(); return b.top + b.height / 2 - page.top; });
@@ -19,8 +20,9 @@ function drawLines() {
     const x = lane(i), e = ends[i];
     // Gaps where this line passes over lines that already turned off
     for (let j = 0; j < i; j++) box.append(svg('path', { d: `M${x} ${ends[j].y - 9}V${ends[j].y + 9}`, stroke: css('surface'), style: 'stroke-width:12' }));
-    box.append(svg('path', { class: 'line', 'data-line': a.dataset.line, stroke: css(a.dataset.line),
-      d: `M${start} ${y[i]}H${x + r}Q${x} ${y[i]} ${x} ${y[i] + r}V${e.y - r}Q${x} ${e.y} ${x + r} ${e.y}H${e.x}` }));
+    const p = svg('path', { class: 'line', 'data-line': a.dataset.line, stroke: css(a.dataset.line),
+      d: `M${start} ${y[i]}H${x + r}Q${x} ${y[i]} ${x} ${y[i] + r}V${e.y - r}Q${x} ${e.y} ${x + r} ${e.y}H${e.x}` });
+    box.append(p); lines.push({ p, y0: y[i], y1: e.y, side: start - x, len: p.getTotalLength() });
   });
 }
 links.forEach((a) => {
@@ -28,8 +30,20 @@ links.forEach((a) => {
   a.addEventListener('pointerenter', () => pick(true)); a.addEventListener('pointerleave', () => pick(false));
   a.addEventListener('focus', () => pick(true)); a.addEventListener('blur', () => pick(false));
 });
-new ResizeObserver(drawLines).observe($('#page'));
-if (document.fonts) document.fonts.ready.then(drawLines);
+/* The lines grow with the scroll: each one reaches its department as you do. */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lines = [];
+function growLines() {
+  if (calm || !lines.length) return;
+  const reach = innerHeight * .72 - $('#page').getBoundingClientRect().top;
+  for (const l of lines) {
+    const len = reach < l.y0 ? 0 : Math.min(l.side, (reach - l.y0) * 3) + Math.max(0, Math.min(l.y1, reach) - l.y0 - l.side / 3) + Math.max(0, reach - l.y1) * 3;
+    l.p.style.strokeDasharray = len >= l.len ? 'none' : `${Math.max(0, len)} 99999`;
+  }
+}
+const relayout = () => { drawLines(); growLines(); };
+new ResizeObserver(relayout).observe($('#page'));
+if (document.fonts) document.fonts.ready.then(relayout);
 
 /* ---------- Heap, as in HeapPriorityQueue.java ---------- */
 class Heap {
@@ -70,15 +84,15 @@ const times = (n) => n === 1 ? '1 comparison' : `${n} comparisons`;
 $('#triage-form').addEventListener('submit', (e) => {
   e.preventDefault(); if (queue.a.length >= MAX) return;
   const p = newPatient(+$('#level').value); queue.insert(p); drawQueue();
-  say('#triage-msg', `${p.what}, level ${p.level}, joined the queue at place ${[...queue.a].sort(before).indexOf(p) + 1}. The heap needed ${times(queue.steps)}.` + (queue.a.length >= MAX ? ' The drawing is full: call a patient to add another.' : ''));
+  say('#triage-msg', `${p.what}: place ${[...queue.a].sort(before).indexOf(p) + 1} in the queue, ${times(queue.steps)}.` + (queue.a.length >= MAX ? ' Full: call a patient first.' : ''));
 });
 $('#call').addEventListener('click', () => {
   const n = queue.a.length, p = queue.removeMin(); called.push(p); drawQueue();
-  say('#triage-msg', `Now calling: ${p.what}, level ${p.level}. ` + (n > 1 ? `The heap needed ${times(queue.steps)} to be ready for the next call.` : 'The queue is empty. Add a patient to continue.'));
+  say('#triage-msg', `Now calling: ${p.what}. ` + (n > 1 ? `Next one ready after ${times(queue.steps)}.` : 'The queue is empty.'));
 });
-$('#undo').addEventListener('click', () => { const p = called.pop(); queue.insert(p); drawQueue(); say('#triage-msg', `${p.what} is waiting again, in the same place as before.`); });
-[3, 4, 2, 5, 3, 4, 2, 3].forEach((l) => queue.insert(newPatient(l)));
-drawQueue(); say('#triage-msg', 'Eight patients are waiting. Add one with level 1 and see where it goes.');
+$('#undo').addEventListener('click', () => { const p = called.pop(); queue.insert(p); drawQueue(); say('#triage-msg', `${p.what} is back in the same place.`); });
+const FIRST = [3, 4, 2, 5, 3, 4, 2, 3], hello = () => say('#triage-msg', 'Add a level 1 patient and watch.');
+FIRST.forEach((l) => queue.insert(newPatient(l))); drawQueue(); hello();
 
 /* ---------- Shortest way ---------- */
 const PLACES = { 'Elevator F3': [330, 70], 'C-301': [470, 70], 'C-302': [580, 70], 'C-303': [690, 70], 'C-304': [800, 70], 'Stairs F3': [905, 70],
@@ -110,7 +124,7 @@ function route() {
   const a = $('#from').value, b = $('#to').value, r = shortest(a, b);
   routePath.setAttribute('d', 'M' + r.way.map((p) => PLACES[p]).join('L'));
   $$('.place', map).forEach((g) => { const p = g.dataset.p; g.setAttribute('class', 'place' + (p === a || p === b ? ' end' : r.way.includes(p) ? ' in' : '')); });
-  say('#route-msg', a === b ? 'You are already there. Choose another room.' : `${r.metres} metres: ${r.way.join(', ')}.`);
+  say('#route-msg', a === b ? 'You are here' : `${r.metres} metres`);
 }
 $('#from').value = 'Emergency'; $('#to').value = 'C-304';
 $('#from').onchange = $('#to').onchange = route;
@@ -120,38 +134,40 @@ route();
 /* ---------- Benchmark (microseconds for 1,000 operations) ---------- */
 const SIZES = [1000, 2000, 4000, 8000, 16000, 32000];
 const BENCH = [
-  ['Call the most urgent patient', 'Heap', [1811.1, 3842.3, 7175.6, 16401.7, 33144.7, 85755.1], [227.3, 248.1, 378.1, 362.7, 429.3, 439.2]],
-  ['Next appointment of a doctor', 'AVL tree', [4076.8, 9405.7, 19229.6, 39314.2, 91633.2, 195312.1], [149.5, 165.6, 283.8, 250.9, 245.1, 225.6]],
-  ['Find a record by its key', 'Hash table', [472.5, 1043.2, 1858, 3740.5, 12023.5, 45879.6], [65.3, 67.8, 63.8, 66.3, 68.9, 41.6]],
-  ['Find names while typing', 'Trie', [3800.6, 8090.3, 19726.1, 72509.1, 177271.6, 264856.6], [1514.1, 915, 928.4, 1014.4, 1037.2, 780.7]]];
+  ['Most urgent patient', 'pulse', 'Heap', [1811.1, 3842.3, 7175.6, 16401.7, 33144.7, 85755.1], [227.3, 248.1, 378.1, 362.7, 429.3, 439.2]],
+  ['Next appointment', 'calendar', 'AVL tree', [4076.8, 9405.7, 19229.6, 39314.2, 91633.2, 195312.1], [149.5, 165.6, 283.8, 250.9, 245.1, 225.6]],
+  ['Find a record', 'key', 'Hash table', [472.5, 1043.2, 1858, 3740.5, 12023.5, 45879.6], [65.3, 67.8, 63.8, 66.3, 68.9, 41.6]],
+  ['Search by name', 'search', 'Trie', [3800.6, 8090.3, 19726.1, 72509.1, 177271.6, 264856.6], [1514.1, 915, 928.4, 1014.4, 1037.2, 780.7]]];
 const ms = (us) => (us / 1000).toFixed(us < 10000 ? 2 : 1) + ' ms';
-const rows = BENCH.map(([task, name, list, own]) => {
+const rows = BENCH.map(([task, pic, name, list, own]) => {
   const l = el('i'), s = el('i', { className: 's' }), lt = el('span'), st = el('span'), x = el('span', { className: 'x' });
   const m = el('div', { className: 'meter' }, el('span', { textContent: 'List' }), el('div', {}, l, lt), el('span', { textContent: name }), el('div', {}, s, st, x));
-  $('#bench').append(el('div', { className: 'test' }, el('h3', { textContent: task }), m));
-  return (i) => { const w = (v) => `calc((100% - 80px) * ${v / list[5]})`; l.style.width = w(list[i]); s.style.width = w(own[i]); lt.textContent = ms(list[i]); st.textContent = ms(own[i]); const f = list[i] / own[i]; x.textContent = `${f < 10 ? f.toFixed(1) : Math.round(f).toLocaleString('en')} times faster`; };
+  $('#bench').append(el('div', { className: 'test' }, el('h3', {}, icon(pic), task), m));
+  return (i) => { const w = (v) => `calc((100% - 80px) * ${v / list[5]})`; l.style.width = w(list[i]); s.style.width = w(own[i]); lt.textContent = ms(list[i]); st.textContent = ms(own[i]); const f = list[i] / own[i]; x.textContent = `${f < 10 ? f.toFixed(1) : Math.round(f).toLocaleString('en')}\u00d7 faster`; };
 });
 const showSize = () => { const i = +$('#size').value, t = SIZES[i].toLocaleString('en'); $('#size-out').textContent = t; $('#size').setAttribute('aria-valuetext', t + ' records'); rows.forEach((f) => f(i)); };
 $('#size').addEventListener('input', showSize); showSize();
 
 /* ---------- Screens by role (from Screen.java) ---------- */
 const ROLES = { Receptionist: 'dashboard reception billing directory profile', Doctor: 'dashboard triage doctor directory profile', Nurse: 'dashboard triage nurse directory profile', Pharmacist: 'dashboard pharmacy profile', 'Lab technician': 'dashboard lab profile', Administrator: 'dashboard reception triage nurse lab pharmacy billing directory queries admin profile' };
-const SCREENS = { dashboard: ['Dashboard', 'The day at a glance: appointments, rooms and items that need attention.'], reception: ['Reception', 'Register patients and book appointments. The next free time of a doctor is suggested.'], triage: ['Emergency Triage', 'The heap from the Emergency department above, in daily use.'], doctor: ['My Patients', 'A doctor sees their own patients, writes notes and prescribes.'], nurse: ['Wards & Rooms', 'Free and occupied rooms by floor, and the shortest way to each.'], lab: ['Laboratory', 'Test requests and their results.'], pharmacy: ['Pharmacy', 'Stock, and prescriptions that wait to be dispensed.'], billing: ['Billing', 'Invoices, payments and what is still open.'], directory: ['Staff Directory', 'Who works here and how to reach them.'], queries: ['Reports & SQL', 'Ready reports with the SQL behind them.'], admin: ['Administration', 'Accounts, backups, the audit log and the security monitor.'], profile: ['My Profile', 'Change the password and turn on two-step sign-in.'] };
+const SCREENS = { dashboard: ['Dashboard', 'The day at a glance'], reception: ['Reception', 'Register patients and book appointments'], triage: ['Emergency Triage', 'The queue from Emergency, in daily use'], doctor: ['My Patients', 'Notes and prescriptions'], nurse: ['Wards & Rooms', 'Free rooms, and the way to each'], lab: ['Laboratory', 'Test requests and results'], pharmacy: ['Pharmacy', 'Stock and prescriptions'], billing: ['Billing', 'Invoices and payments'], directory: ['Staff Directory', 'Who works here'], queries: ['Reports & SQL', 'Ready reports with their SQL'], admin: ['Administration', 'Accounts, backups and audit log'], profile: ['My Profile', 'Password and two-step sign-in'] };
+const SCREEN_ICON = { dashboard: 'grid', reception: 'calendar', triage: 'pulse', doctor: 'steth', nurse: 'bed', lab: 'flask', pharmacy: 'pill', billing: 'receipt', directory: 'users', queries: 'db', admin: 'sliders', profile: 'user' };
+const ROLE_ICON = { Receptionist: 'headset', Doctor: 'steth', Nurse: 'cross', Pharmacist: 'pill', 'Lab technician': 'flask', Administrator: 'sliders' };
 const pressed = (group, b) => $$('button', group).forEach((x) => x.setAttribute('aria-pressed', x === b));
 let role = 'Nurse';
 function openScreen(k) {
   $('#shot').src = `media/screenshots/${k}.png`; $('#shot').alt = `${SCREENS[k][0]} screen`; $('#shot-cap').textContent = SCREENS[k][1]; $('#shot-btn').dataset.full = `media/screenshots/${k}.png`;
   pressed($('#screens'), $(`#screens [data-k=${k}]`));
 }
-for (const k in SCREENS) $('#screens').append(el('li', {}, Object.assign(el('button', { type: 'button', textContent: SCREENS[k][0], onclick: () => openScreen(k) }))));
+for (const k in SCREENS) $('#screens').append(el('li', {}, el('button', { type: 'button', onclick: () => openScreen(k) }, icon(SCREEN_ICON[k]), SCREENS[k][0])));
 $$('#screens button').forEach((b, i) => { b.dataset.k = Object.keys(SCREENS)[i]; });
 function setRole(r) {
   role = r; const ok = ROLES[r].split(' ');
-  $$('#screens button').forEach((b) => { b.disabled = !ok.includes(b.dataset.k); b.title = b.disabled ? `Closed for this role: ${r}` : ''; });
+  $$('#screens button').forEach((b) => { b.disabled = !ok.includes(b.dataset.k); b.title = b.disabled ? `Closed for this role: ${r}` : ''; $('.shut', b)?.remove(); if (b.disabled) { const s = icon('lock'); s.classList.add('shut'); b.append(s); } });
   $$('#roles button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === r));
   openScreen(ok[1]);
 }
-for (const r in ROLES) $('#roles').append(el('button', { type: 'button', textContent: r, onclick: () => setRole(r) }));
+for (const r in ROLES) $('#roles').append(el('button', { type: 'button', onclick: () => setRole(r) }, icon(ROLE_ICON[r]), r));
 setRole(role);
 
 /* ---------- Network ---------- */
@@ -159,11 +175,12 @@ const HOSTS = { 'Recep-PC1': [1, 10], 'Pharm-PC': [1, 20], 'Clinic-PC1': [1, 30]
 const LAP = { 'Doctor-Tab1': 'LAP2', 'Nurse-LT': 'LAP6', 'Surgeon-Tab': 'LAP9' };
 for (const h in HOSTS) $('#host').append(new Option(`${h}, floor ${HOSTS[h][0]}`, h));
 const TASKS = {
-  db3306: { dev: 'HMS-DB', floor: 1, vlan: 70, ok: 'Connected. The access list lets hospital addresses reach MySQL on port 3306.' },
-  db80: { dev: 'HMS-DB', floor: 1, vlan: 70, stop: true, ok: 'Blocked at router R1. The access list allows only MySQL and ping to this server.' },
-  dbping: { dev: 'HMS-DB', floor: 1, vlan: 70, ok: 'The server replies. Ping is allowed, so faults are easy to find.' },
+  db3306: { dev: 'HMS-DB', floor: 1, vlan: 70, ok: 'Connected.' },
+  db80: { dev: 'HMS-DB', floor: 1, vlan: 70, stop: true, ok: 'Blocked at router R1.' },
+  dbping: { dev: 'HMS-DB', floor: 1, vlan: 70, ok: 'The server replies.' },
   prn: { dev: 'Lab-PRN', floor: 2, vlan: 40, ok: 'The printer replies.' },
-  net: { dev: 'Internet', floor: 0, ok: 'The address replies. Router R4 replaces the private address with the one public address of the hospital.' } };
+  net: { dev: 'Internet', floor: 0, ok: 'The address replies through router R4.' } };
+const devIcon = (n, s) => s === 'Router' ? 'router' : s === 'Switch' ? 'switch' : s === 'Access point' ? 'wifi' : n === 'HMS-DB' ? 'db' : n === 'Lab-PRN' ? 'printer' : n === 'Internet' ? 'globe' : 'monitor';
 function trace() {
   const h = $('#host').value, [f, vlan] = HOSTS[h], t = TASKS[$('#task').value], hops = [[h, `VLAN ${vlan}`]];
   if (LAP[h]) hops.push([LAP[h], 'Access point', 'Wi-Fi']);
@@ -176,62 +193,113 @@ function trace() {
     if (!t.floor) add(4, 'OSPF'); else hops.push(['S' + end, 'Switch']);
   }
   if (t.stop) { hops.pop(); hops.push([t.dev, 'Not reached', '', 'stop cut']); } else hops.push([t.dev, t.vlan ? `VLAN ${t.vlan}` : '203.0.113.1']);
-  $('#hops').replaceChildren(...hops.map(([n, s, via, c], i) => { const li = el('li', { className: c || '' }); if (i) li.append(el('span', { className: 'link' }, ...(via ? [el('span', { textContent: via })] : []))); li.append(el('span', { className: 'dev' }, n, el('small', { textContent: s }))); return li; }));
-  say('#net-msg', t.ok + (same ? ' Both are in the same network, so no router is needed.' : t.stop ? '' : ` The packet passes ${routers} router${routers > 1 ? 's' : ''}.`));
+  $('#hops').replaceChildren(...hops.map(([n, s, via, c], i) => { const li = el('li', { className: c || '' }); li.style.setProperty('--i', i); if (i) li.append(el('span', { className: 'link' }, ...(via ? [el('span', { textContent: via })] : []))); li.append(el('span', { className: 'dev' }, icon(devIcon(n, s)), n, el('small', { textContent: s }))); return li; }));
+  say('#net-msg', t.ok + (same ? ' Same network, no router needed.' : t.stop ? '' : ` ${routers} router${routers > 1 ? 's' : ''} on the way.`));
+  $('#net-msg').prepend(icon(t.stop ? 'x' : 'check')); $('#net-msg').classList.toggle('no', !!t.stop);
 }
 $('#host').value = 'Admin-PC'; $('#host').onchange = $('#task').onchange = trace; trace();
 
 /* ---------- Security findings (short form of SECURITY_REVIEW.md) ---------- */
 const OPEN = [
-  ['High', 'Roles are checked in the program, not in the database', 'Needs a server between the program and the database.'],
-  ['High', 'The limited database account is ready but not switched on', 'The database administrator runs one script.'],
-  ['Medium', 'Two-step keys are encrypted only where a secret key is set', 'Whoever installs HMS sets the key.'],
-  ['Medium', 'A database administrator can still remove the audit protection', 'Needs a copy of the log on a second system.'],
-  ['Low', 'The check for common passwords uses a short list', 'Add a published list.']];
+  ['High', 'users', 'Roles', 'Roles are checked in the program, not in the database.', 'Needs a server between the two.'],
+  ['High', 'db', 'Database account', 'The limited account is ready but not switched on.', 'The administrator runs one script.'],
+  ['Medium', 'key', 'Two-step keys', 'Encrypted only where a secret key is set.', 'Whoever installs HMS sets it.'],
+  ['Medium', 'list', 'Audit log', 'A database administrator can remove its protection.', 'Needs a copy on a second system.'],
+  ['Low', 'lock', 'Common passwords', 'The check uses a short list.', 'Add a published list.']];
 const FIXED = [
-  ['High', 'Demo accounts kept known passwords', 'The first sign-in now asks for a new password.'],
-  ['High', 'The certificate of the database server was not checked', 'A server on another computer must prove its identity.'],
-  ['High', 'A stored program could run when an attachment was opened', 'Only pictures, sounds and PDF, checked by content.'],
-  ['High', 'Backups were readable by anyone', 'Encrypted with AES-256-GCM. Changed files are refused.'],
-  ['Medium', 'Password hashing used 120,000 rounds', '600,000 rounds, and older hashes are renewed at sign-in.'],
-  ['Medium', 'Two-step keys were stored as plain text', 'Encrypted with a key kept outside the database.'],
-  ['Medium', 'The audit log could be changed', 'Changing and deleting entries is refused.'],
-  ['Medium', 'HTML in medical notes was not cleaned', 'Only basic formatting is kept.'],
-  ['Medium', 'Common passwords were accepted', 'Common words with numbers and the own username are refused.'],
-  ['Medium', 'No limit on password attempts in My Profile', 'The same limit as the sign-in screen.'],
-  ['Medium', 'Names from the database could be drawn as HTML', 'Shown as plain text.'],
-  ['Low', 'Messages revealed which usernames exist', 'One message for every failed sign-in.'],
-  ['Low', 'A locked account stayed locked until an administrator opened it', 'The lock ends after 15 minutes.'],
-  ['Low', 'Database errors were shown to the user', 'A general message. Details go to a log file.'],
-  ['Low', 'A failed audit entry went unnoticed', 'Sign-in, exports and backups stop when they cannot be logged.']];
+  ['High', 'user', 'Demo accounts', 'They kept known passwords.', 'The first sign-in asks for a new one.'],
+  ['High', 'server', 'Server identity', 'The database certificate was not checked.', 'A server on another computer must prove its identity.'],
+  ['High', 'clip', 'Attachments', 'A stored program could run when opened.', 'Only pictures, sounds and PDF, checked by content.'],
+  ['High', 'file', 'Backups', 'Anyone could read them.', 'Encrypted with AES-256-GCM. Changed files are refused.'],
+  ['Medium', 'lock', 'Password hashing', 'Used 120,000 rounds.', 'Now 600,000, and older hashes are renewed at sign-in.'],
+  ['Medium', 'key', 'Two-step keys', 'Stored as plain text.', 'Encrypted with a key kept outside the database.'],
+  ['Medium', 'list', 'Audit log', 'Entries could be changed.', 'Changing and deleting are refused.'],
+  ['Medium', 'code', 'Medical notes', 'HTML was not cleaned.', 'Only basic formatting is kept.'],
+  ['Medium', 'x', 'Common passwords', 'They were accepted.', 'Common words with numbers and the own username are refused.'],
+  ['Medium', 'undo', 'Password attempts', 'No limit in My Profile.', 'The same limit as the sign-in screen.'],
+  ['Medium', 'users', 'Names', 'Could be drawn as HTML.', 'Shown as plain text.'],
+  ['Low', 'search', 'Usernames', 'Messages revealed which ones exist.', 'One message for every failed sign-in.'],
+  ['Low', 'unlock', 'Locked accounts', 'Stayed locked until an administrator opened them.', 'The lock ends after 15 minutes.'],
+  ['Low', 'db', 'Database errors', 'Were shown to the user.', 'A general message. Details go to a log file.'],
+  ['Low', 'bell', 'Failed audit entries', 'Went unnoticed.', 'Sign-in, exports and backups stop when they cannot be logged.']];
 function findings(list, b) {
-  pressed($('#sec-filter'), b);
-  $('#findings').replaceChildren(...list.map(([s, what, fix]) => el('div', { className: 'finding' }, el('span', { className: 'sev ' + s, textContent: s }), el('strong', { textContent: what }), el('p', { textContent: fix }))));
-  say('#sec-count', `${list.length} points shown`);
+  pressed($('#sec-filter'), b); let i = 0;
+  $('#findings').replaceChildren(...['High', 'Medium', 'Low'].map((s) => el('div', { className: 'group' }, el('span', { className: 'sev ' + s, textContent: s }), el('div', { className: 'points' }, ...list.filter((p) => p[0] === s).map((p) => {
+    const c = el('button', { type: 'button', className: 'finding', onclick: () => pickPoint(p, c, list) }, icon(p[1]), p[2]); c.style.setProperty('--i', i++); return c; })))));
+  pickPoint(list[0], $('.finding'), list);
 }
-[[`Still open (${OPEN.length})`, OPEN], [`Fixed (${FIXED.length})`, FIXED]].forEach(([t, l]) => { const b = el('button', { type: 'button', textContent: t }); b.onclick = () => findings(l, b); $('#sec-filter').append(b); });
-findings(FIXED, $('#sec-filter').lastChild);
+function pickPoint(p, b, list) { pressed($('#findings'), b); $('#sec-msg').replaceChildren(p[3] + ' ', el('span', {}, icon(list === FIXED ? 'check' : 'unlock'), p[4])); }
+[['Fixed', 'check', FIXED], ['Still open', 'unlock', OPEN]].forEach(([t, k, l]) => { const b = el('button', { type: 'button' }, icon(k), `${t} (${l.length})`); b.onclick = () => findings(l, b); $('#sec-filter').append(b); });
+findings(FIXED, $('#sec-filter').firstChild);
 
 /* ---------- Building ---------- */
-$('#load3d').onclick = () => { const f = el('iframe', { src: 'diagrams/building/3d/', title: 'Interactive 3D model of the hospital' }); $('#model').replaceChildren(f); f.focus(); };
+// The model starts by itself shortly before it comes into view. The picture stays until it is ready.
+const start3d = () => { const f = el('iframe', { src: 'diagrams/building/3d/?embed', title: 'Interactive 3D model of the hospital' }); f.onload = () => $('#model img')?.remove(); $('#model').append(f); };
+if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); start3d(); } }, { rootMargin: '700px 0px' }).observe($('#building')); else start3d();
 const SHEETS = { Architectural: ['architectural', { 'Floor 1': 'A-01_floor_1_plan', 'Floor 2': 'A-02_floor_2_plan', 'Floor 3': 'A-03_floor_3_plan', 'Elevation and section': 'A-04_south_elevation_and_section' }],
   Structural: ['structural', { Foundations: 'S-01_foundation_plan', 'Floor framing': 'S-02_floor_framing_floors_2_3_and_roof' }],
   Electrical: ['electrical', { 'Floor 1': 'E-01_floor_1_lighting_and_power', 'Floor 2': 'E-02_floor_2_lighting_and_power', 'Floor 3': 'E-03_floor_3_lighting_and_power' }],
   Mechanical: ['mechanical', { 'Floor 1': 'M-01_floor_1_air_conditioning_water_and_gases', 'Floor 2': 'M-02_floor_2_air_conditioning_water_and_gases', 'Floor 3': 'M-03_floor_3_air_conditioning_water_and_gases' }],
   Civil: ['civil', { 'Site, levels and drainage': 'C-01_site_plan_levels_and_drainage' }],
   Network: ['network', { 'Floor 1': 'N-01_floor_1_network_plan', 'Floor 2': 'N-02_floor_2_network_plan', 'Floor 3': 'N-03_floor_3_network_plan' }] };
+const SHEET_ICON = { Architectural: 'plan', Structural: 'columns', Electrical: 'bolt', Mechanical: 'wind', Civil: 'hill', Network: 'net' };
 const opener = (text, src, title) => el('button', { type: 'button', className: 'linkish', textContent: text, ariaLabel: title, onclick: () => view(src, title) });
-for (const g in SHEETS) { const [dir, s] = SHEETS[g]; $('#sheets').append(el('div', { className: 'group' }, el('b', { textContent: g }), el('div', {}, ...Object.keys(s).map((t) => opener(t, `diagrams/building/${dir}/${s[t]}.svg`, `${g}: ${t}`))))); }
+for (const g in SHEETS) { const [dir, s] = SHEETS[g]; $('#sheets').append(el('div', { className: 'group' }, el('b', {}, icon(SHEET_ICON[g]), g), el('div', {}, ...Object.keys(s).map((t) => opener(t, `diagrams/building/${dir}/${s[t]}.svg`, `${g}: ${t}`))))); }
 
 /* ---------- Diagrams and viewer ---------- */
 [['Use cases', 'analysis/use_case_diagram'], ['Context', 'analysis/context_diagram'], ['Data flow', 'analysis/dfd_level1'], ['Booking process', 'analysis/bpmn1_appointment'], ['Billing process', 'analysis/bpmn2_dispense_billing'], ['Classes', 'uml/class_hierarchy']]
   .forEach(([t, f]) => $('#diagrams').append(el('li', {}, opener(t, `diagrams/${f}.png`, t))));
 const viewer = $('#viewer'), vbody = $('.viewer-body');
 function view(src, title) { $('#viewer-img').src = src; $('#viewer-img').alt = title; $('#viewer-title').textContent = title; full(false); viewer.showModal(); }
-function full(on) { vbody.classList.toggle('full', on); $('#viewer-size').textContent = on ? 'Fit to window' : 'Enlarge'; }
+function full(on) { vbody.classList.toggle('full', on); $('#viewer-size span').textContent = on ? 'Fit to window' : 'Enlarge'; }
 $$('.zoom').forEach((b) => b.addEventListener('click', () => view(b.dataset.full, $('img', b).alt)));
 $('#viewer-size').onclick = () => full(!vbody.classList.contains('full'));
 $('#viewer-close').onclick = () => viewer.close();
 viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
 viewer.addEventListener('close', () => $('#viewer-img').removeAttribute('src'));
-drawLines();
+relayout();
+
+/* ---------- Moments: each plays once, when its department comes into view ---------- */
+if (!calm && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('moving');
+  const once = (target, share, fn) => new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); fn(); } }, { threshold: share }).observe(target);
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  $$('main section > h2').forEach((h) => new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); h.classList.add('arrived'); } }, { rootMargin: '0px 0px -26% 0px' }).observe(h.parentElement.querySelector('.lead')));
+
+  // Emergency: the patients arrive one after the other. Any button ends the scene.
+  let touched = false; $('.triage-side').addEventListener('pointerdown', () => { touched = true; }, { capture: true }); $('.triage-side').addEventListener('keydown', () => { touched = true; }, { capture: true });
+  const arriving = queue.a.slice().sort((p, q) => p.id - q.id); let left = arriving.slice();
+  const finish = () => { left.splice(0).forEach((p) => queue.insert(p)); drawQueue(); hello(); };
+  queue.a.length = 0; drawQueue(); say('#triage-msg', 'Patients are arriving.');
+  ['pointerdown', 'keydown'].forEach((t) => $('.triage-side').addEventListener(t, () => { if (left.length) finish(); }));
+  once($('#heap'), .35, async () => { while (left.length) { queue.insert(left.shift()); drawQueue(); await wait(300); } if (!touched) hello(); });
+
+  // Corridors: the way is drawn from start to end.
+  const draw = () => { const n = routePath.getTotalLength(); routePath.animate([{ strokeDasharray: `0 ${n + 20}` }, { strokeDasharray: `${n} ${n + 20}` }], { duration: Math.min(1800, 500 + n * 1.6), easing: 'ease-in-out' }); };
+  routePath.style.visibility = 'hidden';
+  once(map, .5, () => { routePath.style.visibility = ''; draw(); new MutationObserver(draw).observe(routePath, { attributes: true, attributeFilter: ['d'] }); });
+
+  // Laboratory: records are added until the visitor takes the slider.
+  const slider = $('#size'); let mine = false; ['pointerdown', 'keydown'].forEach((t) => slider.addEventListener(t, () => { mine = true; }));
+  slider.value = 0; showSize();
+  once($('#bench'), .4, async () => { for (let i = 1; i <= 5 && !mine; i++) { await wait(520); if (!mine) { slider.value = i; showSize(); } } });
+
+  // Server room and security: play again on every change, first when seen.
+  $('#hops').replaceChildren(); once($('#net-form'), 1, trace);
+  $('#findings').style.minHeight = $('#findings').offsetHeight + 'px'; $('#findings').replaceChildren(); once($('#sec-filter'), 1, () => { findings(FIXED, $('#sec-filter').firstChild); $('#findings').style.minHeight = ''; });
+
+  // Tied to the scroll: the application stands up from the desk, and the model opens to full width.
+  const app = $('.app'), model = $('#model'); app.classList.add('tilt'); model.classList.add('open-up');
+  const part = (e, from, to) => { const y = e.getBoundingClientRect().top / innerHeight; return Math.min(1, Math.max(0, (from - y) / (from - to))); };
+  let y = -1;
+  const onScroll = () => {
+    if (scrollY !== y) {
+      y = scrollY; growLines();
+      const a = 1 - part(app.parentElement.querySelector('.roles'), .95, .35), m = 1 - part(model.previousElementSibling, .9, .2);
+      app.style.transform = a ? `perspective(1400px) rotateX(${a * 38}deg) scale(${1 - a * .1})` : '';
+      model.style.clipPath = m ? `inset(${m * 16}% ${m * 24}% round 6px)` : '';
+    }
+    requestAnimationFrame(onScroll);
+  };
+  onScroll();
+}
