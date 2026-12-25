@@ -102,7 +102,7 @@ const label = (g, m, extra, z = 2.1) => {
 for (const f of B.floors) {
   const g = sheet(`A-0${f.n}`, `${f.name} plan`, 250, 'architectural');
   grid(g); plan(g, f); for (const m of f.rooms) label(g, m, [B.area(m).toFixed(1) + ' m²']);
-  for (const m of f.rooms.filter(k => k.kind === 'corridor' && /North|South/.test(k.name))) g.mtext(m.name + ' - 2.60 m wide', 43, (m.y0 + m.y1) / 2 - 0.2, 2, { c: MUTED });
+  for (const m of f.rooms.filter(k => k.kind === 'corridor' && /North|South/.test(k.name))) g.mtext(`${m.name} - ${(m.y1 - m.y0 - B.WALL).toFixed(2)} m clear`, 43, (m.y0 + m.y1) / 2 - 0.2, 2, { c: MUTED });
   if (f.n === 1) { g.mtext('MAIN ENTRANCE', 3.5, -1.8, 2.4, { b: 1, c: DEEP }); g.mtext('AMBULANCE', 52.5, -1.8, 2.4, { b: 1, c: RED }); }
   g.h(`${f.name}: ${f.use}`, 14, 176);
   const rows = numbered(f).map(m => [m.id, m.name, B.area(m).toFixed(1), m.db ? `${m.db}, ${m.beds || 1} ${m.or ? 'table' : m.beds > 1 ? 'beds' : 'bed'}` : KIND[m.kind]]);
@@ -111,30 +111,34 @@ for (const f of B.floors) {
   g.h('Colours', 244, 183); Object.keys(KIND).forEach((k, i) => g.rect(244, 187 + i * 6, 7, 4, FILL[k]).text(KIND[k], 253, 190.2 + i * 6, 2.4));
   g.scalebar(244, 236).north(330, 192);
   const total = f.rooms.reduce((s, m) => s + (m.garden ? 0 : B.area(m)), 0);
-  g.notes(244, 250, [`Indoor area ${total.toFixed(0)} m². Courtyard ${B.area(B.courtyard).toFixed(0)} m².`, 'Outside walls 0.30 m, inside walls 0.20 m, storey 4.00 m.', 'Room numbers and bed counts are the ones in the HMS database.', 'Door positions follow the distances of the HMS hospital map.']);
+  g.notes(244, 250, [`Indoor area ${total.toFixed(0)} m². Courtyard ${B.area(B.courtyard).toFixed(0)} m².`, `Outside walls 0.30 m, inside walls 0.20 m, storey ${B.STOREY.toFixed(2)} m.`, 'Room numbers and bed counts are the ones in the HMS database.', ...(f.n === 2 ? ['B-203 and B-204 are two bays of 3 beds each. The isolation room is not in the database.'] : []), 'Door positions follow the distances of the HMS hospital map.']);
 }
 { // section and elevation
-  const g = sheet('A-04', 'South elevation and section', 0, 'architectural'); g.k = 4; const H = 3 * B.STOREY;
+  const g = sheet('A-04', 'South elevation and section', 0, 'architectural'); g.k = 4; const F = B.STOREY, H = 3 * F;
   const base = 110, ex = x => 38 + x * 4, ey = z => base - z * 4;
-  g.h('South elevation, 1:250', 14, 24); g.rect(ex(0), ey(H + 1), 280, (H + 1) * 4, '#F7F8FA', NAVY, 0.35); g.line(14, base, 338, base, NAVY, 0.7);
-  for (let i = 0; i <= 3; i++) g.line(ex(0) - 14, ey(i * 4), ex(70), ey(i * 4), MUTED, 0.13, '2 1').text(`+${(i * 4).toFixed(2)}`, ex(0) - 23, ey(i * 4) - 0.8, 2.3);
-  B.floors.forEach((f, i) => { for (const w of B.windows(f)) if (w.h && w.y === 0) { g.rect(ex(w.x - w.w / 2), ey(i * 4 + 2.8), w.w * 4, 1.9 * 4, '#DCE9FB', BLUE, 0.2); for (let k = 0; k < 3; k++) g.line(ex(w.x - w.w / 2) - 1, ey(i * 4 + 2.95) - k * 0.001, ex(w.x + w.w / 2) + 1, ey(i * 4 + 2.95), NAVY, 0.6); } });
-  g.rect(ex(2.3), ey(2.8), 9.6, 11.2, '#CFF3EB', NAVY, 0.25).rect(ex(0.5), ey(3.3), 24, 1.6, TEAL, NAVY).text('HOSPITAL', ex(35), ey(12.2), 3.2, { a: 'middle', b: 1, c: DEEP }).text('Main entrance', ex(3.5), base + 4, 2.3, { a: 'middle' });
+  g.h('South elevation, 1:250', 14, 24); for (const [, x0, , x1, , h] of B.roofUnits) if (h > 1.1) g.rect(ex(x0), ey(H + h), (x1 - x0) * 4, h * 4, '#E3E8EE', NAVY, 0.2); g.rect(ex(0), ey(H + 1.1), 280, (H + 1.1) * 4, '#F7F8FA', NAVY, 0.35); g.line(14, base, 338, base, NAVY, 0.7);
+  for (let i = 0; i <= 3; i++) g.line(ex(0) - 14, ey(i * F), ex(70), ey(i * F), MUTED, 0.13, '2 1').text(`+${(i * F).toFixed(2)}`, ex(0) - 23, ey(i * F) - 0.8, 2.3);
+  B.floors.forEach((f, i) => { for (const w of B.windows(f)) if (w.h && w.y === 0) { g.rect(ex(w.x - w.w / 2), ey(i * F + 2.8), w.w * 4, 1.9 * 4, '#DCE9FB', BLUE, 0.2); for (let k = 0; k < 3; k++) g.line(ex(w.x - w.w / 2) - 1, ey(i * F + 2.95) - k * 0.001, ex(w.x + w.w / 2) + 1, ey(i * F + 2.95), NAVY, 0.6); } });
+  g.rect(ex(2.3), ey(2.8), 9.6, 11.2, '#CFF3EB', NAVY, 0.25).rect(ex(0.5), ey(3.3), 24, 1.6, TEAL, NAVY).text('HOSPITAL', ex(35), ey(H + 0.2), 3.2, { a: 'middle', b: 1, c: DEEP }).text('Main entrance', ex(3.5), base + 4, 2.3, { a: 'middle' });
   g.rect(ex(51.3), ey(2.8), 9.6, 11.2, '#FBDCDC', NAVY, 0.25).rect(ex(48), ey(3.5), 36, 1.6, RED, NAVY).text('EMERGENCY', ex(52.5), ey(3.17), 1.7, { a: 'middle', b: 1, c: '#fff' }).text('Ambulance entrance', ex(52.5), base + 4, 2.3, { a: 'middle' });
   const k = 6, b2 = 236, sx = y => 80 + y * k, sy = z => b2 - z * k;
   g.h('Section A-A through the courtyard at grid 7, looking west, 1:167', 14, 134); g.line(30, b2, 300, b2, NAVY, 0.7);
-  const cut = [[0, 6.7], [6.7, 9.3], [17.7, 20.3], [20.3, 27]];
+  // behind the courtyard: its west wall, with the stair and lift heads on the roof
+  for (const [t, , y0, , y1, h] of B.roofUnits) if (/head/.test(t)) g.rect(sx(y0), sy(H + h), (y1 - y0) * k, h * k, '#EEF1F4', MUTED, 0.2); g.rect(sx(B.GY[2]), sy(H), (B.GY[3] - B.GY[2]) * k, H * k, '#F7F8FA', MUTED, 0.2);
+  for (const y of [0, B.GY[2] - 0.2, B.GY[3], B.D - 0.2]) g.rect(sx(y), sy(H + 1.1), 0.2 * k, 1.1 * k, '#C9D0D8', NAVY, 0.2);
+  const cut = [0, 1, 3, 4].map(i => [B.GY[i], B.GY[i + 1]]);
   for (let i = 0; i < 3; i++) for (const [a, b] of cut) {
     const f = B.floors[i], m = f.rooms.find(q => q.x0 <= 41.9 && q.x1 >= 41.9 && Math.abs(q.y0 - a) < .01 && Math.abs(q.y1 - b) < .01);
-    g.rect(sx(a), sy(i * 4 + 4), (b - a) * k, 4 * k, FILL[m.kind], NAVY, 0.3).rect(sx(a), sy(i * 4 + 4), (b - a) * k, 0.3 * k, '#9AA3AE', NAVY, 0.2);
-    wrap(b - a > 5 ? m.name : 'Corridor', 16).forEach((l, j) => g.text(l, sx((a + b) / 2), sy(i * 4 + 1.8) + j * 3, b - a > 5 ? 2.6 : 2, { a: 'middle', b: 1 }));
-    if (b - a > 5) g.line(sx(a === 0 ? 0 : 27), sy(i * 4 + 2.8), sx(a === 0 ? 0 : 27), sy(i * 4 + 0.9), '#7FB0F5', 1.1); else g.line(sx(a > 10 ? a : b), sy(i * 4 + 3), sx(a > 10 ? a : b), sy(i * 4 + 0.2), '#7FB0F5', 1.1);
+    g.rect(sx(a), sy(i * F + F), (b - a) * k, F * k, FILL[m.kind], NAVY, 0.3).rect(sx(a), sy(i * F + F), (b - a) * k, 0.3 * k, '#9AA3AE', NAVY, 0.2);
+    g.line(sx(a), sy(i * F + 3), sx(b), sy(i * F + 3), MUTED, 0.2, '1.5 0.8');
+    wrap(b - a > 5 ? m.name : 'Corridor', 16).forEach((l, j) => g.text(l, sx((a + b) / 2), sy(i * F + 1.8) + j * 3, b - a > 5 ? 2.6 : 2, { a: 'middle', b: 1 }));
+    if (b - a > 5) g.line(sx(a === 0 ? 0 : 27), sy(i * F + 2.8), sx(a === 0 ? 0 : 27), sy(i * F + 0.9), '#7FB0F5', 1.1); else g.line(sx(a > 10 ? a : b), sy(i * F + 3), sx(a > 10 ? a : b), sy(i * F + 0.2), '#7FB0F5', 1.1);
   }
   for (const y of B.GY) g.rect(sx(y) - 0.25 * k, b2, 0.5 * k, 1.2 * k, '#C9D0D8', NAVY, 0.2); for (const y of B.GY) g.rect(sx(y) - 4, sy(-1.2), 8, 0.5 * k, '#C9D0D8', NAVY, 0.2);
   for (const [y, r] of [[11.5, 1.1], [15.4, 1.3]]) g.line(sx(y), b2, sx(y), sy(2.4), '#7A5B3A', 1).circ(sx(y), sy(3.4), r * k, '#C5E3B8', '#5E9A4C');
   g.text('Courtyard', sx(13.5), sy(6.5), 3, { a: 'middle', b: 1, c: '#2F5D23' }).text('daylight to both corridors', sx(13.5), sy(5.8), 2.3, { a: 'middle', c: '#2F5D23' });
-  for (let i = 0; i <= 3; i++) g.line(58, sy(i * 4), 78, sy(i * 4), MUTED, 0.15).text(`+${(i * 4).toFixed(2)}`, 48, sy(i * 4) - 0.8, 2.4);
-  g.notes(14, 262, ['Ideas taken from built hospitals: a planted courtyard that brings daylight to the corridors, a public side that is separate from the emergency side,', 'operating rooms on the quiet top floor, and nurse stations next to the patient rooms. The plan itself is original.', 'Sun shades 0.60 m deep above all south windows.']);
+  for (let i = 0; i <= 3; i++) g.line(58, sy(i * F), 78, sy(i * F), MUTED, 0.15).text(`+${(i * F).toFixed(2)}`, 48, sy(i * F) - 0.8, 2.4);
+  g.notes(14, 262, ['Ideas taken from built hospitals: a planted courtyard that brings daylight to the corridors, a public side that is separate from the emergency side,', 'operating rooms on the quiet top floor, and nurse stations next to the patient rooms. The plan itself is original.', `Storey ${F.toFixed(2)} m: 0.06 m floor finish, 0.70 m beam, ${(F - 3.76).toFixed(2)} m for ducts, pipes and cables, and 3.00 m clear below the ceiling (dashed). Sun shades 0.60 m deep above all south windows.`]);
 }
 
 // ---------- Structural ----------
@@ -151,7 +155,7 @@ for (const c of columns) {
 {
   const g = sheet('S-01', 'Foundation plan', 250, 'structural'); grid(g);
   for (const w of B.walls(B.floors[0])) if (w.ext) g.line(g.X(w.x0), g.Y(w.y0), g.X(w.x1), g.Y(w.y1), LINE, 1.2);
-  // Two rows are only 2.60 m apart, so they share one combined footing.
+  // Two rows are only 2.85 m apart, so they share one combined footing.
   const pads = [], at = (i, j) => columns.find(c => c.i === i && c.j === j);
   B.GX.forEach((x, i) => {
     for (const j of [0, 5]) { const c = at(i, j); pads.push({ x, y: c.y, w: c.side, h: c.side, kn: c.kn, t: 0.5, n: 1 }); }
@@ -175,12 +179,12 @@ for (const c of columns) {
   for (const m of B.floors[1].rooms) if (m.lifts || m.stairs || /Riser/.test(m.name)) { g.mrect(m.x0, m.y0, m.x1, m.y1, '#fff', NAVY, 0.3).mpoly([[m.x0, m.y0], [m.x1, m.y1]], MUTED, 0.15); }
   const beam = (a, b, t) => g.mpoly([a, b], t === 'B1' ? DEEP : BLUE, t === 'B1' ? 1 : 0.7);
   B.GX.forEach(x => B.GY.slice(1).forEach((y, j) => { if (j === 2 && x > 25 && x < 54) return; beam([x, B.GY[j]], [x, y], j === 2 ? 'B1' : 'B2'); }));
-  B.GY.forEach((y, j) => j === 1 ? beam([0, y], [63, y], 'B1') : j === 2 || j === 3 ? [[0, 23.6], [30, B.W]].forEach(([a, b]) => beam([a, y], [b, y], 'B1')) : beam([0, y], [B.W, y], 'B1'));
-  for (const q of [[23.6, 9.3, 30, 17.7], [63, 6, 70, 9.6]]) g.mrect(...q, 'none', '#7A5B3A', 1).text('W1', g.X(q[0]) + 1.6, g.Y(q[3]) + 3.6, 2.4, { b: 1, halo: 1 });
+  B.GY.forEach((y, j) => j === 1 ? beam([0, y], [63, y], 'B1') : j === 2 || j === 3 ? [[0, 23.85], [30, B.W]].forEach(([a, b]) => beam([a, y], [b, y], 'B1')) : beam([0, y], [B.W, y], 'B1'));
+  for (const q of [[23.85, 9.3, 30, 17.7], [63, 6, 70, 9.6]]) g.mrect(...q, 'none', '#7A5B3A', 1).text('W1', g.X(q[0]) + 1.6, g.Y(q[3]) + 3.6, 2.4, { b: 1, halo: 1 });
   for (const q of columns) g.mrect(q.x - 0.25, q.y - 0.25, q.x + 0.25, q.y + 0.25, NAVY);
   for (const [x, y] of [[3.5, 3.4], [38.5, 23.6], [66.5, 13.5], [10.5, 13.5]]) g.poly(y === 13.5 ? [[g.X(x) - 6, g.Y(y)], [g.X(x) + 6, g.Y(y)]] : [[g.X(x), g.Y(y) - 6], [g.X(x), g.Y(y) + 6]], NAVY, 0.2).text('S1', g.X(x) + 1, g.Y(y) - 1, 2.4, { b: 1, halo: 1 });
-  g.h('Schedule', 14, 178); g.table(14, 182, [['Mark', 13], ['Part', 34], ['Size (m)', 30], ['Longest span', 24]], [['B1', 'Main beam', '0.40 x 0.70', '8.40 m'], ['B2', 'Beam between rows', '0.30 x 0.60', '6.70 m'], ['S1', 'Solid slab', '0.22 thick', '7.00 m'], ['C1', 'Column', '0.50 x 0.50', '4.00 m high'], ['W1', 'Lift and stair walls', '0.25 thick', '-']]);
-  const slab = 3 * (B.W * B.D - B.area(c)) * 0.22; g.h('Notes', 130, 178).notes(130, 184, ['Concrete C35, steel B500B. Fire resistance 120 minutes.', 'Beam depth is span / 12 for 8.40 m, slab thickness is span / 32.', 'Lift and stair walls carry the side forces.', 'Allow openings in B1 for the ducts on sheets M-01 to M-03.', `Slab concrete for the three levels: about ${slab.toFixed(0)} m³.`]);
+  g.h('Schedule', 14, 178); g.table(14, 182, [['Mark', 13], ['Part', 34], ['Size (m)', 30], ['Longest span', 24]], [['B1', 'Main beam', '0.40 x 0.70', '8.40 m'], ['B2', 'Beam between rows', '0.30 x 0.60', B.GY[1].toFixed(2) + ' m'], ['S1', 'Solid slab', '0.22 thick', '7.00 m'], ['C1', 'Column', '0.50 x 0.50', B.STOREY.toFixed(2) + ' m high'], ['W1', 'Lift and stair walls', '0.25 thick', '-']]);
+  const slab = 3 * (B.W * B.D - B.area(c)) * 0.22; g.h('Notes', 130, 178).notes(130, 184, ['Concrete C35, steel B500B. Fire resistance 120 minutes.', 'Beam depth is span / 12 for 8.40 m, slab thickness is span / 32.', 'Lift and stair walls carry the side forces.', 'Ducts pass below the beams, see sheet A-06.', `Slab concrete for the three levels: about ${slab.toFixed(0)} m³.`]);
   g.line(130, 212, 142, 212, DEEP, 1).text('B1', 144, 213, 2.4).line(152, 212, 164, 212, BLUE, 0.7).text('B2', 166, 213, 2.4); g.scalebar(244, 236).north(330, 192);
 }
 
@@ -190,6 +194,16 @@ const LW = { public: 6, clinical: 10, ward: 7, critical: 14, support: 6, staff: 
 const priority = m => /Server|Network/.test(m.name) || m.kind === 'critical' ? 'UPS' : m.kind === 'ward' || m.kind === 'corridor' || m.kind === 'core' || /Laboratory|Blood|Pharmacy|station/.test(m.name) ? 'GEN' : 'NORMAL';
 const PC = { UPS: RED, GEN: AMBER, NORMAL: BLUE };
 const loads = f => { const o = { UPS: 0, GEN: 0, NORMAL: 0 }; for (const m of f.rooms) if (!m.garden) o[priority(m)] += B.area(m) * (LW[m.kind] + (/Server/.test(m.name) ? 250 : /Network/.test(m.name) ? 100 : /Radiology/.test(m.name) ? 500 : PW[m.kind])) / 1000; return o; };
+// The three emergency branches and the size of the machines, for sheets E-01 and E-04. Sizes are the next standard ones.
+const next = (v, list) => list.find(q => q >= v), BREAKER = [32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 400, 630, 800, 1000, 1250, 1600];
+const power = (() => {
+  const L = B.floors.map(loads), sum = k => L.reduce((s, o) => s + o[k], 0) * 0.7, ac = 3 * (B.W * B.D - B.area(B.courtyard)) * 0.055, plant = 45;
+  const life = B.floors.flatMap(f => f.rooms).filter(m => m.kind === 'corridor' || m.kind === 'core').reduce((s, m) => s + B.area(m) * LW[m.kind], 0) / 1000 * 0.7 + 5;     // way-out lights, and 5 kW for the fire alarm and door magnets
+  const p = { ups: sum('UPS'), gen: sum('GEN'), normal: sum('NORMAL'), ac, plant, life }; p.critical = p.ups + p.gen - (life - 5); p.equipment = ac / 2 + plant; p.essential = p.life + p.critical + p.equipment; p.total = p.essential + p.normal + ac / 2;
+  p.kva = kw => kw / 0.9 / 0.8; p.amps = kw => kw / 0.9 / (Math.sqrt(3) * 0.4); p.breaker = kw => next(p.amps(kw) * 1.1, BREAKER);
+  p.transformer = next(p.kva(p.total), [400, 500, 630, 800, 1000, 1250]); p.generator = next(p.kva(p.essential), [200, 250, 300, 350, 400, 500]); p.upsSize = next(p.kva(p.ups), [20, 30, 40, 60, 80, 100, 120]);
+  return p;
+})();
 for (const f of B.floors) {
   const g = sheet(`E-0${f.n}`, `${f.name} lighting and power`, 250, 'electrical'); grid(g); plan(g, f, true);
   let ci = 0, lamps = 0, socks = 0;
@@ -204,20 +218,21 @@ for (const f of B.floors) {
     const top = m.y0 > 14; for (let x = m.x0 + 0.9; x < m.x1 - 0.4; x += m.kind === 'critical' ? 1.4 : 2.6) sk(x, top ? m.y1 - 0.35 : m.y0 + 0.35);
     if (h > 5) { sk(m.x0 + 0.35, (m.y0 + m.y1) / 2 + 0.4); sk(m.x1 - 0.35, (m.y0 + m.y1) / 2 + 0.4); }
     const dd = m.doors[0]; if (dd) { const hz = dd[1] === m.y0 || dd[1] === m.y1, sx = hz ? dd[0] + dd[2] / 2 + 0.4 : dd[0] + (dd[0] === m.x0 ? 0.4 : -0.4), sy = hz ? dd[1] + (dd[1] === m.y0 ? 0.4 : -0.4) : dd[1] + dd[2] / 2 + 0.4; g.text('S', g.X(sx), g.Y(sy) + 0.7, 2.2, { a: 'middle', b: 1 }); }
-    ci++; label(g, m, [`${LUX[m.kind]} lx - C${ci}`], 1.9);
+    ci++; label(g, m, [w < 3 ? `C${ci}` : `${LUX[m.kind]} lx - C${ci}`], 1.9);
   }
   const db = f.n === 1 ? [66, 16.6] : [29.5, 15.4]; g.mrect(db[0] - 0.7, db[1] - 0.35, db[0] + 0.7, db[1] + 0.35, NAVY).text(f.n === 1 ? 'MDB' : `DB-${f.n}`, g.X(db[0]) + 3.4, g.Y(db[1]) + 0.8, 2.1, { b: 1, halo: 1 });
   g.h('Load estimate', 14, 178); const L = loads(f), rows = [['UPS + generator', L.UPS], ['Generator', L.GEN], ['Normal supply', L.NORMAL]];
   g.table(14, 182, [['Supply', 34], ['Connected (kW)', 26], ['Diversity', 18], ['Demand (kW)', 24]], [...rows.map(([a, v]) => [a, v.toFixed(0), '0.70', (v * 0.7).toFixed(0)]), ['Total', (L.UPS + L.GEN + L.NORMAL).toFixed(0), '', ((L.UPS + L.GEN + L.NORMAL) * 0.7).toFixed(0)]]);
   g.text(`On this sheet: ${lamps} LED panels, ${socks} double sockets, ${ci} circuits.`, 14, 208, 2.4);
-  if (f.n === 1) { const all = B.floors.reduce((s, q) => { const l = loads(q); return s + l.UPS + l.GEN + l.NORMAL; }, 0) * 0.7, safe = B.floors.reduce((s, q) => { const l = loads(q); return s + l.UPS + l.GEN; }, 0) * 0.7, ac = 3 * (B.W * B.D - B.area(B.courtyard)) * 0.055; g.notes(14, 214, [`Building demand: ${all.toFixed(0)} kW for light and sockets + ${ac.toFixed(0)} kW for cooling (55 W/m²) = ${(all + ac).toFixed(0)} kW.`, `Transformer: ${Math.ceil((all + ac) / 0.9 / 0.8 / 50) * 50} kVA at 80% load, power factor 0.9.`, `Generator: ${Math.ceil((safe + ac * 0.5) / 0.9 / 0.8 / 50) * 50} kVA for the UPS and generator groups and half of the cooling.`]); }
+  if (f.n === 1) { g.notes(14, 214, [`Building demand ${power.total.toFixed(0)} kW: light and sockets, cooling (55 W/m²), lifts and plant (${power.plant} kW).`, `Transformer: ${power.transformer} kVA (80% load, power factor 0.9).`, `Two generators of ${power.generator} kVA. One carries all emergency loads, the other is spare.`, 'The whole system is on sheet E-04.']); }
   g.h('Symbols', 140, 178); const key = [['<rect x="0" y="0" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18"/>', 'LED panel 0.6 x 0.6 m'], [`<circle cx="1.2" cy="1.2" r="0.8" fill="${RED}"/>`, 'Double socket, UPS + generator'], [`<circle cx="1.2" cy="1.2" r="0.8" fill="${AMBER}"/>`, 'Double socket, generator'], [`<circle cx="1.2" cy="1.2" r="0.8" fill="${BLUE}"/>`, 'Double socket, normal supply'], ['<text x="0.4" y="2.2" font-size="2.6" font-weight="700">S</text>', 'Light switch'], ['<line x1="-1" y1="1.2" x2="4" y2="1.2" stroke="#8A5CD0" stroke-width="0.7" stroke-dasharray="2 0.7"/>', 'Cable tray above the corridor'], [`<rect x="0" y="0.4" width="3" height="1.6" fill="${NAVY}"/>`, 'Distribution board']];
   key.forEach(([s, t], i) => g.raw(`<g transform="translate(141 ${182 + i * 5.2})">${s}</g>`).text(t, 147, 184.2 + i * 5.2, 2.4));
-  g.h('Notes', 140, 224).notes(140, 230, ['lx = light level for the room. C = circuit number.', 'Operating rooms and ICU: isolated power (IT system) with an alarm.', 'All other sockets have 30 mA earth-leakage protection.', 'Exit signs and emergency lights: at every door to a stair.']); g.scalebar(244, 236).north(330, 192);
+  g.h('Notes', 140, 224).notes(140, 230, ['lx = light level for the room. C = circuit number.', 'Operating rooms and ICU: isolated power (IT system) with an alarm.', 'All other sockets have 30 mA earth-leakage protection.', 'Exit signs and emergency lights: sheets F-01 to F-03.']); g.scalebar(244, 236).north(330, 192);
 }
 
 // ---------- Mechanical ----------
-const ACH = m => m.or ? 20 : m.kind === 'critical' ? 12 : /Toilets/.test(m.name) ? 10 : { public: 6, clinical: 6, ward: 6, support: 4, staff: 4, core: 2, corridor: 4 }[m.kind];
+const DIRTY = /Toilets|Ensuite|Cleaner|Dirty/;                                              // air is only taken out
+const ACH = m => m.or ? 20 : m.kind === 'critical' || m.iso || m.name === 'Anteroom' ? 12 : DIRTY.test(m.name) ? 10 : { public: 6, clinical: 6, ward: 6, support: 4, staff: 4, core: 2, corridor: 4 }[m.kind];
 const flow = m => B.area(m) * 3 * ACH(m) / 3.6;                                          // l/s, 3 m ceiling
 for (const f of B.floors) {
   const g = sheet(`M-0${f.n}`, `${f.name} air conditioning, water and gases`, 250, 'mechanical'); grid(g); plan(g, f, true);
@@ -226,29 +241,29 @@ for (const f of B.floors) {
   const wet = [];
   for (const m of f.rooms) {
     if (m.garden || /Riser|stairs|lifts/.test(m.name)) continue;
-    const q = flow(m), cx = (m.x0 + m.x1) / 2, cy = (m.y0 + m.y1) / 2; sup += q;
+    const q = flow(m), cx = (m.x0 + m.x1) / 2, cy = (m.y0 + m.y1) / 2; if (!DIRTY.test(m.name)) sup += q;
     if (m.kind !== 'corridor') {
       const k = Math.max(1, Math.min(4, Math.round(q / 220))), w = m.x1 - m.x0, main = cy > 13.5 ? 18.6 : 8.4;
-      const north = m.y0 >= 20, south = m.y1 <= 6.8, yd = north ? cy + 1.7 : south ? cy - 1.7 : cy + Math.min(2, (m.y1 - m.y0) / 2 - 0.9);
-      const xs = Array.from({ length: k }, (_, i) => m.x0 + w * (i + 0.5) / k);
+      const north = m.y0 >= 20, south = m.y1 <= 6.8, yd = m.iso ? cy : m.y1 - m.y0 < 4 ? cy - 0.95 : north ? cy + 1.7 : south ? cy - 1.7 : cy + Math.min(2, (m.y1 - m.y0) / 2 - 0.9);
+      const xs = Array.from({ length: k }, (_, i) => m.iso ? m.x1 - 1.2 : m.x0 + w * (i + 0.5) / k);
       if (/Toilets/.test(m.name)) { g.mrect(28.6, 13.1, 29.2, 13.7, '#fff', '#7A5B3A', 0.3); g.mpoly([[28.6, 13.1], [29.2, 13.7]], '#7A5B3A', 0.2); }
-      else for (const x of xs) {
+      else if (!DIRTY.test(m.name)) for (const x of xs) {
         if (m.x0 >= 63 || (m.x0 >= 54 && !north && !south)) g.mpoly([[62, Math.min(18.6, Math.max(8.4, yd))], [62, yd], [x, yd]], DUCT, 0.5); else if (m.id.includes('LOB') || m.id.includes('LOU')) { g.mpoly([[x, 18.6], [x, 16]], DUCT, 0.5); g.mrect(x - 0.35, 15.6, x + 0.35, 16.3, '#DCE9FB', DUCT, 0.25); g.mpoly([[x, 8.4], [x, 11]], DUCT, 0.5); g.mrect(x - 0.35, 10.7, x + 0.35, 11.4, '#DCE9FB', DUCT, 0.25); continue; } else g.mpoly(x < west ? [[west, main], [west, yd], [x, yd]] : [[x, main], [x, yd]], DUCT, 0.5);
         g.mrect(x - 0.35, yd - 0.35, x + 0.35, yd + 0.35, '#DCE9FB', DUCT, 0.25);
       }
       if (!/Toilets/.test(m.name)) g.mrect(m.x1 - 1, north ? m.y1 - 1 : m.y0 + 0.4, m.x1 - 0.4, north ? m.y1 - 0.4 : m.y0 + 1, '#fff', '#7A5B3A', 0.25);
     }
-    const b = bath(m); if (b) wet.push([(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]); else if (m.wet || /Laboratory|Clinic|clinic|Treatment|Cafe|Scrub|Sterile|Emergency|Resus|B-20|Pharmacy|Blood|utility|changing|Prayer|ECG|Sample/.test(m.name)) wet.push([m.x0 + 0.8, m.y0 >= 20 ? m.y0 + 1 : m.y1 <= 6.8 ? m.y1 - 1 : cy]);
+    const b = bath(m); if (b) wet.push([(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]); else if (m.wet || /Laboratory|Clinic|clinic|Treatment|Cafe|Scrub|Sterile|Emergency|Resus|B-20|Pharmacy|Blood|utility|Drug room|Isolation|Anteroom|Ensuite|Cleaner|changing|Prayer|ECG|Sample/.test(m.name)) wet.push(m.iso ? [m.x0 + 2.1, m.y0 + 0.6] : m.y1 - m.y0 < 3 ? [m.x0 + 0.45, m.y0 + 0.5] : [m.x0 + 0.8, m.y0 >= 20 ? m.y0 + 1 : m.y1 <= 6.8 ? m.y1 - 1 : cy]);
     for (const it of furnish(m)) if (it.t === 'bed' || it.t === 'ortable') { const x = it.x + it.w / 2, y = it.w > it.h ? it.y + it.h / 2 : m.y0 > 14 ? it.y + it.h : it.y; g.raw(`<path d="M${g.X(x) - 1} ${g.Y(y) + 0.8} h2 l-1 -1.7 Z" fill="#0B8A3A"/>`); }
-    if (m.kind !== 'corridor') label(g, m, [`${Math.round(q)} l/s`], 1.9);
+    if (m.kind !== 'corridor') label(g, m, m.y1 - m.y0 < 3 ? [] : [`${Math.round(q)} l/s`], 1.9);
   }
   g.mpoly([[29.8, 16], [29.8, 19.7], [21.4, 19.7], [21.4, 7], [62.7, 7], [62.7, 19.7], [29.8, 19.7]], '#0F8FB3', 0.35, '1.5 0.6');
   if (wet.some(p => p[0] < 21)) { if (wet.some(p => p[0] < 21 && p[1] > 14)) g.mpoly([[21.4, 19.7], [1, 19.7]], '#0F8FB3', 0.35, '1.5 0.6'); if (wet.some(p => p[0] < 21 && p[1] < 14)) g.mpoly([[21.4, 7], [1, 7]], '#0F8FB3', 0.35, '1.5 0.6'); }
   for (const [x, y] of wet) { const main = x > 63 ? null : y > 13.5 ? 19.7 : y > 9 ? null : 7; g.mpoly(main ? [[x, main], [x, y]] : x > 63 ? [[62.7, y], [x, y]] : [[21.4, y], [x, y]], '#0F8FB3', 0.35, '1.5 0.6'); g.circ(g.X(x), g.Y(y), 0.9, '#D6F2FA', '#0F8FB3', 0.25); }
   const kw = B.floors[f.n - 1].rooms.reduce((s, m) => s + (m.garden ? 0 : B.area(m) * (m.kind === 'critical' ? 0.22 : /Server|Network/.test(m.name) ? 0.35 : 0.15)), 0);
-  g.h('Design air flow', 14, 178); g.table(14, 182, [['Room group', 46], ['Air changes per hour', 34], ['Pressure', 24]], [['Operating rooms', '20, HEPA filter', 'Positive'], ['Emergency, ICU, recovery', '12', f.n === 1 ? 'Negative in triage' : 'Positive in ICU'], ['Patient rooms, clinics, public', '6', 'Equal'], ['Toilets', '10, exhaust only', 'Negative'], ['Offices, stores, corridors', '4', 'Equal']]);
-  g.notes(14, 212, [`This floor: ${(sup / 1000).toFixed(1)} m³/s supply air, about ${kw.toFixed(0)} kW cooling.`, `Main duct at the riser: ${(sup / 1000 / 7).toFixed(2)} m² for 7 m/s, split in two branches.`, 'Air handling units, chillers and the hot-water plant stand on the roof.', 'Air flow = area x 3.0 m ceiling x air changes / 3.6.']);
-  g.h('Symbols', 140, 178); const key = [`<line x1="-1" y1="1.2" x2="4" y2="1.2" stroke="${DUCT}" stroke-width="2" opacity="0.35"/>|Main supply duct above the corridor`, `<rect x="0" y="0" width="2.6" height="2.6" fill="#DCE9FB" stroke="${DUCT}" stroke-width="0.25"/>|Supply air outlet`, '<rect x="0" y="0" width="2.4" height="2.4" fill="#fff" stroke="#7A5B3A" stroke-width="0.25"/>|Return or exhaust grille', '<line x1="-1" y1="1.2" x2="4" y2="1.2" stroke="#0F8FB3" stroke-width="0.35" stroke-dasharray="1.5 0.6"/>|Hot and cold water, drain beside it', '<circle cx="1.2" cy="1.2" r="0.9" fill="#D6F2FA" stroke="#0F8FB3" stroke-width="0.25"/>|Basin, sink or bathroom', '<path d="M0.2 2.2 h2 l-1 -1.7 Z" fill="#0B8A3A"/>|Oxygen, medical air and vacuum outlet'];
+  g.h('Design air flow', 14, 178); g.table(14, 182, [['Room group', 46], ['Air changes per hour', 34], ['Pressure', 24]], [['Operating rooms', '20, HEPA filter', 'Positive'], ['Emergency, ICU, recovery', '12', f.n === 1 ? 'Negative in triage' : 'Positive in ICU'], ...(f.n === 2 ? [['Isolation room and anteroom', '12, HEPA exhaust', '-10 and -5 Pa']] : []), ['Patient rooms, clinics, public', '6', 'Equal'], ['Toilets, dirty utility, cleaner', '10, exhaust only', 'Negative'], ['Offices, stores, corridors', '4', 'Equal']]);
+  g.notes(14, 212, [`This floor: ${(sup / 1000).toFixed(1)} m³/s supply air, about ${kw.toFixed(0)} kW cooling.`, `Main duct at the riser: ${(sup / 1000 / 7).toFixed(2)} m² for 7 m/s, split in two branches.`, 'Air handling units and chillers stand on the roof, sheet A-05.', 'Air flow = area x 3.0 m ceiling x air changes / 3.6.']);
+  g.h('Symbols', 140, 178); const key = [`<line x1="-1" y1="1.2" x2="4" y2="1.2" stroke="${DUCT}" stroke-width="2" opacity="0.35"/>|Main supply duct above the corridor`, `<rect x="0" y="0" width="2.6" height="2.6" fill="#DCE9FB" stroke="${DUCT}" stroke-width="0.25"/>|Supply air outlet`, '<rect x="0" y="0" width="2.4" height="2.4" fill="#fff" stroke="#7A5B3A" stroke-width="0.25"/>|Return or exhaust grille', '<line x1="-1" y1="1.2" x2="4" y2="1.2" stroke="#0F8FB3" stroke-width="0.35" stroke-dasharray="1.5 0.6"/>|Hot and cold water, drain beside it', '<circle cx="1.2" cy="1.2" r="0.9" fill="#D6F2FA" stroke="#0F8FB3" stroke-width="0.25"/>|Basin, sink or bathroom', '<path d="M0.2 2.2 h2 l-1 -1.7 Z" fill="#0B8A3A"/>|Medical gas outlets, listed on sheet M-04'];
   key.forEach((s, i) => { const [a, t] = s.split('|'); g.raw(`<g transform="translate(141 ${182 + i * 5.2})">${a}</g>`).text(t, 147, 184.2 + i * 5.2, 2.4); }); g.scalebar(244, 236).north(330, 192);
 }
 
@@ -265,7 +280,7 @@ for (const f of B.floors) {
   const rows = list.filter(v => v.vlan).map(v => [v.name, `${v.vlan} ${B.vlans[v.vlan][0]}`, v.port || 'wireless', v.type === 'ap' || !v.fixed ? 'DHCP' : `192.168.${v.vlan}.${v.fixed}`, v.port ? B.cableLength(v) + ' m' : '-']);
   const half = Math.ceil(rows.length / 2), cols = [['Device', 24], ['VLAN', 28], [sw.name + ' port', 19], ['Address', 27], ['Cable', 13]];
   g.h(`Ports on ${sw.name}`, 14, 178).table(14, 182, cols, rows.slice(0, half)).table(130, 182, cols, rows.slice(half));
-  g.notes(14, 236, ['Same device names, ports and VLANs as diagrams/network/HMS_Network.pkt.', `Longest cable on this floor: ${Math.max(...list.filter(v => v.port).map(B.cableLength))} m. The limit for a fixed copper cable is 90 m.`, `${sw.name} G0/1 is the trunk to R${f.n}. The three floors are joined by serial links in the riser.`, 'Circle: planned cover of one access point (18 m). Walls make it smaller, so measure it on site.']);
+  g.notes(14, 236, ['Same device names, ports and VLANs as diagrams/network/HMS_Network.pkt.', `Longest cable on this floor: ${Math.max(...list.filter(v => v.port).map(B.cableLength))} m. The limit for a fixed copper cable is 90 m.`, `${sw.name} G0/1 is the trunk to R${f.n}. The floors are joined by fibre on two paths, sheet N-04.`, 'Circle: planned cover of one access point (18 m). Walls make it smaller, so measure it on site.']);
   g.scalebar(260, 226).north(330, 192);
 }
 
@@ -277,12 +292,12 @@ for (const f of B.floors) {
   const road = '#D5D8DC'; for (const q of [[8, -1.5, 15, 25], [105, -1.5, 112, 68], [8, 18, 112, 25], [8, 61, 112, 68], [8, 25, 15, 68]]) g.mrect(...q, road, 'none', 0);
   g.mrect(bx + 47, 24.9, bx + 58, by, '#F3C6C6', 'none', 0).mtext('Ambulance bay', bx + 52.5, by - 3.4, 2.2, { b: 1, c: RED }); g.mrect(bx - 1, 24.9, bx + 9, by, '#CFF3EB', 'none', 0).mtext('Drop-off', bx + 4, by - 3.4, 2.2, { b: 1, c: DEEP });
   g.mrect(bx, by, bx + B.W, by + B.D, '#fff', NAVY, 0.9); const c = B.courtyard; g.mrect(bx + c.x0, by + c.y0, bx + c.x1, by + c.y1, '#DDEFD6', NAVY, 0.4);
-  g.mtext('HOSPITAL', bx + 35, by + 22.5, 4.4, { b: 1 }).mtext('3 floors, 12.00 m high. Ground floor level +0.00 = 101.20', bx + 35, by + 20, 2.4).mtext('Courtyard', bx + 42, by + 13, 2.6, { c: '#2F5D23' });
+  g.mtext('HOSPITAL', bx + 35, by + 22.5, 4.4, { b: 1 }).mtext(`3 floors, ${(3 * B.STOREY).toFixed(2)} m high. Ground floor level +0.00 = 101.20`, bx + 35, by + 20, 2.4).mtext('Courtyard', bx + 42, by + 13, 2.6, { c: '#2F5D23' });
   let bays = 0, acc = 0; const bay = (x, y, h, t) => { const o = [x, y, x + (h ? 5 : 2.5), y + (h ? 2.5 : 5)]; g.mrect(...o, t ? '#D9E6FD' : '#fff', MUTED, 0.15); if (t) { g.mtext('H', (o[0] + o[2]) / 2, (o[1] + o[3]) / 2 - 0.4, 2.4, { b: 1, c: BLUE }); acc++; } bays++; };
   for (let i = 0; i < 30; i++) bay(19 + i * 2.5, 12.9, false, false); for (let i = 0; i < 30; i++) bay(19 + i * 2.5, 1.5, false, false); g.mrect(15, 6.6, 105, 12.8, road, 'none', 0); g.mtext('Visitor parking', 58, 9.1, 2.8, { b: 1, c: MUTED });
   for (let i = 0; i < 4; i++) bay(bx + 10.5 + i * 3.2, 25.05, false, true);
   for (let i = 0; i < 10; i++) bay(1.5, 31 + i * 2.7, true, false); g.mtext('Staff', 4, 59.3, 2.4, { b: 1, c: MUTED });
-  g.mrect(116, 33, 125, 40, '#F1F2F4', NAVY, 0.25).mtext('Transformer', 120.5, 37, 2, {}).mtext('+ generator', 120.5, 35.2, 2, {}); g.mrect(116, 43, 125, 50, '#E1F4FA', NAVY, 0.25).mtext('Water tank', 120.5, 46.9, 2, {}).mtext('90 m³', 120.5, 45, 2, {}); g.mrect(116, 53, 125, 58, '#F1F2F4', NAVY, 0.25).mtext('Oxygen', 120.5, 55, 2, {}); 
+  g.mrect(116, 33, 125, 40, '#F1F2F4', NAVY, 0.25).mtext('Transformer', 120.5, 37, 2, {}).mtext('+ 2 generators', 120.5, 35.2, 2, {}); g.mrect(116, 43, 125, 50, '#E1F4FA', NAVY, 0.25).mtext('Water tank', 120.5, 46.9, 2, {}).mtext('90 m³', 120.5, 45, 2, {}); g.mrect(116, 53, 125, 58, '#F1F2F4', NAVY, 0.25).mtext('Oxygen', 120.5, 56, 2, {}).mtext('+ gas plant', 120.5, 54.2, 2, {}); 
   for (const [x, y] of [[20, 71], [32, 71], [44, 71], [56, 71], [68, 71], [80, 71], [92, 71], [104, 71], [21, 34], [21, 42], [21, 50], [21, 57], [116, 8], [121, 14], [116, 20], [121, 26], [4, 22], [4, 14], [4, 6]]) tree(g, x, y, 1.7);
   const pipe = (pts, col, dash) => g.mpoly(pts, col, 0.5, dash); pipe([[120.5, 43], [120.5, 41.5], [101.5, 41.5], [101.5, 38], [98, 38]], '#0F8FB3'); pipe([[120.5, 33], [120.5, 31], [101.5, 31], [101.5, 45.6], [98, 45.6]], '#8A5CD0', '2 0.7'); pipe([[116, 55.5], [103, 55.5], [103, 52], [98, 52]], '#0B8A3A', '1 0.7');
   pipe([[60, 30], [60, 22], [101, 22], [101, -5]], '#7A5B3A', '3 0.8'); pipe([[24, 60], [24, 27.5], [17, 27.5], [17, -5]], '#2559C7', '4 0.8 0.8 0.8'); pipe([[24, 59], [103, 59], [103, 57]], '#2559C7', '4 0.8 0.8 0.8');
@@ -294,7 +309,9 @@ for (const f of B.floors) {
   g.h('Notes', 140, 247).notes(140, 253, ['The ground falls from the building to the public road (101.20 to 100.60).', 'Ambulances use the east gate, visitors the west gate. The two do not cross at the doors.', 'The fire road goes round the whole building and is 7 m wide.', 'Water tank: two days for ' + beds + ' beds at 500 l per bed, clinics and a fire reserve of 40 m³.', 'Levels and the soil are examples. A land survey must replace them.']); g.scalebar(262, 247).north(330, 260);
 }
 
+require('./systems')({ Sheet, sheet, sheets, grid, plan, label, wrap, dim, tree, flow, power, DIRTY, C: { NAVY, TEAL, DEEP, MUTED, RED, BLUE, AMBER, LINE, FILL } });
+
 for (const s of sheets) { const p = path.join(OUT, s.dir); fs.mkdirSync(p, { recursive: true }); s.file = path.join(p, `${s.no}_${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.svg`); fs.writeFileSync(s.file, s.svg()); }
-const order = 'ACSMEN'; sheets.sort((a, b) => order.indexOf(a.no[0]) - order.indexOf(b.no[0]) || a.no.localeCompare(b.no));
+const order = 'ACSFMEN'; sheets.sort((a, b) => order.indexOf(a.no[0]) - order.indexOf(b.no[0]) || a.no.localeCompare(b.no));
 if (HTML) fs.writeFileSync(HTML, `<!doctype html><meta charset="utf-8"><title>HMS building drawings</title><style>@page{size:420mm 297mm;margin:0}body{margin:0}svg{display:block;width:420mm;height:296.8mm;break-after:page}svg:last-child{break-after:auto}</style>${sheets.map(s => s.svg()).join('')}`);
 console.log(sheets.map(s => s.no).join(' '));

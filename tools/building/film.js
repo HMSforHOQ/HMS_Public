@@ -61,7 +61,7 @@ function frame(p) {
   scene.background.copy(NIGHT).lerp(DAY, day); scene.fog.color.copy(scene.background); const back = Math.max(1, 1.45 / camera.aspect); scene.fog.near = back * mix(90, 170, Math.max(day, split)); scene.fog.far = back * mix(230, 340, Math.max(day, split)); // a narrow screen moves the camera back, so the fog moves too
   sky.color.copy(BLUE).lerp(WHITE, day); sky.intensity = mix(1.1, 1.7, day); sun.color.copy(MOON).lerp(SUN, day); sun.intensity = mix(0.55, 2.4, day);
   M.glass.emissiveIntensity = mix(1.15, 0, day) * (1 - 0.75 * split); M.glass.opacity = mix(0.92, 0.45, Math.max(day, split));
-  roof.position.y = 12 + lift * 46; roof.visible = lift < 0.99; floors.forEach(({ g, net: n }, i) => { g.position.y = height(i, split); n.visible = net > 0.01; });
+  roof.position.y = 3 * D.STOREY + lift * 46; roof.visible = lift < 0.99; floors.forEach(({ g, net: n }, i) => { g.position.y = height(i, split); n.visible = net > 0.01; });
   wires.forEach(w => { w.material.opacity = net; }); trunk.visible = net > 0.01; trunk.material.opacity = net;
   runners.forEach(({ m, c, o }) => { m.material.opacity = net; m.position.copy(c.getPointAt((p * 22 + o) % 1)); });
   const done = run * total; let n = 0, k = ends.length - 1; for (let i = 0; i < ends.length; i++) if (done <= ends[i].l1) { k = i; break; }

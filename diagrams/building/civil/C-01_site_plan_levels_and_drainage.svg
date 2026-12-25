@@ -14,7 +14,7 @@
 <rect x="86" y="71.5" width="175" height="67.5" fill="#fff" stroke="#091420" stroke-width="0.9" />
 <rect x="161" y="94.75" width="60" height="21" fill="#DDEFD6" stroke="#091420" stroke-width="0.4" />
 <text x="173.5" y="82.75" font-size="4.4" fill="#091420" text-anchor="middle" font-weight="700">HOSPITAL</text>
-<text x="173.5" y="89" font-size="2.4" fill="#091420" text-anchor="middle">3 floors, 12.00 m high. Ground floor level +0.00 = 101.20</text>
+<text x="173.5" y="89" font-size="2.4" fill="#091420" text-anchor="middle">3 floors, 13.50 m high. Ground floor level +0.00 = 101.20</text>
 <text x="191" y="106.5" font-size="2.6" fill="#2F5D23" text-anchor="middle">Courtyard</text>
 <rect x="63.5" y="169.25" width="6.25" height="12.5" fill="#fff" stroke="#5B6470" stroke-width="0.15" />
 <rect x="69.75" y="169.25" width="6.25" height="12.5" fill="#fff" stroke="#5B6470" stroke-width="0.15" />
@@ -99,12 +99,13 @@
 <text x="26" y="65.75" font-size="2.4" fill="#5B6470" text-anchor="middle" font-weight="700">Staff</text>
 <rect x="306" y="114" width="22.5" height="17.5" fill="#F1F2F4" stroke="#091420" stroke-width="0.25" />
 <text x="317.25" y="121.5" font-size="2" fill="#091420" text-anchor="middle">Transformer</text>
-<text x="317.25" y="126" font-size="2" fill="#091420" text-anchor="middle">+ generator</text>
+<text x="317.25" y="126" font-size="2" fill="#091420" text-anchor="middle">+ 2 generators</text>
 <rect x="306" y="89" width="22.5" height="17.5" fill="#E1F4FA" stroke="#091420" stroke-width="0.25" />
 <text x="317.25" y="96.75" font-size="2" fill="#091420" text-anchor="middle">Water tank</text>
 <text x="317.25" y="101.5" font-size="2" fill="#091420" text-anchor="middle">90 m³</text>
 <rect x="306" y="69" width="22.5" height="12.5" fill="#F1F2F4" stroke="#091420" stroke-width="0.25" />
-<text x="317.25" y="76.5" font-size="2" fill="#091420" text-anchor="middle">Oxygen</text>
+<text x="317.25" y="74" font-size="2" fill="#091420" text-anchor="middle">Oxygen</text>
+<text x="317.25" y="78.5" font-size="2" fill="#091420" text-anchor="middle">+ gas plant</text>
 <circle cx="66" cy="36.5" r="4.25" fill="#C5E3B8" stroke="#5E9A4C" stroke-width="0.15" />
 <circle cx="66" cy="36.5" r="0.4" fill="#5E9A4C" stroke="none" stroke-width="0.15" />
 <circle cx="96" cy="36.5" r="4.25" fill="#C5E3B8" stroke="#5E9A4C" stroke-width="0.15" />
@@ -178,7 +179,7 @@
 <text x="15" y="260.2" font-size="2.1" fill="#091420" text-anchor="start">Building footprint</text>
 <text x="49" y="260.2" font-size="2.1" fill="#091420" text-anchor="start">1688 m²</text>
 <text x="15" y="263.8" font-size="2.1" fill="#091420" text-anchor="start">Beds</text>
-<text x="49" y="263.8" font-size="2.1" fill="#091420" text-anchor="start">23</text>
+<text x="49" y="263.8" font-size="2.1" fill="#091420" text-anchor="start">24</text>
 <rect x="14" y="264.8" width="60" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
 <text x="15" y="267.4" font-size="2.1" fill="#091420" text-anchor="start">Parking</text>
 <text x="49" y="267.4" font-size="2.1" fill="#091420" text-anchor="start">74 (4 accessible)</text>
@@ -198,7 +199,7 @@
 <text x="140" y="253" font-size="2.3" fill="#091420" text-anchor="start">The ground falls from the building to the public road (101.20 to 100.60).</text>
 <text x="140" y="257" font-size="2.3" fill="#091420" text-anchor="start">Ambulances use the east gate, visitors the west gate. The two do not cross at the doors.</text>
 <text x="140" y="261" font-size="2.3" fill="#091420" text-anchor="start">The fire road goes round the whole building and is 7 m wide.</text>
-<text x="140" y="265" font-size="2.3" fill="#091420" text-anchor="start">Water tank: two days for 23 beds at 500 l per bed, clinics and a fire reserve of 40 m³.</text>
+<text x="140" y="265" font-size="2.3" fill="#091420" text-anchor="start">Water tank: two days for 24 beds at 500 l per bed, clinics and a fire reserve of 40 m³.</text>
 <text x="140" y="269" font-size="2.3" fill="#091420" text-anchor="start">Levels and the soil are examples. A land survey must replace them.</text>
 <rect x="262" y="247" width="12.5" height="1.4" fill="#091420" stroke="#091420" stroke-width="0.15" />
 <rect x="274.5" y="247" width="12.5" height="1.4" fill="#fff" stroke="#091420" stroke-width="0.15" />

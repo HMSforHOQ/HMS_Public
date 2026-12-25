@@ -17,7 +17,7 @@ const state = { floor: 0, net: false, names: !embed, spread: embed }; let route 
 const yOf = i => i * D.STOREY + (state.spread && !state.floor ? i * 9 : 0);
 function show() {
   floors.forEach(({ g, net, names }, i) => { g.visible = !state.floor || i + 1 === state.floor || !!(route && route.floors.has(i + 1)); g.position.y = yOf(i); net.visible = state.net; const open = state.floor || state.spread; names.visible = state.names && !state.net && !route && !!open && (state.floor ? i + 1 === state.floor : true); });
-  roof.visible = !state.floor && !state.spread && !route; roof.position.y = 12; light();
+  roof.visible = !state.floor && !state.spread && !route; roof.position.y = 3 * D.STOREY; light();
   document.querySelectorAll('[data-floor]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.floor === state.floor)); for (const k of ['net', 'names', 'spread']) $(k).setAttribute('aria-pressed', state[k]);
   $('spread').disabled = !!state.floor; $('names').disabled = state.net || !!route || (!state.floor && !state.spread); $('legend').innerHTML = state.net ? Object.entries(D.vlans).filter(([, v]) => !state.floor || v[1] === state.floor).map(([k, v]) => `<li><i style="background:${css(VC[k])}"></i>VLAN ${k} ${v[0]}</li>`).join('') : Object.entries({ public: 'Public', clinical: 'Clinics and tests', ward: 'Patient rooms', critical: 'Emergency, ICU, operating', support: 'Stores and services', staff: 'Staff', core: 'Lifts, stairs, toilets' }).map(([k, v]) => `<li><i style="background:${css(COLOR[k])}"></i>${v}</li>`).join('');
   if (route) drawRoute(); if (pick) mark(pick); dirty = true;
@@ -29,7 +29,7 @@ addEventListener('themechange', light);
  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const far = () => Math.max(1, 1.75 / camera.aspect);                               // a narrow window needs more distance
 function look(px, py, pz, tx, ty, tz) { const to = { p: new THREE.Vector3(px, py, pz), t: new THREE.Vector3(tx, ty, tz) }; to.p.sub(to.t).multiplyScalar(far()).add(to.t); if (still) { camera.position.copy(to.p); controls.target.copy(to.t); dirty = true; } else fly = { p0: camera.position.clone(), t0: controls.target.clone(), ...to, s: performance.now() }; }
-const home = () => state.floor ? look(-14, 52, 46, 0, (state.floor - 1) * 4, 2) : state.spread ? look(-52, 52, 78, 0, 14, 0) : look(-48, 36, 66, 0, 4, 2);
+const home = () => state.floor ? look(-14, 52, 46, 0, (state.floor - 1) * D.STOREY, 2) : state.spread ? look(-52, 52, 78, 0, 14, 0) : look(-48, 36, 66, 0, 4, 2);
 
 // ---------- picking ----------
 const outline = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0x007a66 })); const glow = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x00c9a7, transparent: true, opacity: 0.35, depthWrite: false })); scene.add(outline, glow); outline.visible = glow.visible = false;

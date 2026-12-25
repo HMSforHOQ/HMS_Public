@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path'), B = require('./building'), { furnish, bath } = require('./furniture');
 const bundle = file => require('esbuild').buildSync({ entryPoints: [path.join(__dirname, file)], bundle: true, minify: true, write: false, format: 'iife', nodePaths: (process.env.NODE_PATH || '').split(path.delimiter).filter(Boolean) }).outputFiles[0].text;
 const js = bundle('model3d.js');
-const data = { W: B.W, D: B.D, STOREY: B.STOREY, courtyard: B.courtyard, vlans: B.vlans, places: B.places, via: Object.fromEntries(B.check().map.map(([a, b]) => [a + '|' + b, B.places[a][0] === B.places[b][0] ? B.route(a, b).slice(1, -1) : []])), map: B.check().map,
+const data = { W: B.W, D: B.D, STOREY: B.STOREY, GY: B.GY, courtyard: B.courtyard, roofUnits: B.roofUnits, solar: B.solar, vlans: B.vlans, places: B.places, via: Object.fromEntries(B.check().map.map(([a, b]) => [a + '|' + b, B.places[a][0] === B.places[b][0] ? B.route(a, b).slice(1, -1) : []])), map: B.check().map,
   devices: B.devices.map(v => ({ ...v, cable: v.port ? B.cableLength(v) : 0 })), floors: B.floors.map(f => ({ n: f.n, name: f.name, walls: B.walls(f), windows: B.windows(f), rooms: f.rooms.map(m => ({ ...m, furniture: furnish(m), bathroom: bath(m) })) })) };
 const logo = fs.readFileSync(path.join(__dirname, '../../media/logo/logo_small.png')).toString('base64');
 // Icons: 24 x 24, two pixel lines, the same drawing style as the website.
