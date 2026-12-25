@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch HMS",
+            "request": "launch",
+            "mainClass": "hms.ui.MainFrame",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "DATABASE_URL": "${env:DATABASE_URL}"
+            }
+        },
+        {
+            "type": "java",
+            "name": "Set up database (create tables + sample data)",
+            "request": "launch",
+            "mainClass": "hms.db.InitDatabase",
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "DATABASE_URL": "${env:DATABASE_URL}"
+            }
+        }
+    ]
+}

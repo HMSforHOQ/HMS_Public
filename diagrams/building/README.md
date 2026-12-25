@@ -1,0 +1,42 @@
+# Hospital building
+
+A three-floor hospital, 70 x 27 m, drawn to fit the rooms and walking distances in the HMS database.
+Student concept design. It is not for construction: a licensed engineer must check it before any use.
+
+| Folder | Sheets |
+|---|---|
+| `architectural/` | A-01 to A-03 floor plans, A-04 south elevation and section |
+| `civil/` | C-01 site plan, levels and drainage |
+| `structural/` | S-01 foundations, S-02 floor framing |
+| `mechanical/` | M-01 to M-03 air conditioning, water and medical gases |
+| `electrical/` | E-01 to E-03 lighting and power |
+| `network/` | N-01 to N-03 network points, cables and access points |
+| `3d/index.html` | Interactive 3D model. Open it in a browser; it works without internet |
+
+`HMS_Building_Drawings.pdf` has all 16 sheets on A3.
+
+## One source
+
+`tools/building/building.js` holds the rooms, doors and network devices. The sheets, the 3D model and the Packet Tracer job are made from it.
+
+```powershell
+cd tools\building
+npm install
+node building.js                      # checks the plan and the walking distances
+node drawings.js sheets.html          # 16 SVG sheets, and one HTML file to print as a PDF
+node build3d.js                       # 3d/index.html
+node packet-tracer.js <folder>        # devices, addresses and commands for Packet Tracer
+```
+
+## Network simulation
+
+`packet-tracer.js` writes the devices, addresses and commands, and `packet-tracer-runner.js` builds the network from them in a script module inside Cisco Packet Tracer 9.0 (Extensions > Scripting). The wireless settings are made by hand; the steps are in the runner. The `.pkt` file that the sheets mention is not in this repository. Results: [network report](../../docs/HMS_Network_Report.pdf).
+
+## Projects looked at for ideas
+
+Only ideas were used, such as the courtyard and the separate public and emergency sides. The plan is original.
+
+- [Hospitals and health centers: 50 floor plan examples](https://www.archdaily.com/900366/hospitals-and-health-centers-50-floor-plan-examples)
+- [Hisham A. Alsager Cardiological Hospital, Kuwait](https://www.archdaily.com/780753/hospital-cardiologico-hisham-a-alsager-agi-architects)
+- [Subacute Hospital of Mollet](https://www.archdaily.com/477799/subacute-hospital-of-mollet-mario-corea-arquitectura)
+- [Meander Medical Center](https://www.archdaily.com/506479/meander-medical-center-atelierpro)

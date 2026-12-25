@@ -1,0 +1,56 @@
+# HMS - Hospital Management System
+
+**Care. Data. Control.** One hospital, designed from the database up to the building: a desktop application, its MySQL database, the network that carries it, and the building it runs in.
+
+![Dashboard](media/screenshots/dashboard.png)
+
+| | |
+|---|---|
+| **Application** | Java 21 Swing, 12 screens, 6 staff roles |
+| **Database** | MySQL 8: 25 tables, 17 triggers, 8 procedures and functions, 5 views |
+| **Tests** | 189 automated checks, 171 of them end to end on a real database |
+| **Network** | 3 floors, VLANs, OSPF and RIPv2, wireless with WPA2, tested in Cisco Packet Tracer |
+| **Building** | 16 drawing sheets and an interactive 3D model, all made from one data file |
+
+> Student project with sample data only. Not for real patients, and the drawings are not for construction.
+
+## Highlights
+
+### Security
+Salted PBKDF2 passwords (600,000 rounds), optional two-step sign-in, account lockout, encrypted backups (AES-256-GCM) and an audit log that refuses changes. The code was reviewed against OWASP ASVS 5.0, and the review lists what was fixed **and what is still open**: [security review](app/SECURITY_REVIEW.md).
+
+### Data structures that do real work
+A heap for the triage queue, an AVL tree for free appointment times, a trie for patient search and Dijkstra for the shortest way to a room, written from scratch. With 32,000 items they were 195 to 1,103 times faster than a plain list: [report with benchmarks](docs/HMS_Data_Structures_Report.pdf).
+
+| Emergency triage | Wards and rooms |
+|---|---|
+| ![Triage](media/screenshots/triage.png) | ![Wards](media/screenshots/nurse.png) |
+
+### Hospital network
+VLANs per department, routing between floors, an access list that protects the database server, and a hybrid cloud design on AWS: [network report](docs/HMS_Network_Report.pdf).
+
+![Network topology](diagrams/network/network_topology.png)
+
+### Building and 3D model
+Architectural, structural, electrical, mechanical, civil and network sheets: [all 16 sheets (PDF)](diagrams/building/HMS_Building_Drawings.pdf). For the 3D model, download [index.html](diagrams/building/3d/index.html) and open it in a browser; it works without internet, shows the network and finds the shortest way between two rooms.
+
+![3D model](media/screenshots/building_3d.jpg)
+
+### Analysis and design
+[Use cases](diagrams/analysis/use_case_diagram.png), [data flow](diagrams/analysis/dfd_level1.png), [appointment process](diagrams/analysis/bpmn1_appointment.png), [billing process](diagrams/analysis/bpmn2_dispense_billing.png), [class hierarchy](diagrams/uml/class_hierarchy.png)
+
+## Try it
+
+JDK 21, MySQL 8.0.31 or newer, and PowerShell:
+
+```powershell
+$env:DATABASE_URL = 'mysql://root:YOUR_PASSWORD@localhost:3306/hms'   # the database must exist
+.\run.ps1 -Setup
+.\run.ps1
+```
+
+Demo accounts, settings, tests and project layout are in the [guide](docs/GUIDE.md).
+
+## About this project
+
+HMS began as a university course project in 2026. This version was rebuilt and extended afterwards, with AI assistance (Claude Code).

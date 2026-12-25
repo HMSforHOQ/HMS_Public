@@ -1,0 +1,49 @@
+# Compiled Java classes
+*.class
+bin/
+out/
+
+# Local databases
+*.db
+
+# Secrets / local environment
+.env
+.env.*
+
+# Report builder dependencies
+node_modules/
+
+# Backups and logs
+*.hmsbak
+*.hmsbak.part
+*.log
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Database dumps and saved query sessions
+*.session.sql
+*.dump
+*dump*.sql
+*backup*.sql
+
+# Personal editor, tool and hosting settings (launch.json is shared: it holds no secrets)
+.vscode/*
+!.vscode/launch.json
+.idea/
+*.iml
+.claude/
+.railway/
+
+# Files made by Office, Packet Tracer and the operating system
+~$*
+*.pkt~
+*.bkp
+Thumbs.db
+Desktop.ini
+.DS_Store
