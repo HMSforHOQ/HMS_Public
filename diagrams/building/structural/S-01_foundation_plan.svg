@@ -115,7 +115,8 @@
 <text x="30.3" y="62.9" font-size="2" fill="#5B6470" text-anchor="middle" transform="rotate(-90 30.3 62.9)">6.45</text>
 <line x1="318" y1="158" x2="318" y2="148.8" stroke="#C9D0D8" stroke-width="1.2"/>
 <line x1="318" y1="143.2" x2="318" y2="131.2" stroke="#C9D0D8" stroke-width="1.2"/>
-<line x1="318" y1="125.6" x2="318" y2="98.8" stroke="#C9D0D8" stroke-width="1.2"/>
+<line x1="318" y1="125.6" x2="318" y2="119" stroke="#C9D0D8" stroke-width="1.2"/>
+<line x1="318" y1="113" x2="318" y2="98.8" stroke="#C9D0D8" stroke-width="1.2"/>
 <line x1="318" y1="92.4" x2="318" y2="50" stroke="#C9D0D8" stroke-width="1.2"/>
 <line x1="38" y1="158" x2="38" y2="50" stroke="#C9D0D8" stroke-width="1.2"/>
 <line x1="38" y1="158" x2="47.2" y2="158" stroke="#C9D0D8" stroke-width="1.2"/>
@@ -407,6 +408,9 @@
 <text x="304" y="240.4" font-size="2" fill="#091420" text-anchor="middle">15</text>
 <text x="324" y="240.4" font-size="2" fill="#091420" text-anchor="middle">20</text>
 <text x="327" y="240.4" font-size="2" fill="#091420" text-anchor="start">m</text>
+<line x1="324.6" y1="194.62" x2="321" y2="196.37" stroke="#007A66" stroke-width="0.5"/>
+<path d="M0 -11 L1.3 -8.4 L-1.3 -8.4 Z" fill="#007A66" transform="translate(330 192) rotate(244.09)"/>
+<text x="330" y="202.4" font-size="2.1" fill="#007A66" text-anchor="middle" font-weight="700">Qibla 244°</text>
 <circle cx="330" cy="192" r="6" fill="none" stroke="#091420" stroke-width="0.15" />
 <path d="M330 186.5 L332 195 L330 193.4 L328 195 Z" fill="#091420"/>
 <text x="330" y="184.8" font-size="3" fill="#091420" text-anchor="middle" font-weight="700">N</text>
@@ -427,6 +431,25 @@
 <text x="350" y="113" font-size="2.2" fill="#5B6470" text-anchor="start">Date</text>
 <text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-25</text>
 <line x1="346" y1="126" x2="414" y2="126" stroke="#C9D0D8" stroke-width="0.2"/>
+<text x="350" y="131.5" font-size="2.2" fill="#5B6470" text-anchor="start">Key plan</text>
+<rect x="350" y="133.64" width="47.6" height="18.36" fill="#CFF3EB" stroke="#091420" stroke-width="0.2" />
+<rect x="370.4" y="139.96" width="16.32" height="5.71" fill="#fff" stroke="#091420" stroke-width="0.2" />
+<rect x="401" y="146.8" width="8" height="4.4" fill="#00C9A7" stroke="#091420" stroke-width="0.2" />
+<text x="405" y="150" font-size="2.6" fill="#091420" text-anchor="middle" font-weight="700">1</text>
+<rect x="401" y="141.6" width="8" height="4.4" fill="#00C9A7" stroke="#091420" stroke-width="0.2" />
+<text x="405" y="144.8" font-size="2.6" fill="#091420" text-anchor="middle" font-weight="700">2</text>
+<rect x="401" y="136.4" width="8" height="4.4" fill="#00C9A7" stroke="#091420" stroke-width="0.2" />
+<text x="405" y="139.6" font-size="2.6" fill="#091420" text-anchor="middle" font-weight="700">3</text>
+<line x1="346" y1="158" x2="414" y2="158" stroke="#C9D0D8" stroke-width="0.2"/>
+<text x="350" y="163.5" font-size="2.2" fill="#5B6470" text-anchor="start">Revisions of the set</text>
+<text x="350" y="169" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">1</text>
+<text x="354" y="169" font-size="2.3" fill="#091420" text-anchor="start">First set: 16 sheets</text>
+<text x="350" y="174.8" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">2</text>
+<text x="354" y="174.8" font-size="2.3" fill="#091420" text-anchor="start">Storeys of 4.50 m, isolation room,</text>
+<text x="354" y="178.2" font-size="2.3" fill="#091420" text-anchor="start">fire, gas, power, roof: 24 sheets</text>
+<text x="350" y="184" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">3</text>
+<text x="354" y="184" font-size="2.3" fill="#091420" text-anchor="start">Screens, garden, ways of people</text>
+<text x="354" y="187.4" font-size="2.3" fill="#091420" text-anchor="start">and goods: 30 sheets</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>

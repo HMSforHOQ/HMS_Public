@@ -16,7 +16,7 @@ const core = f => [
   r(`K${f}6`, 'Staff stairs', 'core', 63, 6, 70, 9.6, [[63, 7.2, 1.4]].concat(f === 1 ? [[70, 7.4, 1.4]] : []), { stairs: 'x' }),
 ];
 const corridors = f => [
-  r(`H${f}N`, 'North corridor', 'corridor', 21, 17.7, 63, YN), r(`H${f}S`, 'South corridor', 'corridor', 21, YS, 63, 9.3),
+  r(`H${f}N`, 'North corridor', 'corridor', 21, 17.7, 63, YN, f === 1 ? [[44, 17.7, 1.8]] : []), r(`H${f}S`, 'South corridor', 'corridor', 21, YS, 63, 9.3, f === 1 ? [[32, 9.3, 1.8]] : []),   // two doors to the garden, one in each smoke compartment
   r(`H${f}W`, 'West corridor', 'corridor', 21, 9.3, XW, 17.7), r(`H${f}E`, 'East corridor', 'corridor', XE, 9.3, 63, 17.7),
 ];
 // Wall pieces that are left out: [x0,y0,x1,y1]
@@ -41,7 +41,8 @@ const floors = [
     r('A-101', 'A-101', 'ward', 56, YN, 63, 27, [[61, YN, 1.3]], { beds: 1, db: 'Private', bath: 1 }),
     r('F1-STO', 'Clean store', 'support', 63, 17.7, 70, 27, [[63, 19, 1.3]]),
     r('F1-ELE', 'Electrical room', 'support', 63, 13.6, 70, 17.7, [[70, 15.6, 1.6]]),
-    r('F1-STF', 'Staff room', 'staff', 63, 9.6, 70, 13.6, [[63, 11.6, 1]]),
+    r('F1-SVC', 'Service entrance', 'support', 63, 9.6, 70, 11.4, [[63, 10.5, 1.5], [70, 10.5, 1.5]]),   // goods come in and waste goes out here, away from the public side
+    r('F1-STF', 'Staff room', 'staff', 63, 11.4, 70, 13.6, [[63, 12.5, 1]]),
     r('F1-RAD', 'Radiology', 'clinical', 21, 0, 35, YS, [[31, YS, 1.4]]),
     r('F1-ER', 'Emergency', 'critical', 35, 0, 49, YS, [[43.4, YS, 1.8], [49, 3.4, 1.6]], { bays: 4 }),
     r('F1-TRI', 'Triage and ambulance hall', 'critical', 49, 0, 56, YS, [[52.5, 0, 2.4], [52.5, YS, 1.6]]),
@@ -100,7 +101,7 @@ const floors = [
     r('C-303', 'C-303', 'ward', 56, YN, 63, 27, [[61, YN, 1.3]], { beds: 2, db: 'General', bath: 1 }),
     r('F3-DAY', 'Day room', 'public', 63, 17.7, 70, 27, [[63, 19, 1.3]]),
     r('C-304', 'C-304', 'ward', 63, 9.6, 70, 17.7, [[63, 12.2, 1.3]], { beds: 1, db: 'Private', bath: 1 }),
-    r('F3-CSS', 'Sterile services', 'support', 28, 0, 42, YS, [[35, YS, 1.4]]),
+    r('F3-CSS', 'Sterile services', 'support', 28, 0, 42, YS, [[31, YS, 1.4], [39, YS, 1.4]]),
     r('F3-HR', 'Staff affairs', 'staff', 42, 0, 49, YS, [[45.5, YS, 1]]),
     r('F3-FIN', 'Finance', 'staff', 49, 0, 56, YS, [[52.5, YS, 1]]),
     r('F3-SRG', 'Surgeons office', 'staff', 56, 0, 63, YS, [[59.5, YS, 1]]),
@@ -198,7 +199,7 @@ function windows(f) {
     if (m.x0 === 0) for (const y of mid(m.y0, m.y1)) res.push({ x: 0, y, w: 3.6, h: false });
     if (m.x1 === W) for (const y of mid(m.y0, m.y1)) if (!m.doors.some(k => k[0] === W)) res.push({ x: W, y, w: 3, h: false });
   }
-  for (let x = 32; x < 54; x += 4) for (const y of [9.3, 17.7]) res.push({ x, y, w: 3.2, h: true });
+  for (let x = 32; x < 54; x += 4) for (const y of [9.3, 17.7]) if (f.n > 1 || !(y === 9.3 ? x === 32 : x === 44)) res.push({ x, y, w: 3.2, h: true });
   return res;
 }
 const area = m => (m.x1 - m.x0) * (m.y1 - m.y0);

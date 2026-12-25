@@ -236,14 +236,15 @@ findings(FIXED, $('#sec-filter').firstChild);
 // The model starts by itself shortly before it comes into view. The picture stays until it is ready.
 const start3d = () => { const f = el('iframe', { src: 'diagrams/building/3d/?embed', title: 'Interactive 3D model of the hospital' }); f.onload = () => $('#model img')?.remove(); $('#model').append(f); };
 if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); start3d(); } }, { rootMargin: '700px 0px' }).observe($('#building')); else start3d();
-const SHEETS = { Architectural: ['architectural', { 'Floor 1': 'A-01_floor_1_plan', 'Floor 2': 'A-02_floor_2_plan', 'Floor 3': 'A-03_floor_3_plan', 'Elevation and section': 'A-04_south_elevation_and_section', Roof: 'A-05_roof_plan', 'Wall and ceiling': 'A-06_wall_section_and_ceiling_space' }],
+const SHEETS = { Architectural: ['architectural', { Cover: 'A-00_cover_and_list_of_sheets', 'Floor 1': 'A-01_floor_1_plan', 'Floor 2': 'A-02_floor_2_plan', 'Floor 3': 'A-03_floor_3_plan', 'Elevation and section': 'A-04_south_elevation_and_section', Roof: 'A-05_roof_plan', 'Wall and ceiling': 'A-06_wall_section_and_ceiling_space', 'Window screens': 'A-07_screens_on_the_sunny_sides', 'Courtyard garden': 'A-08_courtyard_garden' }],
+  Ways: ['routes', { 'Floor 1': 'R-01_floor_1_ways_of_people_and_goods', 'Floor 2': 'R-02_floor_2_ways_of_people_and_goods', 'Floor 3': 'R-03_floor_3_ways_of_people_and_goods' }],
   Structural: ['structural', { Foundations: 'S-01_foundation_plan', 'Floor framing': 'S-02_floor_framing_floors_2_3_and_roof' }],
   Electrical: ['electrical', { 'Floor 1': 'E-01_floor_1_lighting_and_power', 'Floor 2': 'E-02_floor_2_lighting_and_power', 'Floor 3': 'E-03_floor_3_lighting_and_power', 'Single line': 'E-04_electrical_single_line_diagram' }],
   Mechanical: ['mechanical', { 'Floor 1': 'M-01_floor_1_air_conditioning_water_and_gases', 'Floor 2': 'M-02_floor_2_air_conditioning_water_and_gases', 'Floor 3': 'M-03_floor_3_air_conditioning_water_and_gases', 'Medical gas': 'M-04_medical_gas_diagram' }],
   Civil: ['civil', { 'Site, levels and drainage': 'C-01_site_plan_levels_and_drainage' }],
   Network: ['network', { 'Floor 1': 'N-01_floor_1_network_plan', 'Floor 2': 'N-02_floor_2_network_plan', 'Floor 3': 'N-03_floor_3_network_plan', Riser: 'N-04_network_riser_diagram' }],
   Fire: ['fire', { 'Floor 1': 'F-01_floor_1_fire_plan', 'Floor 2': 'F-02_floor_2_fire_plan', 'Floor 3': 'F-03_floor_3_fire_plan' }] };
-const SHEET_ICON = { Architectural: 'plan', Structural: 'columns', Electrical: 'bolt', Mechanical: 'wind', Civil: 'hill', Network: 'net', Fire: 'flame' };
+const SHEET_ICON = { Architectural: 'plan', Ways: 'route', Structural: 'columns', Electrical: 'bolt', Mechanical: 'wind', Civil: 'hill', Network: 'net', Fire: 'flame' };
 const opener = (text, src, title) => el('button', { type: 'button', className: 'linkish', textContent: text, ariaLabel: title, onclick: () => view(src, title) });
 for (const g in SHEETS) { const [dir, s] = SHEETS[g]; $('#sheets').append(el('div', { className: 'group' }, el('b', {}, icon(SHEET_ICON[g]), g), el('div', {}, ...Object.keys(s).map((t) => opener(t, `diagrams/building/${dir}/${s[t]}.svg`, `${g}: ${t}`))))); }
 

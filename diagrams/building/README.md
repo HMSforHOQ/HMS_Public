@@ -5,7 +5,8 @@ Student concept design. It is not for construction: a licensed engineer must che
 
 | Folder | Sheets |
 |---|---|
-| `architectural/` | A-01 to A-03 floor plans, A-04 south elevation and section, A-05 roof, A-06 wall section and ceiling space |
+| `architectural/` | A-00 cover and list of sheets, A-01 to A-03 floor plans, A-04 south elevation and section, A-05 roof, A-06 wall section and ceiling space, A-07 window screens, A-08 courtyard garden |
+| `routes/` | R-01 to R-03 ways of visitors, patients, staff, clean goods and waste |
 | `civil/` | C-01 site plan, levels and drainage |
 | `structural/` | S-01 foundations, S-02 floor framing |
 | `mechanical/` | M-01 to M-03 air conditioning, water and medical gases, M-04 medical gas diagram |
@@ -14,18 +15,19 @@ Student concept design. It is not for construction: a licensed engineer must che
 | `network/` | N-01 to N-03 network points, cables and access points, N-04 riser diagram |
 | `3d/index.html` | Interactive 3D model. Open it in a browser; it works without internet |
 
-`HMS_Building_Drawings.pdf` has all 24 sheets on A3.
+`HMS_Building_Drawings.pdf` has all 30 sheets on A3.
 
 ## One source
 
-`tools/building/building.js` holds the rooms, doors and network devices. The sheets, the 3D model and the Packet Tracer job are made from it. Its check also covers the clear corridor width (2.45 m or more) and the beds in a room (4 or fewer).
+`tools/building/building.js` holds the rooms, doors and network devices, and `design.js` the window screens, the garden and the ways. The sheets, the 3D model and the Packet Tracer job are made from it. Its check also covers the clear corridor width (2.45 m or more) and the beds in a room (4 or fewer).
 
 ```powershell
 cd tools\building
 npm install
 node building.js                      # checks the plan and the walking distances
+node design.js                        # checks the screens, the garden and the ways
 node fire.js                          # checks the ways out, hose cabinets and smoke compartments
-node drawings.js sheets.html          # 24 SVG sheets, and one HTML file to print as a PDF
+node drawings.js sheets.html          # 30 SVG sheets, and one HTML file to print as a PDF
 node build3d.js                       # 3d/index.html
 node packet-tracer.js <folder>        # devices, addresses and commands for Packet Tracer
 ```

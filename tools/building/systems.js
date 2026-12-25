@@ -12,10 +12,8 @@ module.exports = ({ sheet, grid, plan, label, wrap, tree, flow, power, DIRTY, C 
   // ---------- Fire ----------
   for (const f of B.floors) {
     const g = sheet(`F-0${f.n}`, `${f.name} fire plan`, 250, 'fire'), b = F.barrier[f.n], c = B.courtyard; grid(g); plan(g, f, true);
-    const tint = (x0, y0, x1, y1, w) => { if (x1 > x0) g.mrect(x0, y0, x1, y1, w ? '#FDF3E1' : '#E6F1FB', 'none', 0); };
     // compartments below the walls
-    const wallsNow = g.s.splice(0); const gridPart = wallsNow;
-    for (const m of f.rooms) { if (m.garden) { g.mrect(m.x0, m.y0, m.x1, m.y1, '#EEF6E9', 'none', 0); continue; } if (m.y0 > 9 && m.y1 < 18) { tint(m.x0, m.y0, m.x1, m.y1, m.x0 < 35); continue; } const x = m.y0 + m.y1 > 27 ? b.n : b.s; tint(m.x0, m.y0, Math.min(m.x1, x), m.y1, true); tint(Math.max(m.x0, x), m.y0, m.x1, m.y1, false); }
+    const gridPart = g.s.splice(0); for (const m of f.rooms) if (m.garden) g.mrect(m.x0, m.y0, m.x1, m.y1, '#EEF6E9', 'none', 0); for (const [x0, y0, x1, y1, east] of F.zones(f)) g.mrect(x0, y0, x1, y1, east ? '#E6F1FB' : '#FDF3E1', 'none', 0);
     g.s.push(...gridPart.filter(t => !/fill="(#fff|#F6FAF3|#DDEFD6)" stroke="none"/.test(t)));
     // sprinklers and detectors
     let heads = 0, smoke = 0; const gas = m => /Server|Network|Electrical/.test(m.name);
@@ -38,9 +36,10 @@ module.exports = ({ sheet, grid, plan, label, wrap, tree, flow, power, DIRTY, C 
     g.mpoly(far.way, GREEN, 0.7, '1.6 0.8'); g.circ(g.X(far.way[0][0]), g.Y(far.way[0][1]), 1.1, GREEN, '#fff', 0.2);
     for (const m of f.rooms) if (m.kind !== 'corridor' && !/Riser/.test(m.name)) { const cx = (m.x0 + m.x1) / 2, small = wide(m) < 3; wrap(m.name, Math.max(7, Math.floor(wide(m) * 4 / 1.05))).forEach((l, i) => g.text(l, g.X(cx), g.Y((m.y0 + m.y1) / 2) + (small ? 0.4 : 0.6) + i * 2.1, 1.8, { a: 'middle', c: '#2B333C' })); }
     for (const [x, y] of F.cabinets(f)) g.rect(g.X(x) - 1.3, g.Y(y) - 1.3, 2.6, 2.6, RED, '#fff', 0.2).text('H', g.X(x), g.Y(y) + 0.8, 2.1, { a: 'middle', b: 1, c: '#fff' });
-    const signs = f.rooms.filter(m => m.stairs).map(m => [m.x0 - 0.9, m.doors[0][1] + 1.35]).concat(f.n === 1 ? [[3.5, 1], [52.5, 1], [68.8, 8.6]] : []);
+    const signs = f.rooms.filter(m => m.stairs).map(m => [m.x0 - 0.9, m.doors[0][1] + 1.35]).concat(f.n === 1 ? [[3.5, 1], [52.5, 1], [68.6, 10.9], [68.8, 8.6]] : []);
     for (const [x, y] of signs) { g.rect(g.X(x) - 2.6, g.Y(y) - 1.2, 5.2, 2.4, GREEN, '#fff', 0.2).text('EXIT', g.X(x), g.Y(y) + 0.7, 1.9, { a: 'middle', b: 1, c: '#fff' }); g.circ(g.X(x), g.Y(y) + 2.5, 0.8, '#fff', RED, 0.5); }
     if (f.n === 1) { g.rect(g.X(7.2), g.Y(9) - 1.4, 7, 2.8, NAVY, '#fff', 0.2).text('FACP', g.X(7.2) + 3.5, g.Y(9) + 0.7, 2, { a: 'middle', b: 1, c: '#fff' }); }
+    if (f.n === 1) g.mtext('Garden: two ways out, one to each compartment', 42, 12.6, 1.9, { c: MUTED });
     g.mtext('WEST COMPARTMENT', f.n === 3 ? 17 : 10.5, 14.35, 2.1, { b: 1, c: ORANGE, halo: 1 }).mtext('EAST COMPARTMENT', 47, 14.35, 2.1, { b: 1, c: BLUE, halo: 1 });
     g.h('Checked on this floor', 14, 178); g.table(14, 182, [['Item', 50], ['Plan', 24], ['Limit', 24]], [
       ['West smoke compartment', area[0].toFixed(0) + ' m²', F.LIMIT.area + ' m²'], ['East smoke compartment', area[1].toFixed(0) + ' m²', F.LIMIT.area + ' m²'],
@@ -140,7 +139,7 @@ module.exports = ({ sheet, grid, plan, label, wrap, tree, flow, power, DIRTY, C 
     const g = sheet('A-05', 'Roof plan', 250, 'architectural'), c = B.courtyard, t = B.floors[2].rooms.find(m => m.garden); grid(g);
     g.mrect(0, 0, B.W, B.D, '#F1F3F5', NAVY, 0.9); g.mrect(0.3, 0.3, B.W - 0.3, B.D - 0.3, 'none', NAVY, 0.25);
     for (const q of [c, t]) { g.mrect(q.x0, q.y0, q.x1, q.y1, '#DDEFD6', NAVY, 0.7); g.mrect(Math.max(0, q.x0 - 0.3), q.y0 - 0.3, Math.min(q.x1 + 0.3, B.W), q.y1 + 0.3, 'none', NAVY, 0.2); }
-    tree(g, 33.5, 13.5, 1.8); tree(g, 39, 12.4, 1.5); tree(g, 46, 14.6, 1.8); tree(g, 50.8, 12.6, 1.5); g.mtext('Open to the courtyard, floor 1', 42, 16.3, 2.4, { c: '#2F5D23', halo: 1 }).mtext('Roof garden, floor 3', 7, 13.4, 2.4, { c: '#2F5D23', halo: 1 });
+    require('./design').garden.trees.forEach(q => tree(g, ...q)); g.mtext('Open to the courtyard, floor 1', 42, 16.3, 2.4, { c: '#2F5D23', halo: 1 }).mtext('Roof garden, floor 3', 7, 13.4, 2.4, { c: '#2F5D23', halo: 1 });
     // falls to two valleys above the corridors
     const V = [7.9, 19.1]; const drains = []; for (const y of V) for (const x of [18, 28, 38, 48, 58, 67]) drains.push([x, y]);
     g.mpoly([[14.5, V[0]], [69.5, V[0]]], '#0F8FB3', 0.4, '3 1').mpoly([[14.5, V[1]], [69.5, V[1]]], '#0F8FB3', 0.4, '3 1').mpoly([[1, 3.2], [13.5, 3.2]], '#0F8FB3', 0.4, '3 1').mpoly([[1, 26.3], [13.5, 26.3]], '#0F8FB3', 0.4, '3 1'); drains.push([4, 3.2], [4, 26.3]);
@@ -162,7 +161,7 @@ module.exports = ({ sheet, grid, plan, label, wrap, tree, flow, power, DIRTY, C 
 
   // ---------- Detailed section ----------
   {
-    const g = sheet('A-06', 'Wall section and ceiling space', 0, 'architectural'), k = 20, x0 = 44, X = y => x0 + (y - 17.7) * k, Y = z => 168 - z * k, CON = '#B9C0C8', INS = '#F9E3A0', q = (a, b, z0, z1, f, c = NAVY, w = 0.25, more) => g.rect(X(a), Y(z1), (b - a) * k, (z1 - z0) * k, f, c, w, more), E = B.GY[4], N = B.D;
+    const g = sheet('A-06', 'Wall section and ceiling space', 0, 'architectural'), cuts = g.cuts = [['B', 38.5, 17, 28]], floors = g.floors = [2], part = g.part = [[35, 17.7, 42, 27]], k = 20, x0 = 44, X = y => x0 + (y - 17.7) * k, Y = z => 168 - z * k, CON = '#B9C0C8', INS = '#F9E3A0', q = (a, b, z0, z1, f, c = NAVY, w = 0.25, more) => g.rect(X(a), Y(z1), (b - a) * k, (z1 - z0) * k, f, c, w, more), E = B.GY[4], N = B.D;
     g.h('Section B-B through room B-201 and the north corridor, floor 2, 1:50', 14, 20);
     const slab = z => { q(17.55, 27.15, z - 0.28, z - 0.06, CON); q(17.55, 27.15, z - 0.06, z, '#E4E0D6', NAVY, 0.15); for (const y of [17.7, E, N]) q(y - (y === N ? 0.25 : 0.2), y + (y === N ? 0.15 : 0.2), z - 0.76, z - 0.28, CON); };
     q(17.7, E, 0, 3, '#fff', 'none', 0); q(E, 27, 0, 3, '#FDF6F6', 'none', 0); slab(0); slab(ST);

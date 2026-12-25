@@ -1,6 +1,6 @@
 // Draws the building sheets as SVG (A3, 1 unit = 1 mm) into diagrams/building/<discipline>/ and one HTML file for the PDF.
 const fs = require('fs'), path = require('path');
-const B = require('./building'), { furnish, bath } = require('./furniture');
+const B = require('./building'), { furnish, bath } = require('./furniture'), P3 = require('./design');
 const OUT = path.join(__dirname, '../../diagrams/building'), HTML = process.argv[2];
 const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, '../../media/logo/logo_small.png')).toString('base64');
 const NAVY = '#091420', TEAL = '#00C9A7', DEEP = '#007A66', MUTED = '#5B6470', RED = '#C9353A', BLUE = '#2559C7', AMBER = '#A86400', LINE = '#C9D0D8';
@@ -31,7 +31,8 @@ class Sheet {
     return this.rect(x, y, w, rh + 0.4 + rows.length * rh, 'none', LINE);
   }
   notes(x, y, lines, z = 2.3, gap = 4) { lines.forEach((t, i) => this.text(t, x, y + i * gap, z)); return this; }
-  north(x, y) { return this.circ(x, y, 6).raw(`<path d="M${x} ${y - 5.5} L${x + 2} ${y + 3} L${x} ${y + 1.4} L${x - 2} ${y + 3} Z" fill="${NAVY}"/>`).text('N', x, y - 7.2, 3, { a: 'middle', b: 1 }); }
+  // a = angle on the sheet in degrees from north; the small teal arrow shows the direction of prayer
+  north(x, y) { const a = P3.qibla, s = Math.sin(a * Math.PI / 180), c = -Math.cos(a * Math.PI / 180); this.line(x + 6 * s, y + 6 * c, x + 10 * s, y + 10 * c, DEEP, 0.5).raw(`<path d="M0 -11 L1.3 -8.4 L-1.3 -8.4 Z" fill="${DEEP}" transform="translate(${x} ${y}) rotate(${n(a)})"/>`).text(`Qibla ${a.toFixed(0)}°`, x, y + 10.4, 2.1, { a: 'middle', c: DEEP, b: 1 }); return this.circ(x, y, 6).raw(`<path d="M${x} ${y - 5.5} L${x + 2} ${y + 3} L${x} ${y + 1.4} L${x - 2} ${y + 3} Z" fill="${NAVY}"/>`).text('N', x, y - 7.2, 3, { a: 'middle', b: 1 }); }
   scalebar(x, y) { const u = 5 * this.k; for (let i = 0; i < 4; i++) this.rect(x + i * u, y, u, 1.4, i % 2 ? '#fff' : NAVY); for (let i = 0; i <= 4; i++) this.text(i * 5, x + i * u, y + 4.4, 2, { a: 'middle' }); return this.text('m', x + 4 * u + 3, y + 4.4, 2); }
   svg() {
     const T = 346, f = [];
@@ -42,10 +43,18 @@ class Sheet {
     const kv = [['Sheet', this.title], ['Discipline', this.dir[0].toUpperCase() + this.dir.slice(1)], ['Scale', this.scale ? `1:${this.scale} on A3` : 'As shown, on A3'], ['Units', 'Metres, unless noted'], ['Date', '2026-12-25']];
     kv.forEach(([a, b], i) => { t.text(a, T + 4, 61 + i * 13, 2.2, { c: MUTED }); wrap(b, 30).forEach((l, j) => t.text(l, T + 4, 65.2 + i * 13 + j * 3.4, 2.9, { b: 1 })); });
     t.line(T, 126, 414, 126, LINE);
+    // key plan: where this sheet is in the building, and the cut lines
+    const f1 = /^Floor (\d)/.exec(this.title), on = this.floors || (f1 ? [+f1[1]] : [1, 2, 3]), k = 0.68, X = x => T + 4 + x * k, Y = y => 152 - y * k, c = B.courtyard, box = (x0, y0, x1, y1, fill) => t.rect(X(x0), Y(y1), (x1 - x0) * k, (y1 - y0) * k, fill, NAVY, 0.2);
+    t.text('Key plan', T + 4, 131.5, 2.2, { c: MUTED }); if (this.no[0] !== 'C') { box(0, 0, B.W, B.D, this.part ? '#fff' : '#CFF3EB'); if (this.part) for (const q of this.part) box(...q, '#CFF3EB'); box(c.x0, c.y0, c.x1, c.y1, this.part && this.no === 'A-08' ? '#CFF3EB' : '#fff'); } else box(0, 0, B.W, B.D, '#CFF3EB');
+    for (const [q, x, y0, y1] of this.cuts || []) { t.line(X(x), Y(y0), X(x), Y(y1), RED, 0.35, '2 0.8').text(q, X(x) + 0.8, Y(y1) - 0.6, 2.2, { b: 1, c: RED }); }
+    for (const i of [1, 2, 3]) t.rect(T + 55, 152 - i * 5.2, 8, 4.4, on.includes(i) ? TEAL : '#fff', NAVY, 0.2).text(i, T + 59, 155.2 - i * 5.2, 2.6, { a: 'middle', b: 1 });
+    t.line(T, 158, 414, 158, LINE).text('Revisions of the set', T + 4, 163.5, 2.2, { c: MUTED });
+    REVISIONS.reduce((y, r, i) => { t.text(i + 1, T + 4, y, 2.5, { b: 1 }); r.forEach((l, j) => t.text(l, T + 8, y + j * 3.4, 2.3)); return y + r.length * 3.4 + 2.4; }, 169);
     t.line(T, 250, 414, 250, LINE).text('Student concept design. Not for construction.', T + 4, 255.5, 2.3).text('A licensed engineer must check it before any use.', T + 4, 259, 2.3).line(T, 263, 414, 263, LINE).text('Sheet number', T + 4, 269, 2.2, { c: MUTED }).text(this.no, T + 4, 283, 12, { b: 1 });
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm" font-family="Segoe UI, Arial, sans-serif"><rect width="420" height="297" fill="#fff"/>${this.s.join('\n')}${f.join('\n')}</svg>`;
   }
 }
+const REVISIONS = [['First set: 16 sheets'], ['Storeys of 4.50 m, isolation room,', 'fire, gas, power, roof: 24 sheets'], ['Screens, garden, ways of people', 'and goods: 30 sheets']];
 const wrap = (t, m) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= m) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
 const sheets = [], sheet = (...a) => { const s = new Sheet(...a); sheets.push(s); return s; };
 const T = 346;
@@ -68,9 +77,9 @@ function plan(g, f, faint) {
   const wall = faint ? '#8E97A2' : NAVY;
   for (const m of f.rooms) g.mrect(m.x0, m.y0, m.x1, m.y1, m.garden ? '#DDEFD6' : faint ? '#fff' : FILL[m.kind], 'none', 0);
   const c = B.courtyard; g.mrect(c.x0, c.y0, c.x1, c.y1, faint ? '#F6FAF3' : '#DDEFD6', 'none', 0);
-  if (!faint) { tree(g, 33.5, 13.5, 1.8); tree(g, 39, 12.4, 1.5); tree(g, 46, 14.6, 1.8); tree(g, 50.8, 12.6, 1.5); g.mtext(f.n === 1 ? 'Courtyard garden' : 'Open to courtyard below', 42, 16.2, 2.4, { c: '#2F5D23' }); }
+  if (!faint) { if (f.n === 1) garden(g); else P3.garden.trees.forEach(q => tree(g, ...q)); g.mtext(f.n === 1 ? 'Courtyard garden' : 'Open to the garden below', 42, f.n === 1 ? 15.55 : 16.2, 2.4, { c: '#2F5D23' }); }
   for (const m of f.rooms) {
-    if (!faint) for (const q of furnish(m)) g.mrect(q.x, q.y, q.x + q.w, q.y + q.h, '#fff', MUTED, 0.12);
+    if (!faint) for (const q of furnish(m)) g.mrect(q.x, q.y, q.x + q.w, q.y + q.h, '#fff', MUTED, 0.12, q.a ? `transform="rotate(${n(q.a)} ${g.X(q.x + q.w / 2)} ${g.Y(q.y + q.h / 2)})"` : '');
     if (!faint) for (const q of furnish(m)) if (q.t === 'bed') q.w > q.h ? g.mrect(q.x + q.w - 0.5, q.y + 0.15, q.x + q.w - 0.1, q.y + q.h - 0.15, '#E3E6EA', MUTED, 0.1) : g.mrect(q.x + 0.15, m.y0 < 14 ? q.y + 0.1 : q.y + q.h - 0.5, q.x + q.w - 0.15, m.y0 < 14 ? q.y + 0.5 : q.y + q.h - 0.1, '#E3E6EA', MUTED, 0.1);
     if (m.stairs) { const y = (m.y0 + m.y1) / 2; for (let x = m.x0 + 1.7; x < m.x1 - 1.2; x += 0.3) g.mpoly([[x, m.y0 + 0.1], [x, m.y1 - 0.1]], MUTED, 0.1); g.mpoly([[m.x0 + 1.7, y], [m.x1 - 1.3, y]], wall, 0.3); }
     if (m.lifts) for (const x of m.lifts) { g.mrect(x - 1.15, m.y0 + 0.2, x + 1.15, m.y1 - 0.15, '#fff', MUTED, 0.15); g.mpoly([[x - 1.15, m.y0 + 0.2], [x + 1.15, m.y1 - 0.15]], MUTED, 0.1); g.mpoly([[x + 1.15, m.y0 + 0.2], [x - 1.15, m.y1 - 0.15]], MUTED, 0.1); }
@@ -80,6 +89,15 @@ function plan(g, f, faint) {
   for (const w of B.windows(f)) { const a = w.h ? [w.x - w.w / 2, w.y, w.x + w.w / 2, w.y] : [w.x, w.y - w.w / 2, w.x, w.y + w.w / 2]; g.line(g.X(a[0]), g.Y(a[1]), g.X(a[2]), g.Y(a[3]), '#fff', faint ? 0.3 : 0.9).line(g.X(a[0]), g.Y(a[1]), g.X(a[2]), g.Y(a[3]), faint ? '#8E97A2' : BLUE, 0.2); }
   if (!faint) for (const m of f.rooms) for (const [x, y, w] of m.doors) if (m.lifts) g.mpoly([[x - w / 2, y], [x + w / 2, y]], MUTED, 0.3); else door(g, m, x, y, w);
 }
+/** The courtyard garden, the same on every scale. */
+function garden(g) {
+  const q = P3.garden, c = B.courtyard, s = q.square; g.mrect(c.x0, c.y0, c.x1, c.y1, '#F3EDE1', 'none', 0);
+  for (const b of q.green) g.mrect(...b, '#CFE6C3', '#5E9A4C', 0.12); q.surfaces.forEach((b, i) => g.mrect(...b.slice(0, 4), ['#DDD6C8', '#E9DDBE', '#D9BE98'][i], 'none', 0));
+  g.raw(`<path d="${P3.star.map(([x, y], i) => (i ? 'L' : 'M') + g.X(s.x + (x - 0.5) / P3.STAR * s.r) + ' ' + g.Y(s.y + (y - 0.5) / P3.STAR * s.r)).join(' ')} Z" fill="#fff" stroke="${DEEP}" stroke-width="0.25"/>`);
+  for (const b of q.raised) g.mrect(...b, '#9CCB86', '#7A5B3A', 0.35); for (const b of q.benches) g.mrect(...b, '#B98D5A', '#7A5B3A', 0.12); g.mpoly([q.rail.slice(0, 2), q.rail.slice(2)], NAVY, 0.4); for (const t of q.trees) tree(g, ...t);
+}
+/** Screens as a thin line in front of the outside wall. */
+function screenLines(g, f) { for (const s of P3.screens(f)) { const o = P3.OUT, a = s.side === 'south' ? [[s.x - s.w / 2, -o], [s.x + s.w / 2, -o]] : [[s.x + (s.side === 'west' ? -o : o), s.y - s.w / 2], [s.x + (s.side === 'west' ? -o : o), s.y + s.w / 2]]; g.mpoly(a, '#A8743A', 0.7, '1 0.35'); } }
 function tree(g, x, y, r) { g.circ(g.X(x), g.Y(y), r * g.k, '#C5E3B8', '#5E9A4C', 0.15).circ(g.X(x), g.Y(y), 0.4, '#5E9A4C', 'none'); }
 function door(g, m, x, y, w) {
   const h = y === m.y0 || y === m.y1, into = h ? (y === m.y0 ? 1 : -1) : (x === m.x0 ? 1 : -1), parts = w > 1.25 ? [[-1, w / 2], [1, w / 2]] : [[-1, w]];
@@ -101,7 +119,8 @@ const label = (g, m, extra, z = 2.1) => {
 // ---------- Architectural ----------
 for (const f of B.floors) {
   const g = sheet(`A-0${f.n}`, `${f.name} plan`, 250, 'architectural');
-  grid(g); plan(g, f); for (const m of f.rooms) label(g, m, [B.area(m).toFixed(1) + ' m²']);
+  g.cuts = [['A', 42, -2, 29]].concat(f.n === 2 ? [['B', 38.5, 17, 29]] : []); for (const [t, x, y0, y1] of g.cuts) for (const y of [y0 + (t === 'B' ? 0 : 0), y1 - 0.6]) if (!(t === 'B' && y < 20)) g.mpoly([[x, y - 0.7], [x, y + 0.7]], RED, 0.5).mtext(t, x + 0.7, y - 0.3, 2.6, { b: 1, c: RED });
+  grid(g); plan(g, f); screenLines(g, f); for (const m of f.rooms) label(g, m, [B.area(m).toFixed(1) + ' m²']);
   for (const m of f.rooms.filter(k => k.kind === 'corridor' && /North|South/.test(k.name))) g.mtext(`${m.name} - ${(m.y1 - m.y0 - B.WALL).toFixed(2)} m clear`, 43, (m.y0 + m.y1) / 2 - 0.2, 2, { c: MUTED });
   if (f.n === 1) { g.mtext('MAIN ENTRANCE', 3.5, -1.8, 2.4, { b: 1, c: DEEP }); g.mtext('AMBULANCE', 52.5, -1.8, 2.4, { b: 1, c: RED }); }
   g.h(`${f.name}: ${f.use}`, 14, 176);
@@ -111,14 +130,22 @@ for (const f of B.floors) {
   g.h('Colours', 244, 183); Object.keys(KIND).forEach((k, i) => g.rect(244, 187 + i * 6, 7, 4, FILL[k]).text(KIND[k], 253, 190.2 + i * 6, 2.4));
   g.scalebar(244, 236).north(330, 192);
   const total = f.rooms.reduce((s, m) => s + (m.garden ? 0 : B.area(m)), 0);
-  g.notes(244, 250, [`Indoor area ${total.toFixed(0)} m². Courtyard ${B.area(B.courtyard).toFixed(0)} m².`, `Outside walls 0.30 m, inside walls 0.20 m, storey ${B.STOREY.toFixed(2)} m.`, 'Room numbers and bed counts are the ones in the HMS database.', ...(f.n === 2 ? ['B-203 and B-204 are two bays of 3 beds each. The isolation room is not in the database.'] : []), 'Door positions follow the distances of the HMS hospital map.']);
+  g.line(244, 230.5, 251, 230.5, '#A8743A', 0.7, '1 0.35').text('Screen, sheet A-07', 253, 231.3, 2.4); g.notes(244, 250, [`Indoor area ${total.toFixed(0)} m². Courtyard ${B.area(B.courtyard).toFixed(0)} m².`, `Outside walls 0.30 m, inside walls 0.20 m, storey ${B.STOREY.toFixed(2)} m.`, 'Room numbers and bed counts are the ones in the HMS database.', ...(f.n === 2 ? ['B-203 and B-204 are two bays of 3 beds each. The isolation room is not in the database.'] : []), 'Door positions follow the distances of the HMS hospital map.'], 2.3, 3.6);
 }
+/** A screen of w x h metres as one path, k mm for a metre. Not an SVG pattern: printing turns a pattern into a very large picture. */
+function lattice(g, x, y, w, h, k) {
+  const t = P3.TILE * k, nx = Math.round(w / P3.TILE), ny = Math.round(h / P3.TILE), in01 = (v, m) => Math.min(m, Math.max(0, v)), d = [`M0 0H${n(nx * t)}V${n(ny * t)}H0Z`], hole = (p, i, j) => d.push(p.map(([a, b], q) => (q ? 'L' : 'M') + n(in01(a + i, nx) * t) + ' ' + n(in01(b + j, ny) * t)).join('') + 'Z');
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) { hole(P3.cross, i, j); if (i < nx && j < ny) hole(P3.star, i, j); }
+  g.raw(`<path transform="translate(${n(x)} ${n(y)})" fill-rule="evenodd" fill="#A8743A" d="${d.join('')}"/>`).rect(x, y, w * k, h * k, 'none', '#8A5A2B', 0.25);
+}
+const hatchMark = (g, x, y, r) => g.raw(`<path d="M${n(x - r)} ${n(y - r * 0.8)} L${n(x + r)} ${n(y - r * 0.8)} L${n(x)} ${n(y + r)} Z" fill="${RED}" stroke="#fff" stroke-width="0.3"/>`);
 { // section and elevation
   const g = sheet('A-04', 'South elevation and section', 0, 'architectural'); g.k = 4; const F = B.STOREY, H = 3 * F;
   const base = 110, ex = x => 38 + x * 4, ey = z => base - z * 4;
   g.h('South elevation, 1:250', 14, 24); for (const [, x0, , x1, , h] of B.roofUnits) if (h > 1.1) g.rect(ex(x0), ey(H + h), (x1 - x0) * 4, h * 4, '#E3E8EE', NAVY, 0.2); g.rect(ex(0), ey(H + 1.1), 280, (H + 1.1) * 4, '#F7F8FA', NAVY, 0.35); g.line(14, base, 338, base, NAVY, 0.7);
   for (let i = 0; i <= 3; i++) g.line(ex(0) - 14, ey(i * F), ex(70), ey(i * F), MUTED, 0.13, '2 1').text(`+${(i * F).toFixed(2)}`, ex(0) - 23, ey(i * F) - 0.8, 2.3);
-  B.floors.forEach((f, i) => { for (const w of B.windows(f)) if (w.h && w.y === 0) { g.rect(ex(w.x - w.w / 2), ey(i * F + 2.8), w.w * 4, 1.9 * 4, '#DCE9FB', BLUE, 0.2); for (let k = 0; k < 3; k++) g.line(ex(w.x - w.w / 2) - 1, ey(i * F + 2.95) - k * 0.001, ex(w.x + w.w / 2) + 1, ey(i * F + 2.95), NAVY, 0.6); } });
+  B.floors.forEach((f, i) => { for (const w of B.windows(f)) if (w.h && w.y === 0) { g.rect(ex(w.x - w.w / 2), ey(i * F + 2.8), w.w * 4, 1.9 * 4, '#DCE9FB', BLUE, 0.2); for (let k = 0; k < 3; k++) if (!i) g.line(ex(w.x - w.w / 2) - 1, ey(i * F + 2.95) - k * 0.001, ex(w.x + w.w / 2) + 1, ey(i * F + 2.95), NAVY, 0.6); } });
+  g.cuts = [['A', 42, -2, 29]]; B.floors.forEach((f, i) => { for (const s of P3.screens(f)) if (s.side === 'south') { lattice(g, ex(s.x - s.w / 2), ey(i * F + s.z1), s.w, s.z1 - s.z0, 4); if (s.hatch) hatchMark(g, ex(s.x), ey(i * F + 1.8), 1.7); } });
   g.rect(ex(2.3), ey(2.8), 9.6, 11.2, '#CFF3EB', NAVY, 0.25).rect(ex(0.5), ey(3.3), 24, 1.6, TEAL, NAVY).text('HOSPITAL', ex(35), ey(H + 0.2), 3.2, { a: 'middle', b: 1, c: DEEP }).text('Main entrance', ex(3.5), base + 4, 2.3, { a: 'middle' });
   g.rect(ex(51.3), ey(2.8), 9.6, 11.2, '#FBDCDC', NAVY, 0.25).rect(ex(48), ey(3.5), 36, 1.6, RED, NAVY).text('EMERGENCY', ex(52.5), ey(3.17), 1.7, { a: 'middle', b: 1, c: '#fff' }).text('Ambulance entrance', ex(52.5), base + 4, 2.3, { a: 'middle' });
   const k = 6, b2 = 236, sx = y => 80 + y * k, sy = z => b2 - z * k;
@@ -135,10 +162,10 @@ for (const f of B.floors) {
     if (b - a > 5) g.line(sx(a === 0 ? 0 : 27), sy(i * F + 2.8), sx(a === 0 ? 0 : 27), sy(i * F + 0.9), '#7FB0F5', 1.1); else g.line(sx(a > 10 ? a : b), sy(i * F + 3), sx(a > 10 ? a : b), sy(i * F + 0.2), '#7FB0F5', 1.1);
   }
   for (const y of B.GY) g.rect(sx(y) - 0.25 * k, b2, 0.5 * k, 1.2 * k, '#C9D0D8', NAVY, 0.2); for (const y of B.GY) g.rect(sx(y) - 4, sy(-1.2), 8, 0.5 * k, '#C9D0D8', NAVY, 0.2);
-  for (const [y, r] of [[11.5, 1.1], [15.4, 1.3]]) g.line(sx(y), b2, sx(y), sy(2.4), '#7A5B3A', 1).circ(sx(y), sy(3.4), r * k, '#C5E3B8', '#5E9A4C');
+  for (const [y, r] of [[13.5, 1.35]]) g.line(sx(y), b2, sx(y), sy(2.4), '#7A5B3A', 1).circ(sx(y), sy(3.4), r * k, '#C5E3B8', '#5E9A4C');
   g.text('Courtyard', sx(13.5), sy(6.5), 3, { a: 'middle', b: 1, c: '#2F5D23' }).text('daylight to both corridors', sx(13.5), sy(5.8), 2.3, { a: 'middle', c: '#2F5D23' });
   for (let i = 0; i <= 3; i++) g.line(58, sy(i * F), 78, sy(i * F), MUTED, 0.15).text(`+${(i * F).toFixed(2)}`, 48, sy(i * F) - 0.8, 2.4);
-  g.notes(14, 262, ['Ideas taken from built hospitals: a planted courtyard that brings daylight to the corridors, a public side that is separate from the emergency side,', 'operating rooms on the quiet top floor, and nurse stations next to the patient rooms. The plan itself is original.', `Storey ${F.toFixed(2)} m: 0.06 m floor finish, 0.70 m beam, ${(F - 3.76).toFixed(2)} m for ducts, pipes and cables, and 3.00 m clear below the ceiling (dashed). Sun shades 0.60 m deep above all south windows.`]);
+  g.notes(14, 262, ['Ideas taken from built hospitals: a planted courtyard that brings daylight to the corridors, a public side that is separate from the emergency side,', 'operating rooms on the quiet top floor, and nurse stations next to the patient rooms. The plan itself is original.', `Storey ${F.toFixed(2)} m: 0.06 m floor finish, 0.70 m beam, ${(F - 3.76).toFixed(2)} m for ducts, pipes and cables, and 3.00 m clear below the ceiling (dashed). Screens on floors 2 and 3, sheet A-07. Red triangle: opens for the fire service.`]);
 }
 
 // ---------- Structural ----------
@@ -310,8 +337,9 @@ for (const f of B.floors) {
 }
 
 require('./systems')({ Sheet, sheet, sheets, grid, plan, label, wrap, dim, tree, flow, power, DIRTY, C: { NAVY, TEAL, DEEP, MUTED, RED, BLUE, AMBER, LINE, FILL } });
+require('./design-sheets')({ sheet, sheets, grid, plan, label, wrap, dim, garden, lattice, hatchMark, C: { NAVY, TEAL, DEEP, MUTED, RED, BLUE, AMBER, LINE, FILL } });
 
 for (const s of sheets) { const p = path.join(OUT, s.dir); fs.mkdirSync(p, { recursive: true }); s.file = path.join(p, `${s.no}_${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.svg`); fs.writeFileSync(s.file, s.svg()); }
-const order = 'ACSFMEN'; sheets.sort((a, b) => order.indexOf(a.no[0]) - order.indexOf(b.no[0]) || a.no.localeCompare(b.no));
+const order = 'ARCSFMEN'; sheets.sort((a, b) => order.indexOf(a.no[0]) - order.indexOf(b.no[0]) || a.no.localeCompare(b.no));
 if (HTML) fs.writeFileSync(HTML, `<!doctype html><meta charset="utf-8"><title>HMS building drawings</title><style>@page{size:420mm 297mm;margin:0}body{margin:0}svg{display:block;width:420mm;height:296.8mm;break-after:page}svg:last-child{break-after:auto}</style>${sheets.map(s => s.svg()).join('')}`);
 console.log(sheets.map(s => s.no).join(' '));

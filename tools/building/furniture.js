@@ -44,7 +44,7 @@ function furnish(m) {
   if (/Server|Network/.test(m.name)) { add('rack', m.id === 'K15' ? 54.9 : 57.7, 11.9, 0.7, 5.4, 2); if (m.id === 'K15') add('rack', 57.7, 14, 0.7, 3, 2); }
   if (m.name === 'Electrical room') { add('rack', m.x0 + 1, m.y1 - 1, 4.5, 0.6, 2); add('scanner', m.x0 + 1, m.y0 + 0.5, 2.4, 1.1, 1.5); }
   if (m.wet) for (let i = 0; i < m.wet; i++) { add('wc', m.x0 + 2 + i * 1.05, m.y1 - 0.8, 0.4, 0.6, 0.45); if (i < 3) add('basin', m.x0 + 2 + i * 1.05, m.y0 + 0.2, 0.5, 0.4, 0.85); }
-  if (m.name === 'Prayer room') for (let i = 0; i < 6; i++) add('mat', m.x0 + 0.7 + i * 0.95, m.y0 + 2.2, 0.7, 1.2, 0.03);
+  if (m.name === 'Prayer room') { const a = require('./design').qibla, s = Math.sin(a * Math.PI / 180), c = Math.cos(a * Math.PI / 180); for (const r of [-0.75, 0.75]) for (let i = -2; i <= 2; i++) o.push({ t: 'mat', x: cx + r * s + i * 0.85 * c - 0.35, y: cy + 0.35 + r * c - i * 0.85 * s - 0.6, w: 0.7, h: 1.2, z: 0.05, a }); }   // two rows that face Makkah
   if (m.name === 'Staff changing') for (let i = 0; i < 6; i++) add('shelf', m.x0 + 0.5 + i * 1, m.y1 - 0.8, 0.8, 0.5, 1.8);
   return o;
 }

@@ -4,7 +4,7 @@ const B = require('./building');
 const barrier = { 1: { n: 35, s: 35 }, 2: { n: 35, s: 35 }, 3: { n: 35, s: 42 } };
 const LIMIT = { exit: 61, cabinet: 23, area: 2090 };                         // metres, metres, square metres
 const cabinets = f => [[31, 20.35], [51.2, 20.35], [31, 6.65], [47, 6.65], [62.8, 15.2], [20.8, 14.5], ...(f.n === 3 ? [[13.8, 9], [14.4, 20.2], [15.6, 6.1]] : [[0.4, 16.8]])].concat(f.n === 1 ? [[69.6, 1.6], [69.6, 14.2]] : []);
-const exits = f => f.rooms.flatMap(m => m.stairs ? [[m.doors[0][0] + 0.4, m.doors[0][1]]] : []).concat(f.n === 1 ? [[3.5, 0.4], [52.5, 0.4], [69.6, 7.4]] : []);
+const exits = f => f.rooms.flatMap(m => m.stairs ? [[m.doors[0][0] + 0.4, m.doors[0][1]]] : []).concat(f.n === 1 ? [[3.5, 0.4], [52.5, 0.4], [69.6, 7.4], [69.6, 10.5]] : []);
 const own = f => f.n === 1 ? [[69.6, 3], [69.6, 15.6]] : [];                 // rooms with a door straight to the yard
 
 const Q = 0.25, NX = B.W / Q, NY = B.D / Q, at = (x, y) => Math.floor(y / Q) * NX + Math.floor(x / Q), mid = i => [(i % NX + 0.5) * Q, (Math.floor(i / NX) + 0.5) * Q];
@@ -39,6 +39,12 @@ function compartments(f) {
   for (const m of f.rooms) { if (m.garden) continue; const x = (m.y0 + m.y1) / 2 > 13.5 ? b.n : b.s, h = m.y1 - m.y0; if (m.y0 > 9 && m.y1 < 18) { o[m.x0 < 35 ? 0 : 1] += B.area(m); continue; } o[0] += Math.max(0, Math.min(m.x1, x) - m.x0) * h; o[1] += Math.max(0, m.x1 - Math.max(m.x0, x)) * h; }
   return o;
 }
+/** The compartments as rectangles: [x0, y0, x1, y1, 0 = west or 1 = east]. */
+function zones(f) {
+  const b = barrier[f.n], o = [], add = (x0, y0, x1, y1, w) => { if (x1 > x0) o.push([x0, y0, x1, y1, w]); };
+  for (const m of f.rooms) { if (m.garden) continue; if (m.y0 > 9 && m.y1 < 18) { add(m.x0, m.y0, m.x1, m.y1, m.x0 < 35 ? 0 : 1); continue; } const x = m.y0 + m.y1 > 27 ? b.n : b.s; add(m.x0, m.y0, Math.min(m.x1, x), m.y1, 0); add(Math.max(m.x0, x), m.y0, m.x1, m.y1, 1); }
+  return o;
+}
 function check() {
   const out = [];
   for (const f of B.floors) {
@@ -49,5 +55,5 @@ function check() {
   }
   return out;
 }
-module.exports = { barrier, cabinets, exits, own, farthest, compartments, check, LIMIT };
+module.exports = { barrier, cabinets, exits, own, farthest, compartments, zones, check, LIMIT };
 if (require.main === module) { const p = check(); console.log(p.length ? p.join('\n') : 'fire safety: every floor is inside the limits'); for (const f of B.floors) console.log(`floor ${f.n}: exit ${farthest(f, exits(f).concat(own(f))).metres.toFixed(1)} m, cabinet ${farthest(f, cabinets(f)).metres.toFixed(1)} m, compartments ${compartments(f).map(a => a.toFixed(0)).join(' and ')} m2`); process.exitCode = p.length ? 1 : 0; }

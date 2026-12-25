@@ -202,6 +202,25 @@
 <text x="350" y="113" font-size="2.2" fill="#5B6470" text-anchor="start">Date</text>
 <text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-25</text>
 <line x1="346" y1="126" x2="414" y2="126" stroke="#C9D0D8" stroke-width="0.2"/>
+<text x="350" y="131.5" font-size="2.2" fill="#5B6470" text-anchor="start">Key plan</text>
+<rect x="350" y="133.64" width="47.6" height="18.36" fill="#CFF3EB" stroke="#091420" stroke-width="0.2" />
+<rect x="370.4" y="139.96" width="16.32" height="5.71" fill="#fff" stroke="#091420" stroke-width="0.2" />
+<rect x="401" y="146.8" width="8" height="4.4" fill="#00C9A7" stroke="#091420" stroke-width="0.2" />
+<text x="405" y="150" font-size="2.6" fill="#091420" text-anchor="middle" font-weight="700">1</text>
+<rect x="401" y="141.6" width="8" height="4.4" fill="#00C9A7" stroke="#091420" stroke-width="0.2" />
+<text x="405" y="144.8" font-size="2.6" fill="#091420" text-anchor="middle" font-weight="700">2</text>
+<rect x="401" y="136.4" width="8" height="4.4" fill="#00C9A7" stroke="#091420" stroke-width="0.2" />
+<text x="405" y="139.6" font-size="2.6" fill="#091420" text-anchor="middle" font-weight="700">3</text>
+<line x1="346" y1="158" x2="414" y2="158" stroke="#C9D0D8" stroke-width="0.2"/>
+<text x="350" y="163.5" font-size="2.2" fill="#5B6470" text-anchor="start">Revisions of the set</text>
+<text x="350" y="169" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">1</text>
+<text x="354" y="169" font-size="2.3" fill="#091420" text-anchor="start">First set: 16 sheets</text>
+<text x="350" y="174.8" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">2</text>
+<text x="354" y="174.8" font-size="2.3" fill="#091420" text-anchor="start">Storeys of 4.50 m, isolation room,</text>
+<text x="354" y="178.2" font-size="2.3" fill="#091420" text-anchor="start">fire, gas, power, roof: 24 sheets</text>
+<text x="350" y="184" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">3</text>
+<text x="354" y="184" font-size="2.3" fill="#091420" text-anchor="start">Screens, garden, ways of people</text>
+<text x="354" y="187.4" font-size="2.3" fill="#091420" text-anchor="start">and goods: 30 sheets</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>
