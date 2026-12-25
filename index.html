@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMS - Hospital Management System</title>
+<meta name="description" content="A hospital designed from the database to the building: desktop application, data structures, network, security review and 3D model. Try each part in the browser.">
+<meta name="theme-color" content="#091420">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="HMS - Hospital Management System">
+<meta property="og:description" content="A hospital designed from the database to the building. Try each part in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hmsforhoq.github.io/HMS_Public/">
+<meta property="og:image" content="https://hmsforhoq.github.io/HMS_Public/media/screenshots/building_3d.jpg">
+<link rel="icon" type="image/png" href="media/logo/logo_small.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<a class="skip" href="#emergency">Skip to the first department</a>
+<div id="page">
+<svg id="lines" aria-hidden="true"></svg>
+
+<header class="hero" id="top">
+  <div class="bar">
+    <a class="brand" href="#top"><img src="media/logo/logo_small.png" alt="" width="44" height="46"><span>HMS</span></a>
+    <a class="btn quiet" href="https://github.com/HMSforHOQ/HMS_Public">View the code on GitHub</a>
+  </div>
+  <div class="intro">
+    <h1>One hospital, from its database to its building</h1>
+    <p>HMS is a student project: a desktop application for hospital staff, the network that carries it, and the building it runs in. Follow a line to a department and try that part here.</p>
+  </div>
+  <nav class="directory" aria-label="Departments"><ul>
+    <li><a href="#emergency" data-line="emergency"><b>Emergency</b><span>A queue that always calls the most urgent patient</span></a></li>
+    <li><a href="#corridors" data-line="corridors"><b>Corridors</b><span>The shortest way between two rooms</span></a></li>
+    <li><a href="#laboratory" data-line="laboratory"><b>Laboratory</b><span>What the data structures save, measured</span></a></li>
+    <li><a href="#reception" data-line="reception"><b>Reception</b><span>Twelve screens, and who may open them</span></a></li>
+    <li><a href="#server-room" data-line="server-room"><b>Server room</b><span>Follow a packet through three floors</span></a></li>
+    <li><a href="#security" data-line="security"><b>Security office</b><span>What the review fixed, and what is still open</span></a></li>
+    <li><a href="#building" data-line="building"><b>The building</b><span>A 3D model and sixteen drawing sheets</span></a></li>
+    <li><a href="#records" data-line="records"><b>Records</b><span>The studies and diagrams behind it</span></a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section id="emergency" data-line="emergency">
+  <h2>Emergency</h2>
+  <p class="lead">The most urgent patient is called first. Patients of the same level are called in the order they arrived. The queue is a binary heap, so finding the next patient stays fast however many are waiting.</p>
+  <div class="triage">
+    <div class="tree-wrap">
+      <svg id="heap" viewBox="0 0 720 330" role="img" aria-label="The heap: each patient is at least as urgent as the two below"></svg>
+      <p id="triage-msg" class="message" role="status"></p>
+    </div>
+    <div class="triage-side">
+      <form id="triage-form">
+        <label for="level">Triage level</label>
+        <div class="row"><select id="level">
+          <option value="1">1 - Resuscitation</option><option value="2">2 - Emergent</option><option value="3" selected>3 - Urgent</option><option value="4">4 - Less urgent</option><option value="5">5 - Non-urgent</option>
+        </select><button class="btn second" type="submit">Add patient</button></div>
+      </form>
+      <div class="row"><button class="btn" id="call" type="button">Call next patient</button><button class="btn second" id="undo" type="button">Undo call</button></div>
+      <h3>Calling order</h3>
+      <ol id="order"></ol>
+    </div>
+  </div>
+  <p class="note">Sample patients. The page runs a JavaScript copy of <a href="https://github.com/HMSforHOQ/HMS_Public/blob/main/app/src/hms/ds/HeapPriorityQueue.java">HeapPriorityQueue.java</a>, written for this project.</p>
+</section>
+
+<section id="corridors" data-line="corridors">
+  <h2>Corridors</h2>
+  <p class="lead">Rooms are points and corridors are lines with a length in metres. Dijkstra's algorithm finds the shortest way, and the application uses it to send staff to a patient's room.</p>
+  <form id="route-form" class="row fields">
+    <div><label for="from">From</label><select id="from"></select></div>
+    <div><label for="to">To</label><select id="to"></select></div>
+    <button class="btn second" type="button" id="swap">Swap</button>
+  </form>
+  <div class="scroll" tabindex="0" role="region" aria-label="Hospital map"><svg id="map" viewBox="0 0 960 420" role="img" aria-label="Map of three floors"></svg></div>
+  <p id="route-msg" class="message" role="status"></p>
+  <p class="note">Distances are sample data. You can also click a room to make it the destination.</p>
+</section>
+
+<section id="laboratory" data-line="laboratory">
+  <h2>Laboratory</h2>
+  <p class="lead">Each structure was timed against a plain list doing the same job. Move the slider: the list slows down as records are added, the structure hardly changes.</p>
+  <div class="slider"><label for="size">Records stored: <output id="size-out" for="size"></output></label>
+  <input type="range" id="size" min="0" max="5" step="1" value="5"></div>
+  <div id="bench"></div>
+  <p class="note">Median of seven runs, time for 1,000 operations. Bars in one row share a scale. A small hospital has tens of waiting patients, where a list is fast enough. The gain only matters for large data.</p>
+</section>
+
+<section id="reception" data-line="reception">
+  <h2>Reception</h2>
+  <p class="lead">The application is written in Java and stores everything in MySQL. Each member of staff sees only the screens of their role. Choose a role, then open one of its screens.</p>
+  <div class="roles" id="roles" role="group" aria-label="Role"></div>
+  <div class="app">
+    <ul id="screens"></ul>
+    <figure><button type="button" class="zoom" id="shot-btn"><img id="shot" width="1283" height="780" alt=""></button><figcaption id="shot-cap"></figcaption></figure>
+  </div>
+  <p class="note">The screenshots were taken with different accounts, so the menu inside them can differ from the role chosen here.</p>
+</section>
+
+<section id="server-room" data-line="server-room">
+  <h2>Server room</h2>
+  <p class="lead">Every department has its own network, and three routers connect the floors. An access list protects the database server: hospital computers may reach MySQL and ping the server, and everything else is refused.</p>
+  <form id="net-form" class="row fields">
+    <div><label for="host">From this device</label><select id="host"></select></div>
+    <div><label for="task">Try to</label><select id="task">
+      <option value="db3306">open MySQL on the database server</option>
+      <option value="db80">open a web page on the database server</option>
+      <option value="dbping">ping the database server</option>
+      <option value="prn">ping the laboratory printer</option>
+      <option value="net">ping an address on the Internet</option>
+    </select></div>
+  </form>
+  <ol id="hops"></ol>
+  <p id="net-msg" class="message" role="status"></p>
+  <p class="note">The page works this out from the configuration. The network itself was built in Cisco Packet Tracer, where ten end-to-end tests passed.</p>
+  <div class="pair">
+    <figure><button type="button" class="zoom" data-full="diagrams/network/network_topology.png"><img loading="lazy" src="diagrams/network/network_topology.png" width="2600" height="2170" alt="Network topology of the three floors"></button><figcaption>Three floors, 11 VLANs in use, and wireless on each floor</figcaption></figure>
+    <figure><button type="button" class="zoom" data-full="diagrams/network/aws_architecture.png"><img loading="lazy" src="diagrams/network/aws_architecture.png" width="2400" height="1040" alt="Proposed AWS architecture"></button><figcaption>The proposed next step: the database on Amazon RDS with a standby copy, reached through an encrypted tunnel. This part is a design and was not deployed.</figcaption></figure>
+  </div>
+</section>
+
+<section id="security" data-line="security">
+  <h2>Security office</h2>
+  <p class="lead">The code was reviewed against OWASP ASVS 5.0. This is a review of the code, not a penetration test. Some points need a server between the program and the database, and they are listed here too.</p>
+  <div class="roles" id="sec-filter" role="group" aria-label="Show"></div>
+  <p id="sec-count" class="sr" role="status"></p>
+  <div id="findings"></div>
+  <p class="note"><a href="https://github.com/HMSforHOQ/HMS_Public/blob/main/app/SECURITY_REVIEW.md">Read the full review</a>, with the standard behind each point.</p>
+</section>
+
+<section id="building" data-line="building">
+  <h2>The building</h2>
+  <p class="lead">One data file describes the rooms, doors, cables and stairs. The 3D model and all sixteen sheets are drawn from it, so they always agree.</p>
+  <div class="model" id="model">
+    <img loading="lazy" src="media/screenshots/building_3d.jpg" width="1280" height="725" alt="The 3D model of the hospital">
+    <button class="btn" type="button" id="load3d">Start the 3D model</button>
+  </div>
+  <p class="note"><a href="diagrams/building/3d/">Open the model on its own page</a>, or <a href="diagrams/building/HMS_Building_Drawings.pdf">get all sheets as a PDF</a>. For study only, not for construction.</p>
+  <h3>Drawing sheets</h3>
+  <div id="sheets"></div>
+</section>
+
+<section id="records" data-line="records">
+  <h2>Records</h2>
+  <p class="lead">Four studies stand behind the project.</p>
+  <div class="studies">
+    <article><h3>Hospital network and cloud</h3><p>How should three floors share one database safely? Two routing protocols work side by side, an access list guards the server, and AWS is compared with Azure for a backup site.</p><p><a href="docs/HMS_Network_Report.pdf">Read the network report (PDF, 18 pages)</a></p></article>
+    <article><h3>Data structures</h3><p>Which structure fits which job? Six were written from scratch, checked with thousands of random operations against the Java library, and timed against a plain list.</p><p><a href="docs/HMS_Data_Structures_Report.pdf">Read the data structures report (PDF, 5 pages)</a></p></article>
+    <article><h3>Security review</h3><p>What could go wrong with patient data? Passwords, backups, attachments, sign-in and the audit log were checked and improved. Five points remain open.</p><p><a href="https://github.com/HMSforHOQ/HMS_Public/blob/main/app/SECURITY_REVIEW.md">Read the security review</a></p></article>
+    <article><h3>Analysis and design</h3><p>Who uses the system, and how does information move? The answers are in these diagrams.</p>
+      <ul class="links" id="diagrams"></ul></article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>
+    <h2>See how it is built</h2>
+    <p>The public repository has the source code, the tests, the drawings and a setup guide. 189 automated checks cover the application, and 171 of them run on a real database.</p>
+    <p class="row"><a class="btn" href="https://github.com/HMSforHOQ/HMS_Public">View the code on GitHub</a><a class="btn quiet" href="https://github.com/HMSforHOQ/HMS_Public/blob/main/docs/GUIDE.md">Read the setup guide</a></p>
+    <p class="small">HMS began as a university course project in 2026. This version was rebuilt and extended afterwards, with AI assistance (Claude Code). All patients and staff shown are sample data, and HMS is not meant for real patients.</p>
+    <p class="small"><a href="#top">Back to the directory</a></p>
+  </div>
+</footer>
+</div>
+
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-bar"><p id="viewer-title"></p><button type="button" class="btn quiet" id="viewer-size">Actual size</button><button type="button" class="btn quiet" id="viewer-close">Close</button></div><div class="viewer-body" tabindex="0"><img id="viewer-img" alt=""></div></dialog>
+<noscript><p class="noscript">The demos on this page need JavaScript. The reports and the code on GitHub work without it.</p></noscript>
+<script src="site/app.js"></script>
+</body>
+</html>

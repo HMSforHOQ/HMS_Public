@@ -67,6 +67,7 @@ diagrams/               All diagrams, by type (every image has an editable .draw
   network/              Network topology, AWS architecture
   data-structures/      Hospital map, benchmark charts
 docs/                   This guide, the network report and the data structures report
+index.html, site/       Project website (GitHub Pages)
 media/                  logo/, brand/ (BRAND.md: colours, type, components), screenshots/
 tools/building/         Building data, and the scripts that make its sheets, 3D model and network job
 ```

@@ -2,7 +2,7 @@
 
 **Care. Data. Control.** One hospital, designed from the database up to the building: a desktop application, its MySQL database, the network that carries it, and the building it runs in.
 
-**[Open the 3D hospital model](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/)** in your browser, nothing to install.
+**[Visit the interactive site](https://hmsforhoq.github.io/HMS_Public/)** to try the triage queue, the hospital map, the network and the 3D model in your browser, nothing to install.
 
 ![Dashboard](media/screenshots/dashboard.png)
 
