@@ -360,6 +360,11 @@
 <polyline points="90,96 90,84.4 260.72,84.4 260.72,99.2" fill="none" stroke="#007A66" stroke-width="0.28" stroke-linejoin="round" />
 <polyline points="186,82 186,83.6 258.8,83.6 258.8,99.2" fill="none" stroke="#007A66" stroke-width="0.28" stroke-linejoin="round" />
 <polyline points="270,126 270,126.8 259.28,126.8 259.28,99.2" fill="none" stroke="#007A66" stroke-width="0.28" stroke-linejoin="round" />
+<polyline points="282,108.8 282,126 259.76,126 259.76,99.2" fill="none" stroke="#B5480A" stroke-width="0.28" stroke-linejoin="round" />
+<polyline points="284.4,92.4 284.4,81.2 260.24,81.2 260.24,99.2" fill="none" stroke="#B5480A" stroke-width="0.28" stroke-linejoin="round" />
+<polyline points="60.4,147.6 60.4,124.4 260.72,124.4 260.72,99.2" fill="none" stroke="#B5480A" stroke-width="0.28" stroke-linejoin="round" />
+<polyline points="256.4,147.6 256.4,123.6 258.8,123.6 258.8,99.2" fill="none" stroke="#B5480A" stroke-width="0.28" stroke-linejoin="round" />
+<polyline points="295.2,114.4 295.2,129.2 259.28,129.2 259.28,99.2" fill="none" stroke="#B5480A" stroke-width="0.28" stroke-linejoin="round" />
 <rect x="256.6" y="88.9" width="4.4" height="3" fill="#091420" stroke="#fff" stroke-width="0.2" rx="0.6"/>
 <text x="258.8" y="91.25" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">R</text>
 <text x="261.5" y="91.2" font-size="1.9" fill="#091420" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">R4-Edge</text>
@@ -417,6 +422,30 @@
 <rect x="191.8" y="144.5" width="4.4" height="3" fill="#007A66" stroke="#fff" stroke-width="0.2" rx="0.6"/>
 <text x="194" y="146.85" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">TB</text>
 <text x="194" y="149.9" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Doctor-Tab1</text>
+<rect x="256.6" y="115.3" width="4.4" height="3" fill="#B5480A" stroke="#fff" stroke-width="0.2" rx="0.6"/>
+<text x="258.8" y="117.65" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">GW</text>
+<text x="261.5" y="117.6" font-size="1.9" fill="#091420" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">IoT-GW</text>
+<rect x="273.4" y="102.5" width="4.4" height="3" fill="#B5480A" stroke="#fff" stroke-width="0.2" rx="0.6"/>
+<text x="275.6" y="104.85" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">DR</text>
+<text x="278.3" y="104.8" font-size="1.9" fill="#091420" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">SR-Door</text>
+<rect x="279.8" y="107.3" width="4.4" height="3" fill="#B5480A" stroke="#fff" stroke-width="0.2" rx="0.6"/>
+<text x="282" y="109.65" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">RF</text>
+<text x="282" y="112.7" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">SR-Reader</text>
+<rect x="263.8" y="94.9" width="4.4" height="3" fill="#B5480A" stroke="#fff" stroke-width="0.2" rx="0.6"/>
+<text x="266" y="97.25" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">SD</text>
+<text x="268.7" y="97.2" font-size="1.9" fill="#091420" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">SR-Smoke</text>
+<rect x="282.2" y="90.9" width="4.4" height="3" fill="#B5480A" stroke="#fff" stroke-width="0.2" rx="0.6"/>
+<text x="284.4" y="93.25" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">SN</text>
+<text x="284.4" y="96.3" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Siren-F1</text>
+<rect x="58.2" y="146.1" width="4.4" height="3" fill="#B5480A" stroke="#fff" stroke-width="0.2" rx="0.6"/>
+<text x="60.4" y="148.45" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">CM</text>
+<text x="60.4" y="151.5" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Cam-Main</text>
+<rect x="254.2" y="146.1" width="4.4" height="3" fill="#B5480A" stroke="#fff" stroke-width="0.2" rx="0.6"/>
+<text x="256.4" y="148.45" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">CM</text>
+<text x="256.4" y="151.5" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Cam-ER</text>
+<rect x="293" y="112.9" width="4.4" height="3" fill="#B5480A" stroke="#fff" stroke-width="0.2" rx="0.6"/>
+<text x="295.2" y="115.25" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">CM</text>
+<text x="297.9" y="115.2" font-size="1.9" fill="#091420" text-anchor="start" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Cam-Service</text>
 <text x="14" y="178" font-size="3.4" fill="#091420" text-anchor="start" font-weight="700">Ports on S1</text>
 <rect x="14" y="182" width="111" height="4" fill="#091420" stroke="#091420" stroke-width="0.15" />
 <text x="15" y="184.7" font-size="2.1" fill="#fff" text-anchor="start" font-weight="700">Device</text>
@@ -468,62 +497,107 @@
 <text x="67" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">Fa0/8</text>
 <text x="86" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">DHCP</text>
 <text x="113" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">25 m</text>
-<rect x="14" y="182" width="111" height="32.8" fill="none" stroke="#C9D0D8" stroke-width="0.15" />
+<text x="15" y="217.4" font-size="2.1" fill="#091420" text-anchor="start">Rad-PC</text>
+<text x="39" y="217.4" font-size="2.1" fill="#091420" text-anchor="start">30 Clinics</text>
+<text x="67" y="217.4" font-size="2.1" fill="#091420" text-anchor="start">Fa0/9</text>
+<text x="86" y="217.4" font-size="2.1" fill="#091420" text-anchor="start">DHCP</text>
+<text x="113" y="217.4" font-size="2.1" fill="#091420" text-anchor="start">41 m</text>
+<rect x="14" y="218.4" width="111" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
+<text x="15" y="221" font-size="2.1" fill="#091420" text-anchor="start">HMS-DB</text>
+<text x="39" y="221" font-size="2.1" fill="#091420" text-anchor="start">70 Servers</text>
+<text x="67" y="221" font-size="2.1" fill="#091420" text-anchor="start">Fa0/10</text>
+<text x="86" y="221" font-size="2.1" fill="#091420" text-anchor="start">192.168.70.10</text>
+<text x="113" y="221" font-size="2.1" fill="#091420" text-anchor="start">9 m</text>
+<text x="15" y="224.6" font-size="2.1" fill="#091420" text-anchor="start">DHCP-DNS</text>
+<text x="39" y="224.6" font-size="2.1" fill="#091420" text-anchor="start">70 Servers</text>
+<text x="67" y="224.6" font-size="2.1" fill="#091420" text-anchor="start">Fa0/11</text>
+<text x="86" y="224.6" font-size="2.1" fill="#091420" text-anchor="start">192.168.70.11</text>
+<text x="113" y="224.6" font-size="2.1" fill="#091420" text-anchor="start">10 m</text>
+<rect x="14" y="225.6" width="111" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
+<text x="15" y="228.2" font-size="2.1" fill="#091420" text-anchor="start">WLC1</text>
+<text x="39" y="228.2" font-size="2.1" fill="#091420" text-anchor="start">80 Wireless-F1</text>
+<text x="67" y="228.2" font-size="2.1" fill="#091420" text-anchor="start">Fa0/12</text>
+<text x="86" y="228.2" font-size="2.1" fill="#091420" text-anchor="start">192.168.80.2</text>
+<text x="113" y="228.2" font-size="2.1" fill="#091420" text-anchor="start">8 m</text>
+<rect x="14" y="182" width="111" height="47.2" fill="none" stroke="#C9D0D8" stroke-width="0.15" />
 <rect x="130" y="182" width="111" height="4" fill="#091420" stroke="#091420" stroke-width="0.15" />
 <text x="131" y="184.7" font-size="2.1" fill="#fff" text-anchor="start" font-weight="700">Device</text>
 <text x="155" y="184.7" font-size="2.1" fill="#fff" text-anchor="start" font-weight="700">VLAN</text>
 <text x="183" y="184.7" font-size="2.1" fill="#fff" text-anchor="start" font-weight="700">S1 port</text>
 <text x="202" y="184.7" font-size="2.1" fill="#fff" text-anchor="start" font-weight="700">Address</text>
 <text x="229" y="184.7" font-size="2.1" fill="#fff" text-anchor="start" font-weight="700">Cable</text>
-<text x="131" y="188.6" font-size="2.1" fill="#091420" text-anchor="start">Rad-PC</text>
-<text x="155" y="188.6" font-size="2.1" fill="#091420" text-anchor="start">30 Clinics</text>
-<text x="183" y="188.6" font-size="2.1" fill="#091420" text-anchor="start">Fa0/9</text>
+<text x="131" y="188.6" font-size="2.1" fill="#091420" text-anchor="start">LAP1</text>
+<text x="155" y="188.6" font-size="2.1" fill="#091420" text-anchor="start">80 Wireless-F1</text>
+<text x="183" y="188.6" font-size="2.1" fill="#091420" text-anchor="start">Fa0/13</text>
 <text x="202" y="188.6" font-size="2.1" fill="#091420" text-anchor="start">DHCP</text>
-<text x="229" y="188.6" font-size="2.1" fill="#091420" text-anchor="start">41 m</text>
+<text x="229" y="188.6" font-size="2.1" fill="#091420" text-anchor="start">54 m</text>
 <rect x="130" y="189.6" width="111" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
-<text x="131" y="192.2" font-size="2.1" fill="#091420" text-anchor="start">HMS-DB</text>
-<text x="155" y="192.2" font-size="2.1" fill="#091420" text-anchor="start">70 Servers</text>
-<text x="183" y="192.2" font-size="2.1" fill="#091420" text-anchor="start">Fa0/10</text>
-<text x="202" y="192.2" font-size="2.1" fill="#091420" text-anchor="start">192.168.70.10</text>
-<text x="229" y="192.2" font-size="2.1" fill="#091420" text-anchor="start">9 m</text>
-<text x="131" y="195.8" font-size="2.1" fill="#091420" text-anchor="start">DHCP-DNS</text>
-<text x="155" y="195.8" font-size="2.1" fill="#091420" text-anchor="start">70 Servers</text>
-<text x="183" y="195.8" font-size="2.1" fill="#091420" text-anchor="start">Fa0/11</text>
-<text x="202" y="195.8" font-size="2.1" fill="#091420" text-anchor="start">192.168.70.11</text>
-<text x="229" y="195.8" font-size="2.1" fill="#091420" text-anchor="start">10 m</text>
+<text x="131" y="192.2" font-size="2.1" fill="#091420" text-anchor="start">LAP2</text>
+<text x="155" y="192.2" font-size="2.1" fill="#091420" text-anchor="start">80 Wireless-F1</text>
+<text x="183" y="192.2" font-size="2.1" fill="#091420" text-anchor="start">Fa0/14</text>
+<text x="202" y="192.2" font-size="2.1" fill="#091420" text-anchor="start">DHCP</text>
+<text x="229" y="192.2" font-size="2.1" fill="#091420" text-anchor="start">31 m</text>
+<text x="131" y="195.8" font-size="2.1" fill="#091420" text-anchor="start">LAP3</text>
+<text x="155" y="195.8" font-size="2.1" fill="#091420" text-anchor="start">80 Wireless-F1</text>
+<text x="183" y="195.8" font-size="2.1" fill="#091420" text-anchor="start">Fa0/15</text>
+<text x="202" y="195.8" font-size="2.1" fill="#091420" text-anchor="start">DHCP</text>
+<text x="229" y="195.8" font-size="2.1" fill="#091420" text-anchor="start">17 m</text>
 <rect x="130" y="196.8" width="111" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
-<text x="131" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">WLC1</text>
+<text x="131" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">Doctor-Tab1</text>
 <text x="155" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">80 Wireless-F1</text>
-<text x="183" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">Fa0/12</text>
-<text x="202" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">192.168.80.2</text>
-<text x="229" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">8 m</text>
-<text x="131" y="203" font-size="2.1" fill="#091420" text-anchor="start">LAP1</text>
-<text x="155" y="203" font-size="2.1" fill="#091420" text-anchor="start">80 Wireless-F1</text>
-<text x="183" y="203" font-size="2.1" fill="#091420" text-anchor="start">Fa0/13</text>
-<text x="202" y="203" font-size="2.1" fill="#091420" text-anchor="start">DHCP</text>
-<text x="229" y="203" font-size="2.1" fill="#091420" text-anchor="start">54 m</text>
+<text x="183" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">wireless</text>
+<text x="202" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">DHCP</text>
+<text x="229" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">-</text>
+<text x="131" y="203" font-size="2.1" fill="#091420" text-anchor="start">IoT-GW</text>
+<text x="155" y="203" font-size="2.1" fill="#091420" text-anchor="start">75 IoT</text>
+<text x="183" y="203" font-size="2.1" fill="#091420" text-anchor="start">Fa0/16</text>
+<text x="202" y="203" font-size="2.1" fill="#091420" text-anchor="start">192.168.75.10</text>
+<text x="229" y="203" font-size="2.1" fill="#091420" text-anchor="start">11 m</text>
 <rect x="130" y="204" width="111" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
-<text x="131" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">LAP2</text>
-<text x="155" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">80 Wireless-F1</text>
-<text x="183" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">Fa0/14</text>
-<text x="202" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">DHCP</text>
-<text x="229" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">31 m</text>
-<text x="131" y="210.2" font-size="2.1" fill="#091420" text-anchor="start">LAP3</text>
-<text x="155" y="210.2" font-size="2.1" fill="#091420" text-anchor="start">80 Wireless-F1</text>
-<text x="183" y="210.2" font-size="2.1" fill="#091420" text-anchor="start">Fa0/15</text>
-<text x="202" y="210.2" font-size="2.1" fill="#091420" text-anchor="start">DHCP</text>
-<text x="229" y="210.2" font-size="2.1" fill="#091420" text-anchor="start">17 m</text>
+<text x="131" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">SR-Door</text>
+<text x="155" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">75 IoT</text>
+<text x="183" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">Fa0/17</text>
+<text x="202" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">192.168.75.11</text>
+<text x="229" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">13 m</text>
+<text x="131" y="210.2" font-size="2.1" fill="#091420" text-anchor="start">SR-Reader</text>
+<text x="155" y="210.2" font-size="2.1" fill="#091420" text-anchor="start">75 IoT</text>
+<text x="183" y="210.2" font-size="2.1" fill="#091420" text-anchor="start">Fa0/18</text>
+<text x="202" y="210.2" font-size="2.1" fill="#091420" text-anchor="start">192.168.75.12</text>
+<text x="229" y="210.2" font-size="2.1" fill="#091420" text-anchor="start">16 m</text>
 <rect x="130" y="211.2" width="111" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
-<text x="131" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">Doctor-Tab1</text>
-<text x="155" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">80 Wireless-F1</text>
-<text x="183" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">wireless</text>
-<text x="202" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">DHCP</text>
-<text x="229" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">-</text>
-<rect x="130" y="182" width="111" height="32.8" fill="none" stroke="#C9D0D8" stroke-width="0.15" />
+<text x="131" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">SR-Smoke</text>
+<text x="155" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">75 IoT</text>
+<text x="183" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">Fa0/19</text>
+<text x="202" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">192.168.75.13</text>
+<text x="229" y="213.8" font-size="2.1" fill="#091420" text-anchor="start">9 m</text>
+<text x="131" y="217.4" font-size="2.1" fill="#091420" text-anchor="start">Siren-F1</text>
+<text x="155" y="217.4" font-size="2.1" fill="#091420" text-anchor="start">75 IoT</text>
+<text x="183" y="217.4" font-size="2.1" fill="#091420" text-anchor="start">Fa0/20</text>
+<text x="202" y="217.4" font-size="2.1" fill="#091420" text-anchor="start">192.168.75.14</text>
+<text x="229" y="217.4" font-size="2.1" fill="#091420" text-anchor="start">16 m</text>
+<rect x="130" y="218.4" width="111" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
+<text x="131" y="221" font-size="2.1" fill="#091420" text-anchor="start">Cam-Main</text>
+<text x="155" y="221" font-size="2.1" fill="#091420" text-anchor="start">75 IoT</text>
+<text x="183" y="221" font-size="2.1" fill="#091420" text-anchor="start">Fa0/21</text>
+<text x="202" y="221" font-size="2.1" fill="#091420" text-anchor="start">192.168.75.21</text>
+<text x="229" y="221" font-size="2.1" fill="#091420" text-anchor="start">74 m</text>
+<text x="131" y="224.6" font-size="2.1" fill="#091420" text-anchor="start">Cam-ER</text>
+<text x="155" y="224.6" font-size="2.1" fill="#091420" text-anchor="start">75 IoT</text>
+<text x="183" y="224.6" font-size="2.1" fill="#091420" text-anchor="start">Fa0/22</text>
+<text x="202" y="224.6" font-size="2.1" fill="#091420" text-anchor="start">192.168.75.22</text>
+<text x="229" y="224.6" font-size="2.1" fill="#091420" text-anchor="start">21 m</text>
+<rect x="130" y="225.6" width="111" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
+<text x="131" y="228.2" font-size="2.1" fill="#091420" text-anchor="start">Cam-Service</text>
+<text x="155" y="228.2" font-size="2.1" fill="#091420" text-anchor="start">75 IoT</text>
+<text x="183" y="228.2" font-size="2.1" fill="#091420" text-anchor="start">Fa0/23</text>
+<text x="202" y="228.2" font-size="2.1" fill="#091420" text-anchor="start">192.168.75.23</text>
+<text x="229" y="228.2" font-size="2.1" fill="#091420" text-anchor="start">21 m</text>
+<rect x="130" y="182" width="111" height="47.2" fill="none" stroke="#C9D0D8" stroke-width="0.15" />
 <text x="14" y="236" font-size="2.3" fill="#091420" text-anchor="start">Same device names, ports and VLANs as diagrams/network/HMS_Network.pkt.</text>
 <text x="14" y="240" font-size="2.3" fill="#091420" text-anchor="start">Longest cable on this floor: 76 m. The limit for a fixed copper cable is 90 m.</text>
 <text x="14" y="244" font-size="2.3" fill="#091420" text-anchor="start">S1 G0/1 is the trunk to R1. The floors are joined by fibre on two paths, sheet N-04.</text>
 <text x="14" y="248" font-size="2.3" fill="#091420" text-anchor="start">Circle: planned cover of one access point (18 m). Walls make it smaller, so measure it on site.</text>
+<text x="14" y="252" font-size="2.3" fill="#091420" text-anchor="start">Brown: smart devices, VLAN 75, as in HMS_Network_IoT.pkt. GW controller, DR door, RF card reader, SD smoke detector, SN siren, CM camera. Only the Admin network reaches them.</text>
 <rect x="260" y="226" width="20" height="1.4" fill="#091420" stroke="#091420" stroke-width="0.15" />
 <rect x="280" y="226" width="20" height="1.4" fill="#fff" stroke="#091420" stroke-width="0.15" />
 <rect x="300" y="226" width="20" height="1.4" fill="#091420" stroke="#091420" stroke-width="0.15" />
@@ -554,7 +628,7 @@
 <text x="350" y="100" font-size="2.2" fill="#5B6470" text-anchor="start">Units</text>
 <text x="350" y="104.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">Metres, unless noted</text>
 <text x="350" y="113" font-size="2.2" fill="#5B6470" text-anchor="start">Date</text>
-<text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-25</text>
+<text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-27</text>
 <line x1="346" y1="126" x2="414" y2="126" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="131.5" font-size="2.2" fill="#5B6470" text-anchor="start">Key plan</text>
 <rect x="350" y="133.64" width="47.6" height="18.36" fill="#CFF3EB" stroke="#091420" stroke-width="0.2" />
@@ -575,6 +649,9 @@
 <text x="350" y="184" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">3</text>
 <text x="354" y="184" font-size="2.3" fill="#091420" text-anchor="start">Screens, garden, ways of people</text>
 <text x="354" y="187.4" font-size="2.3" fill="#091420" text-anchor="start">and goods: 30 sheets</text>
+<text x="350" y="193.2" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">4</text>
+<text x="354" y="193.2" font-size="2.3" fill="#091420" text-anchor="start">Smart devices on floor 1:</text>
+<text x="354" y="196.6" font-size="2.3" fill="#091420" text-anchor="start">sheets N-01 and N-04</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>

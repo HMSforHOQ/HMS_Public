@@ -40,7 +40,7 @@ class Sheet {
     t.rect(6, 6, 408, 285, 'none', NAVY, 0.6).line(T, 6, T, 291, NAVY, 0.4);
     f.push(`<image href="${logo}" x="${T + 20}" y="10" width="28" height="28"/>`);
     t.text('Hospital Management System', T + 34, 44, 3.4, { a: 'middle', b: 1 }).text('Hospital building', T + 34, 49, 2.8, { a: 'middle', c: MUTED }).line(T, 54, 414, 54, LINE);
-    const kv = [['Sheet', this.title], ['Discipline', this.dir[0].toUpperCase() + this.dir.slice(1)], ['Scale', this.scale ? `1:${this.scale} on A3` : 'As shown, on A3'], ['Units', 'Metres, unless noted'], ['Date', '2026-12-25']];
+    const kv = [['Sheet', this.title], ['Discipline', this.dir[0].toUpperCase() + this.dir.slice(1)], ['Scale', this.scale ? `1:${this.scale} on A3` : 'As shown, on A3'], ['Units', 'Metres, unless noted'], ['Date', '2026-12-27']];
     kv.forEach(([a, b], i) => { t.text(a, T + 4, 61 + i * 13, 2.2, { c: MUTED }); wrap(b, 30).forEach((l, j) => t.text(l, T + 4, 65.2 + i * 13 + j * 3.4, 2.9, { b: 1 })); });
     t.line(T, 126, 414, 126, LINE);
     // key plan: where this sheet is in the building, and the cut lines
@@ -54,7 +54,7 @@ class Sheet {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm" font-family="Segoe UI, Arial, sans-serif"><rect width="420" height="297" fill="#fff"/>${this.s.join('\n')}${f.join('\n')}</svg>`;
   }
 }
-const REVISIONS = [['First set: 16 sheets'], ['Storeys of 4.50 m, isolation room,', 'fire, gas, power, roof: 24 sheets'], ['Screens, garden, ways of people', 'and goods: 30 sheets']];
+const REVISIONS = [['First set: 16 sheets'], ['Storeys of 4.50 m, isolation room,', 'fire, gas, power, roof: 24 sheets'], ['Screens, garden, ways of people', 'and goods: 30 sheets'], ['Smart devices on floor 1:', 'sheets N-01 and N-04']];
 const wrap = (t, m) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= m) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
 const sheets = [], sheet = (...a) => { const s = new Sheet(...a); sheets.push(s); return s; };
 const T = 346;
@@ -295,19 +295,19 @@ for (const f of B.floors) {
 }
 
 // ---------- Network ----------
-const ICON = { router: 'R', switch: 'SW', pc: 'PC', printer: 'PR', server: 'SV', wlc: 'WC', ap: 'AP', tablet: 'TB', laptop: 'LT' };
-const VC = { 10: '#2559C7', 20: '#8A3FC0', 30: '#0F7FA0', 70: '#C9353A', 80: '#007A66', 40: '#A86400', 50: '#3D7A1F', 85: '#007A66', 60: '#5B3FD0', 65: '#B02A72', 90: '#007A66' };
+const ICON = { router: 'R', switch: 'SW', pc: 'PC', printer: 'PR', server: 'SV', wlc: 'WC', ap: 'AP', tablet: 'TB', laptop: 'LT', gateway: 'GW', door: 'DR', reader: 'RF', smoke: 'SD', siren: 'SN', camera: 'CM' };
+const VC = { 10: '#2559C7', 20: '#8A3FC0', 30: '#0F7FA0', 70: '#C9353A', 80: '#007A66', 40: '#A86400', 50: '#3D7A1F', 85: '#007A66', 60: '#5B3FD0', 65: '#B02A72', 90: '#007A66', 75: '#B5480A' };
 for (const f of B.floors) {
   const g = sheet(`N-0${f.n}`, `${f.name} network plan`, 250, 'network'); grid(g); plan(g, f, true); for (const m of f.rooms) if (m.kind !== 'corridor' && !/Riser|lifts|Toilets|stairs/.test(m.name)) wrap(m.name, Math.floor((m.x1 - m.x0) * g.k / 1.05)).forEach((l, i, a) => g.text(l, g.X((m.x0 + m.x1) / 2), m.y0 > 14 ? g.Y(m.y1) + 3 + i * 2.2 : g.Y(m.y0) - 1.2 - (a.length - 1 - i) * 2.2, 1.9, { a: 'middle', c: MUTED }));
   g.raw(`<clipPath id="c${f.n}"><rect x="${g.X(0)}" y="${g.Y(B.D)}" width="280" height="108"/></clipPath>`);
-  const list = B.devices.filter(v => v.floor === f.n), sw = list.find(v => v.type === 'switch');
+  const list = [...B.devices, ...B.smart].filter(v => v.floor === f.n), names = { ...B.vlans, ...B.smartVlans }, sw = list.find(v => v.type === 'switch');
   for (const v of list.filter(k => k.type === 'ap')) g.circ(g.X(v.x), g.Y(v.y), 18 * 4, '#00C9A7', '#007A66', 0.2, `fill-opacity="0.06" stroke-dasharray="1.5 1" clip-path="url(#c${f.n})"`);
   list.filter(v => v.port && v.room !== sw.room).forEach((v, i) => { const cy = (v.y > 13.5 ? 18.2 : 7.2) + (i % 8) * 0.2; g.mpoly([[v.x, v.y], [v.x, cy], [sw.x + (i % 5) * 0.12, cy], [sw.x + (i % 5) * 0.12, sw.y]], VC[v.vlan], 0.28); });
-  for (const v of list) { const c = v.vlan ? VC[v.vlan] : NAVY, x = g.X(v.x), y = g.Y(v.y), stack = v.room[0] === 'K'; g.rect(x - 2.2, y - 1.5, 4.4, 3, c, '#fff', 0.2, 'rx="0.6"').text(ICON[v.type], x, y + 0.85, 2.1, { a: 'middle', b: 1, c: '#fff' }); if (stack) g.text(v.name, x + 2.7, y + 0.8, 1.9, { b: 1, halo: 1 }); else g.text(v.name, x, y + 3.9, 1.9, { a: 'middle', b: 1, halo: 1 }); }
-  const rows = list.filter(v => v.vlan).map(v => [v.name, `${v.vlan} ${B.vlans[v.vlan][0]}`, v.port || 'wireless', v.type === 'ap' || !v.fixed ? 'DHCP' : `192.168.${v.vlan}.${v.fixed}`, v.port ? B.cableLength(v) + ' m' : '-']);
+  for (const v of list) { const c = v.vlan ? VC[v.vlan] : NAVY, x = g.X(v.x), y = g.Y(v.y), stack = v.room[0] === 'K' || v.room === 'F1-SVC'; g.rect(x - 2.2, y - 1.5, 4.4, 3, c, '#fff', 0.2, 'rx="0.6"').text(ICON[v.type], x, y + 0.85, 2.1, { a: 'middle', b: 1, c: '#fff' }); if (stack) g.text(v.name, x + 2.7, y + 0.8, 1.9, { b: 1, halo: 1 }); else g.text(v.name, x, y + 3.9, 1.9, { a: 'middle', b: 1, halo: 1 }); }
+  const rows = list.filter(v => v.vlan).map(v => [v.name, `${v.vlan} ${names[v.vlan][0]}`, v.port || 'wireless', v.type === 'ap' || !v.fixed ? 'DHCP' : `192.168.${v.vlan}.${v.fixed}`, v.port ? B.cableLength(v) + ' m' : '-']);
   const half = Math.ceil(rows.length / 2), cols = [['Device', 24], ['VLAN', 28], [sw.name + ' port', 19], ['Address', 27], ['Cable', 13]];
   g.h(`Ports on ${sw.name}`, 14, 178).table(14, 182, cols, rows.slice(0, half)).table(130, 182, cols, rows.slice(half));
-  g.notes(14, 236, ['Same device names, ports and VLANs as diagrams/network/HMS_Network.pkt.', `Longest cable on this floor: ${Math.max(...list.filter(v => v.port).map(B.cableLength))} m. The limit for a fixed copper cable is 90 m.`, `${sw.name} G0/1 is the trunk to R${f.n}. The floors are joined by fibre on two paths, sheet N-04.`, 'Circle: planned cover of one access point (18 m). Walls make it smaller, so measure it on site.']);
+  g.notes(14, 236, ['Same device names, ports and VLANs as diagrams/network/HMS_Network.pkt.', `Longest cable on this floor: ${Math.max(...list.filter(v => v.port).map(B.cableLength))} m. The limit for a fixed copper cable is 90 m.`, `${sw.name} G0/1 is the trunk to R${f.n}. The floors are joined by fibre on two paths, sheet N-04.`, 'Circle: planned cover of one access point (18 m). Walls make it smaller, so measure it on site.', ...(f.n === 1 ? ['Brown: smart devices, VLAN 75, as in HMS_Network_IoT.pkt. GW controller, DR door, RF card reader, SD smoke detector, SN siren, CM camera. Only the Admin network reaches them.'] : [])]);
   g.scalebar(260, 226).north(330, 192);
 }
 

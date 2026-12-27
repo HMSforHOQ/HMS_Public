@@ -11,7 +11,7 @@
 | **Application** | Java 21 Swing, 12 screens, 6 staff roles |
 | **Database** | MySQL 8: 25 tables, 17 triggers, 8 procedures and functions, 5 views |
 | **Tests** | 189 automated checks, 171 of them end to end on a real database |
-| **Network** | 3 floors, VLANs, OSPF and RIPv2, wireless with WPA2, tested in Cisco Packet Tracer |
+| **Network** | 3 floors, 12 VLANs, OSPF and RIPv2, wireless with WPA2, tested in Cisco Packet Tracer |
 | **Building** | 30 drawing sheets and an interactive 3D model, all made from the same data |
 
 > Student project with sample data only. Not for real patients, and the drawings are not for construction.
@@ -31,7 +31,9 @@ A heap for the triage queue, an AVL tree for free appointment times, a trie for 
 ### Hospital network
 VLANs per department, routing between floors, an access list that protects the database server, and a hybrid cloud design on AWS: [network report](docs/HMS_Network_Report.pdf).
 
-![Network topology](diagrams/network/network_topology.png)
+Floor 1 also has eight smart devices (cameras, smoke detector, siren, server room door) on a network of their own. Four attacks were tried in the simulation, and the defences stopped all of them. The first design, without the smart devices: [topology](diagrams/network/network_topology.png).
+
+[![Floor 1 with every network device in its room](diagrams/network/network_3d_floor1.webp)](diagrams/network/network_3d.webp)
 
 ### Building and 3D model
 Architectural, ways of people and goods, structural, electrical, mechanical, civil, fire and network sheets: [all 30 sheets (PDF)](diagrams/building/HMS_Building_Drawings.pdf). The [3D model](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/) opens in the browser, shows the network and finds the shortest way between two rooms.

@@ -34,7 +34,7 @@ node packet-tracer.js <folder>        # devices, addresses and commands for Pack
 
 ## Network simulation
 
-`packet-tracer.js` writes the devices, addresses and commands, and `packet-tracer-runner.js` builds the network from them in a script module inside Cisco Packet Tracer 9.0 (Extensions > Scripting). The wireless settings are made by hand; the steps are in the runner. The `.pkt` file that the sheets mention is not in this repository. Results: [network report](../../docs/HMS_Network_Report.pdf).
+`packet-tracer.js` writes the devices, addresses and commands, and `packet-tracer-runner.js` builds the network from them in a script module inside Cisco Packet Tracer 9.0 (Extensions > Scripting). The wireless settings are made by hand; the steps are in the runner. The `.pkt` file that the sheets mention is not in this repository. The smart devices of floor 1 (VLAN 75) are a separate list in `building.js` (`smart`); they are on sheets N-01 and N-04 and in the 3D model. Results: [network report](../../docs/HMS_Network_Report.pdf).
 
 ## Projects looked at for ideas
 

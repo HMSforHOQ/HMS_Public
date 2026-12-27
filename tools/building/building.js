@@ -157,6 +157,14 @@ const devices = [
   d('WLC3', 'wlc', 3, 58, 13, 'K35', 90, 'Fa0/7', 2), d('LAP7', 'ap', 3, 17.5, 13.5, 'F3-LOB', 90, 'Fa0/8'), d('LAP8', 'ap', 3, 38, 19, 'H3N', 90, 'Fa0/9'), d('LAP9', 'ap', 3, 58, 8, 'H3S', 90, 'Fa0/10'),
   d('Surgeon-Tab', 'tablet', 3, 60, 3, 'F3-SRG', 90),
 ];
+// Smart devices of floor 1, on their own network. Each one stands in its real place.
+// They are apart from the lists above because packet-tracer.js builds the network without them.
+const smartVlans = { 75: ['IoT', 1] };
+const smart = [
+  d('IoT-GW', 'gateway', 1, 55.2, 10.3, 'K15', 75, 'Fa0/16', 10), d('SR-Door', 'door', 1, 59.4, 13.5, 'K15', 75, 'Fa0/17', 11), d('SR-Reader', 'reader', 1, 61, 12.3, 'H1E', 75, 'Fa0/18', 12),
+  d('SR-Smoke', 'smoke', 1, 57, 15.4, 'K15', 75, 'Fa0/19', 13), d('Siren-F1', 'siren', 1, 61.6, 16.4, 'H1E', 75, 'Fa0/20', 14),
+  d('Cam-Main', 'camera', 1, 5.6, 2.6, 'F1-ENT', 75, 'Fa0/21', 21), d('Cam-ER', 'camera', 1, 54.6, 2.6, 'F1-TRI', 75, 'Fa0/22', 22), d('Cam-Service', 'camera', 1, 64.3, 10.9, 'F1-SVC', 75, 'Fa0/23', 23),
+];
 // Longest cable: along walls to the switch, 3 m up to the ceiling and down again, 10% spare.
 const cableLength = v => { const s = devices.find(k => k.type === 'switch' && k.floor === v.floor); return Math.round((Math.abs(s.x - v.x) + Math.abs(s.y - v.y) + 6) * 1.1); };
 
@@ -228,7 +236,7 @@ function check() {
     if (m.kind === 'corridor' && w < 2.45) out.push(`floor ${f.n}: ${m.name} is ${w.toFixed(2)} m clear, 2.45 m is needed`);
     if (m.beds > 4) out.push(`floor ${f.n}: ${m.id} has ${m.beds} beds, 4 is the limit`);
   }
-  for (const v of devices) {
+  for (const v of [...devices, ...smart]) {
     const m = floors[v.floor - 1].rooms.find(k => k.id === v.room);
     if (!m || v.x < m.x0 || v.x > m.x1 || v.y < m.y0 || v.y > m.y1) out.push(`${v.name} is outside ${v.room}`);
     if (v.port && cableLength(v) > 90) out.push(`${v.name}: cable ${cableLength(v)} m is over 90 m`);
@@ -243,5 +251,5 @@ function check() {
   }
   return { problems: out, map };
 }
-module.exports = { W, D, STOREY, WALL, EXT, GX, GY, floors, courtyard, roofUnits, solar, places, route, length, vlans, devices, cableLength, walls, windows, area, check };
-if (require.main === module) { const c = check(); console.log(c.problems.length ? c.problems.join('\n') : `plan is consistent; ${c.map.length} map distances checked`); console.log('longest cable', Math.max(...devices.filter(v => v.port).map(cableLength)), 'm'); process.exitCode = c.problems.length ? 1 : 0; }
+module.exports = { W, D, STOREY, WALL, EXT, GX, GY, floors, courtyard, roofUnits, solar, places, route, length, vlans, devices, smartVlans, smart, cableLength, walls, windows, area, check };
+if (require.main === module) { const c = check(); console.log(c.problems.length ? c.problems.join('\n') : `plan is consistent; ${c.map.length} map distances checked`); console.log('longest cable', Math.max(...[...devices, ...smart].filter(v => v.port).map(cableLength)), 'm'); process.exitCode = c.problems.length ? 1 : 0; }

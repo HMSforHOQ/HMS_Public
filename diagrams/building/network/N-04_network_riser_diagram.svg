@@ -93,7 +93,7 @@
 <rect x="120" y="144.6" width="44" height="3.9" fill="#DDE7EE" stroke="#091420" stroke-width="0.2" />
 <text x="142" y="147.4" font-size="2.1" fill="#091420" text-anchor="middle">Cat6A panel, 24 ports</text>
 <rect x="120" y="149" width="44" height="3.9" fill="#E3DCF7" stroke="#091420" stroke-width="0.2" />
-<text x="142" y="151.8" font-size="2.1" fill="#091420" text-anchor="middle">Servers HMS-DB, DHCP-DNS</text>
+<text x="142" y="151.8" font-size="2.1" fill="#091420" text-anchor="middle">HMS-DB, DHCP-DNS, IoT-GW</text>
 <rect x="120" y="153.4" width="44" height="3.9" fill="#FDECEC" stroke="#091420" stroke-width="0.2" />
 <text x="142" y="156.2" font-size="2.1" fill="#091420" text-anchor="middle">UPS</text>
 <polyline points="118,129 70,129" fill="none" stroke="#D9730D" stroke-width="0.9" stroke-linejoin="round" />
@@ -120,6 +120,10 @@
 <text x="262.5" y="148.56" font-size="2.3" fill="#091420" text-anchor="middle" font-weight="700">VLAN 80 Wireless-F1</text>
 <text x="262.5" y="151.66" font-size="1.9" fill="#5B6470" text-anchor="middle">192.168.80.0/24</text>
 <text x="262.5" y="154.75" font-size="1.9" fill="#5B6470" text-anchor="middle">4 wired, 1 wireless</text>
+<rect x="288" y="143.5" width="45" height="14.5" fill="#F7FBFA" stroke="#007A66" stroke-width="0.3" rx="0.8"/>
+<text x="310.5" y="148.56" font-size="2.3" fill="#091420" text-anchor="middle" font-weight="700">VLAN 75 IoT</text>
+<text x="310.5" y="151.66" font-size="1.9" fill="#5B6470" text-anchor="middle">192.168.75.0/24</text>
+<text x="310.5" y="154.75" font-size="1.9" fill="#5B6470" text-anchor="middle">8 wired</text>
 <polyline points="166,137.7 184,137.7 184,133 192,133" fill="none" stroke="#5B6470" stroke-width="0.4" stroke-linejoin="round" />
 <text x="180" y="140.8" font-size="2" fill="#5B6470" text-anchor="middle">Cat6A</text>
 <polyline points="70,41 70,129" fill="none" stroke="#D9730D" stroke-width="1.1" stroke-linejoin="round" />
@@ -163,9 +167,9 @@
 <text x="167" y="194.7" font-size="2.1" fill="#fff" text-anchor="start" font-weight="700">Free</text>
 <text x="181" y="194.7" font-size="2.1" fill="#fff" text-anchor="start" font-weight="700">Free now</text>
 <text x="131" y="198.6" font-size="2.1" fill="#091420" text-anchor="start">S1</text>
-<text x="147" y="198.6" font-size="2.1" fill="#091420" text-anchor="start">15</text>
-<text x="167" y="198.6" font-size="2.1" fill="#091420" text-anchor="start">9</text>
-<text x="181" y="198.6" font-size="2.1" fill="#091420" text-anchor="start">38%</text>
+<text x="147" y="198.6" font-size="2.1" fill="#091420" text-anchor="start">23</text>
+<text x="167" y="198.6" font-size="2.1" fill="#091420" text-anchor="start">1</text>
+<text x="181" y="198.6" font-size="2.1" fill="#091420" text-anchor="start">4%</text>
 <rect x="130" y="199.6" width="68" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
 <text x="131" y="202.2" font-size="2.1" fill="#091420" text-anchor="start">S2</text>
 <text x="147" y="202.2" font-size="2.1" fill="#091420" text-anchor="start">10</text>
@@ -177,7 +181,7 @@
 <text x="181" y="205.8" font-size="2.1" fill="#091420" text-anchor="start">58%</text>
 <rect x="130" y="192" width="68" height="14.8" fill="none" stroke="#C9D0D8" stroke-width="0.15" />
 <text x="14" y="222" font-size="2.3" fill="#091420" text-anchor="start">Length = the way of the cable, 3 m in each rack and 10% spare. Each link uses 2 of 12 fibres on each path, so 10 are free.</text>
-<text x="14" y="226" font-size="2.3" fill="#091420" text-anchor="start">Racks are half empty on the first day. S1 has the fewest free ports, so its rack keeps a place for a second switch.</text>
+<text x="14" y="226" font-size="2.3" fill="#091420" text-anchor="start">Racks are half empty on the first day. S1 has one free port, so its rack keeps a place for a second switch.</text>
 <text x="14" y="230" font-size="2.3" fill="#091420" text-anchor="start">Path A crosses the slab in a sleeve with a fire seal. Path B has its own tray, so one drill cannot cut both.</text>
 <text x="210" y="188" font-size="3.4" fill="#091420" text-anchor="start" font-weight="700">Notes</text>
 <text x="210" y="194" font-size="2.3" fill="#091420" text-anchor="start">One cut cable does not stop any floor: the routers use</text>
@@ -200,7 +204,7 @@
 <text x="350" y="100" font-size="2.2" fill="#5B6470" text-anchor="start">Units</text>
 <text x="350" y="104.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">Metres, unless noted</text>
 <text x="350" y="113" font-size="2.2" fill="#5B6470" text-anchor="start">Date</text>
-<text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-25</text>
+<text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-27</text>
 <line x1="346" y1="126" x2="414" y2="126" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="131.5" font-size="2.2" fill="#5B6470" text-anchor="start">Key plan</text>
 <rect x="350" y="133.64" width="47.6" height="18.36" fill="#CFF3EB" stroke="#091420" stroke-width="0.2" />
@@ -221,6 +225,9 @@
 <text x="350" y="184" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">3</text>
 <text x="354" y="184" font-size="2.3" fill="#091420" text-anchor="start">Screens, garden, ways of people</text>
 <text x="354" y="187.4" font-size="2.3" fill="#091420" text-anchor="start">and goods: 30 sheets</text>
+<text x="350" y="193.2" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">4</text>
+<text x="354" y="193.2" font-size="2.3" fill="#091420" text-anchor="start">Smart devices on floor 1:</text>
+<text x="354" y="196.6" font-size="2.3" fill="#091420" text-anchor="start">sheets N-01 and N-04</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>

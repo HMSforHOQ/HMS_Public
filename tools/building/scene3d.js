@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 export const D = window.HMS, H = 3.2, TOP = D.STOREY - 0.3;
 export const COLOR = { public: 0xbfe9e0, clinical: 0xc4d8fa, ward: 0xd3eab8, critical: 0xf6c1c1, support: 0xd3d8de, staff: 0xfbe2ab, core: 0xb4bcc6, corridor: 0xf3f5f7 };
-export const VC = { 10: 0x2559c7, 20: 0x8a3fc0, 30: 0x0f7fa0, 70: 0xc9353a, 80: 0x007a66, 40: 0xa86400, 50: 0x3d7a1f, 85: 0x007a66, 60: 0x5b3fd0, 65: 0xb02a72, 90: 0x007a66 };
+export const VC = { 10: 0x2559c7, 20: 0x8a3fc0, 30: 0x0f7fa0, 70: 0xc9353a, 80: 0x007a66, 40: 0xa86400, 50: 0x3d7a1f, 85: 0x007a66, 60: 0x5b3fd0, 65: 0xb02a72, 90: 0x007a66, 75: 0xb5480a };
 export const css = c => '#' + c.toString(16).padStart(6, '0');
 
 export const scene = new THREE.Scene(); scene.background = new THREE.Color(0xdfe8ef); scene.fog = new THREE.Fog(0xdfe8ef, 160, 330);
@@ -80,7 +80,7 @@ D.floors.forEach((f, i) => {
 
   const lines = {}; const dev = {};
   for (const v of D.devices.filter(q => q.floor === f.n)) {
-    const col = v.vlan ? VC[v.vlan] : 0x091420, up = v.type === 'ap' ? 2.9 : v.room[0] === 'K' ? 2.2 : 1.05, o = new THREE.Mesh(v.type === 'ap' ? new THREE.CylinderGeometry(0.42, 0.42, 0.16, 20) : new THREE.BoxGeometry(0.75, 0.5, 0.5), mat(col, { emissive: col, emissiveIntensity: 0.35 })); o.position.set(X(v.x), up, Z(v.y)); o.userData = { device: v, floor: f.n }; net.add(o); dev[v.name] = o;
+    const col = v.vlan ? VC[v.vlan] : 0x091420, up = v.type === 'ap' || v.type === 'smoke' ? 2.9 : v.type === 'camera' || v.type === 'siren' ? 2.5 : v.type === 'reader' ? 1.2 : v.room[0] === 'K' ? 2.2 : 1.05, o = new THREE.Mesh(v.type === 'ap' ? new THREE.CylinderGeometry(0.42, 0.42, 0.16, 20) : new THREE.BoxGeometry(0.75, 0.5, 0.5), mat(col, { emissive: col, emissiveIntensity: 0.35 })); o.position.set(X(v.x), up, Z(v.y)); o.userData = { device: v, floor: f.n }; net.add(o); dev[v.name] = o;
     const s = label(v.name, css(col), 0.8); s.position.set(X(v.x) + (v.room[0] === 'K' ? 1.8 : 0), up + (v.room[0] === 'K' ? 0 : 0.95), Z(v.y)); net.add(s);
   }
   const sw = D.devices.find(q => q.floor === f.n && q.type === 'switch');
