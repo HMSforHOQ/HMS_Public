@@ -19,7 +19,7 @@ Student concept design. It is not for construction: a licensed engineer must che
 
 ## One source
 
-`tools/building/building.js` holds the rooms, doors and network devices, and `design.js` the window screens, the garden and the ways. The sheets, the 3D model and the Packet Tracer job are made from it. Its check also covers the clear corridor width (2.45 m or more) and the beds in a room (4 or fewer).
+`tools/building/building.js` holds the rooms, doors and network devices, and `design.js` the window screens, the garden and the ways. The sheets, the 3D model and the Packet Tracer job are made from it. Its check also covers the clear corridor width (2.45 m or more), the beds in a room (4 or fewer), columns standing in doors or windows, and that every room has a door to a corridor, a lobby or the outside.
 
 ```powershell
 cd tools\building

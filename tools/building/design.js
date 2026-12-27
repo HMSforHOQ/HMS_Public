@@ -81,9 +81,9 @@ go(2, 'visitor', 'Visitor lift to the lounge', LIFT.visitor, [21, 11.7], { post:
 go(2, 'visitor', 'Visitor lift to the wards', LIFT.visitor, [63, 13.7], { turn: -1 });
 go(2, 'patient', 'Bed lift to intensive care and wards', LIFT.bed, [57, 20.55], { turn: -1 });
 go(2, 'patient', 'Bed lift to the isolation room', LIFT.bed, [24.7, 20.55], { post: [[24.7, 25]] });
-go(2, 'staff', 'Staff stairs to the ward nurse station', [63, 7.2], [59.5, 6.45], { pre: [[64.4, 7.2]] });
-go(2, 'staff', 'Staff stairs to the ICU nurse station', [63, 7.2], [31.5, 20.55], { turn: 1, pre: [[64.4, 7.2]] });
-go(2, 'clean', 'Bed lift to the clean utility and linen', LIFT.bed, [55.5, 9.3], { turn: 1 });
+go(2, 'staff', 'Staff stairs to the ward nurse station', [63, 7.8], [58.65, 6.45], { pre: [[64.4, 7.8]] });
+go(2, 'staff', 'Staff stairs to the ICU nurse station', [63, 7.8], [31.5, 20.55], { turn: 1, pre: [[64.4, 7.8]] });
+go(2, 'clean', 'Bed lift to the clean utility and linen', LIFT.bed, [55, 9.3], { turn: 1 });
 go(2, 'dirty', 'Dirty utility to the bed lift', [43.25, 6.45], LIFT.bed, { turn: -1 });
 go(3, 'visitor', 'Visitor lift to the administration', LIFT.visitor, [21, 11.7], { post: [[17.5, 11.7]] });
 go(3, 'visitor', 'Visitor lift to C-303 and C-304', LIFT.visitor, [61, 20.55], { turn: 1 });

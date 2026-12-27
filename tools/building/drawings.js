@@ -54,7 +54,7 @@ class Sheet {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm" font-family="Segoe UI, Arial, sans-serif"><rect width="420" height="297" fill="#fff"/>${this.s.join('\n')}${f.join('\n')}</svg>`;
   }
 }
-const REVISIONS = [['First set: 16 sheets'], ['Storeys of 4.50 m, isolation room,', 'fire, gas, power, roof: 24 sheets'], ['Screens, garden, ways of people', 'and goods: 30 sheets'], ['Smart devices on floor 1:', 'sheets N-01 and N-04']];
+const REVISIONS = [['First set: 16 sheets'], ['Storeys of 4.50 m, isolation room,', 'fire, gas, power, roof: 24 sheets'], ['Screens, garden, ways of people', 'and goods: 30 sheets'], ['Smart devices on floor 1:', 'sheets N-01 and N-04'], ['Columns clear of doors and windows,', 'exit doors open outwards, a corridor', 'door for every room']];
 const wrap = (t, m) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= m) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
 const sheets = [], sheet = (...a) => { const s = new Sheet(...a); sheets.push(s); return s; };
 const T = 346;
@@ -100,7 +100,7 @@ function garden(g) {
 function screenLines(g, f) { for (const s of P3.screens(f)) { const o = P3.OUT, a = s.side === 'south' ? [[s.x - s.w / 2, -o], [s.x + s.w / 2, -o]] : [[s.x + (s.side === 'west' ? -o : o), s.y - s.w / 2], [s.x + (s.side === 'west' ? -o : o), s.y + s.w / 2]]; g.mpoly(a, '#A8743A', 0.7, '1 0.35'); } }
 function tree(g, x, y, r) { g.circ(g.X(x), g.Y(y), r * g.k, '#C5E3B8', '#5E9A4C', 0.15).circ(g.X(x), g.Y(y), 0.4, '#5E9A4C', 'none'); }
 function door(g, m, x, y, w) {
-  const h = y === m.y0 || y === m.y1, into = h ? (y === m.y0 ? 1 : -1) : (x === m.x0 ? 1 : -1), parts = w > 1.25 ? [[-1, w / 2], [1, w / 2]] : [[-1, w]];
+  const h = y === m.y0 || y === m.y1, into = B.swing(m, [x, y]), parts = w > 1.25 ? [[-1, w / 2], [1, w / 2]] : [[-1, w]];
   for (const [side, l] of parts) {
     const hx = h ? x + side * w / 2 : x, hy = h ? y : y + side * w / 2, ex = h ? hx : x + into * l, ey = h ? y + into * l : hy, cx = h ? hx - side * l : x, cy = h ? y : hy - side * l;
     const sweep = h ? (into * side > 0 ? 0 : 1) : (into * side > 0 ? 1 : 0);
@@ -170,8 +170,7 @@ const hatchMark = (g, x, y, r) => g.raw(`<path d="M${n(x - r)} ${n(y - r * 0.8)}
 
 // ---------- Structural ----------
 const inner = (x, y) => !(y > 9.3 && y < 17.7);
-// The walls of the lift and stair core stand in for the two columns of grid 5 between rows C and D.
-const columns = B.GX.flatMap((x, i) => B.GY.map((y, j) => ({ x, y, i, j }))).filter(c => !(c.i === 4 && (c.j === 2 || c.j === 3)));
+const columns = B.columns.map(c => ({ ...c }));
 const span = (a, i) => [(i ? a[i] - a[i - 1] : 0) / 2, (i < a.length - 1 ? a[i + 1] - a[i] : 0) / 2];
 const LOAD = 12, SOIL = 200;                                                     // kN/m2 service load per level, kPa allowed on the soil
 for (const c of columns) {
@@ -275,7 +274,7 @@ for (const f of B.floors) {
       const xs = Array.from({ length: k }, (_, i) => m.iso ? m.x1 - 1.2 : m.x0 + w * (i + 0.5) / k);
       if (/Toilets/.test(m.name)) { g.mrect(28.6, 13.1, 29.2, 13.7, '#fff', '#7A5B3A', 0.3); g.mpoly([[28.6, 13.1], [29.2, 13.7]], '#7A5B3A', 0.2); }
       else if (!DIRTY.test(m.name)) for (const x of xs) {
-        if (m.x0 >= 63 || (m.x0 >= 54 && !north && !south)) g.mpoly([[62, Math.min(18.6, Math.max(8.4, yd))], [62, yd], [x, yd]], DUCT, 0.5); else if (m.id.includes('LOB') || m.id.includes('LOU')) { g.mpoly([[x, 18.6], [x, 16]], DUCT, 0.5); g.mrect(x - 0.35, 15.6, x + 0.35, 16.3, '#DCE9FB', DUCT, 0.25); g.mpoly([[x, 8.4], [x, 11]], DUCT, 0.5); g.mrect(x - 0.35, 10.7, x + 0.35, 11.4, '#DCE9FB', DUCT, 0.25); continue; } else g.mpoly(x < west ? [[west, main], [west, yd], [x, yd]] : [[x, main], [x, yd]], DUCT, 0.5);
+        if (m.x0 >= 61 || (m.x0 >= 54 && !north && !south)) g.mpoly([[62, Math.min(18.6, Math.max(8.4, yd))], [62, yd], [x, yd]], DUCT, 0.5); else if (m.id.includes('LOB') || m.id.includes('LOU')) { g.mpoly([[x, 18.6], [x, 16]], DUCT, 0.5); g.mrect(x - 0.35, 15.6, x + 0.35, 16.3, '#DCE9FB', DUCT, 0.25); g.mpoly([[x, 8.4], [x, 11]], DUCT, 0.5); g.mrect(x - 0.35, 10.7, x + 0.35, 11.4, '#DCE9FB', DUCT, 0.25); continue; } else g.mpoly(x < west ? [[west, main], [west, yd], [x, yd]] : [[x, main], [x, yd]], DUCT, 0.5);
         g.mrect(x - 0.35, yd - 0.35, x + 0.35, yd + 0.35, '#DCE9FB', DUCT, 0.25);
       }
       if (!/Toilets/.test(m.name)) g.mrect(m.x1 - 1, north ? m.y1 - 1 : m.y0 + 0.4, m.x1 - 0.4, north ? m.y1 - 0.4 : m.y0 + 1, '#fff', '#7A5B3A', 0.25);

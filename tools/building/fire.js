@@ -3,8 +3,8 @@ const B = require('./building');
 // The smoke barrier stands on a wall line in the north wing and in the south wing. The open courtyard separates the part between them.
 const barrier = { 1: { n: 35, s: 35 }, 2: { n: 35, s: 35 }, 3: { n: 35, s: 42 } };
 const LIMIT = { exit: 61, cabinet: 23, area: 2090 };                         // metres, metres, square metres
-const cabinets = f => [[31, 20.35], [51.2, 20.35], [31, 6.65], [47, 6.65], [62.8, 15.2], [20.8, 14.5], ...(f.n === 3 ? [[13.8, 9], [14.4, 20.2], [15.6, 6.1]] : [[0.4, 16.8]])].concat(f.n === 1 ? [[69.6, 1.6], [69.6, 14.2]] : []);
-const exits = f => f.rooms.flatMap(m => m.stairs ? [[m.doors[0][0] + 0.4, m.doors[0][1]]] : []).concat(f.n === 1 ? [[3.5, 0.4], [52.5, 0.4], [69.6, 7.4], [69.6, 10.5]] : []);
+const cabinets = f => [[31, 20.35], [51.2, 20.35], [31, 6.65], [47, 6.65], [62.8, 15.2], [20.8, 14.5], ...(f.n === 3 ? [[14.3, 9], [16.2, 20.2], [13.6, 6.1]] : [[0.4, 16.8]])].concat(f.n === 1 ? [[69.6, 1.6], [69.6, 14.2]] : []);
+const exits = f => f.rooms.flatMap(m => m.stairs ? [[m.doors[0][0] + 0.4, m.doors[0][1]]] : []).concat(f.n === 1 ? [[3.5, 0.4], [52.5, 0.4], [69.6, 7.8], [69.6, 10.5]] : []);
 const own = f => f.n === 1 ? [[69.6, 3], [69.6, 15.6]] : [];                 // rooms with a door straight to the yard
 
 const Q = 0.25, NX = B.W / Q, NY = B.D / Q, at = (x, y) => Math.floor(y / Q) * NX + Math.floor(x / Q), mid = i => [(i % NX + 0.5) * Q, (Math.floor(i / NX) + 0.5) * Q];

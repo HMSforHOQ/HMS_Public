@@ -36,7 +36,7 @@ module.exports = ({ sheet, grid, plan, label, wrap, tree, flow, power, DIRTY, C 
     g.mpoly(far.way, GREEN, 0.7, '1.6 0.8'); g.circ(g.X(far.way[0][0]), g.Y(far.way[0][1]), 1.1, GREEN, '#fff', 0.2);
     for (const m of f.rooms) if (m.kind !== 'corridor' && !/Riser/.test(m.name)) { const cx = (m.x0 + m.x1) / 2, small = wide(m) < 3; wrap(m.name, Math.max(7, Math.floor(wide(m) * 4 / 1.05))).forEach((l, i) => g.text(l, g.X(cx), g.Y((m.y0 + m.y1) / 2) + (small ? 0.4 : 0.6) + i * 2.1, 1.8, { a: 'middle', c: '#2B333C' })); }
     for (const [x, y] of F.cabinets(f)) g.rect(g.X(x) - 1.3, g.Y(y) - 1.3, 2.6, 2.6, RED, '#fff', 0.2).text('H', g.X(x), g.Y(y) + 0.8, 2.1, { a: 'middle', b: 1, c: '#fff' });
-    const signs = f.rooms.filter(m => m.stairs).map(m => [m.x0 - 0.9, m.doors[0][1] + 1.35]).concat(f.n === 1 ? [[3.5, 1], [52.5, 1], [68.6, 10.9], [68.8, 8.6]] : []);
+    const signs = f.rooms.filter(m => m.stairs).map(m => [m.x0 - 0.9, m.doors[0][1] + 1.35]).concat(f.n === 1 ? [[3.5, 1], [52.5, 1], [68.6, 10.9], [68.8, 9.05]] : []);
     for (const [x, y] of signs) { g.rect(g.X(x) - 2.6, g.Y(y) - 1.2, 5.2, 2.4, GREEN, '#fff', 0.2).text('EXIT', g.X(x), g.Y(y) + 0.7, 1.9, { a: 'middle', b: 1, c: '#fff' }); g.circ(g.X(x), g.Y(y) + 2.5, 0.8, '#fff', RED, 0.5); }
     if (f.n === 1) { g.rect(g.X(7.2), g.Y(9) - 1.4, 7, 2.8, NAVY, '#fff', 0.2).text('FACP', g.X(7.2) + 3.5, g.Y(9) + 0.7, 2, { a: 'middle', b: 1, c: '#fff' }); }
     if (f.n === 1) g.mtext('Garden: two ways out, one to each compartment', 42, 12.6, 1.9, { c: MUTED });

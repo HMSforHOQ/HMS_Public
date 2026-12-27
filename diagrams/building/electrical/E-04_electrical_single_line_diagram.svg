@@ -118,7 +118,7 @@
 <text x="176" y="166.41" font-size="1.9" fill="#5B6470" text-anchor="middle">no break, 15 minutes</text>
 <rect x="220" y="158" width="36" height="12" fill="#fff" stroke="#A86400" stroke-width="0.3" rx="0.8"/>
 <text x="238" y="163.31" font-size="2.3" fill="#091420" text-anchor="middle" font-weight="700">Generator sockets</text>
-<text x="238" y="166.41" font-size="1.9" fill="#5B6470" text-anchor="middle">amber on E sheets, 26 kW</text>
+<text x="238" y="166.41" font-size="1.9" fill="#5B6470" text-anchor="middle">amber on E sheets, 25 kW</text>
 <polyline points="176,170 176,175" fill="none" stroke="#091420" stroke-width="0.45" stroke-linejoin="round" />
 <polyline points="138,175 214,175" fill="none" stroke="#091420" stroke-width="0.45" stroke-linejoin="round" />
 <polyline points="138,175 138,179" fill="none" stroke="#091420" stroke-width="0.45" stroke-linejoin="round" />
@@ -155,7 +155,7 @@
 <rect x="14" y="215.6" width="92" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
 <text x="15" y="218.2" font-size="2.1" fill="#091420" text-anchor="start">Critical care</text>
 <text x="53" y="218.2" font-size="2.1" fill="#091420" text-anchor="start">68 kW</text>
-<text x="71" y="218.2" font-size="2.1" fill="#091420" text-anchor="start">110 A</text>
+<text x="71" y="218.2" font-size="2.1" fill="#091420" text-anchor="start">109 A</text>
 <text x="89" y="218.2" font-size="2.1" fill="#091420" text-anchor="start">125 A</text>
 <text x="15" y="221.8" font-size="2.1" fill="#091420" text-anchor="start">Equipment</text>
 <text x="53" y="221.8" font-size="2.1" fill="#091420" text-anchor="start">184 kW</text>
@@ -172,7 +172,7 @@
 <text x="89" y="229" font-size="2.1" fill="#091420" text-anchor="start">1000 A</text>
 <rect x="14" y="208" width="92" height="22" fill="none" stroke="#C9D0D8" stroke-width="0.15" />
 <text x="14" y="236" font-size="2.3" fill="#091420" text-anchor="start">Current = kW / (1.73 x 0.4 kV x 0.9). Breaker = the next size above 110% of it.</text>
-<text x="14" y="240" font-size="2.3" fill="#091420" text-anchor="start">Transformer: 672 kVA is needed at 80% load, so 800 kVA. Emergency load: 262 kW needs 364 kVA,</text>
+<text x="14" y="240" font-size="2.3" fill="#091420" text-anchor="start">Transformer: 672 kVA is needed at 80% load, so 800 kVA. Emergency load: 262 kW needs 363 kVA,</text>
 <text x="14" y="244" font-size="2.3" fill="#091420" text-anchor="start">so each generator has 400 kVA and can carry all of it alone.</text>
 <text x="170" y="204" font-size="3.4" fill="#091420" text-anchor="start" font-weight="700">What happens when the power fails</text>
 <text x="170" y="210" font-size="2.3" fill="#091420" text-anchor="start" font-weight="700">0 s</text>
@@ -227,6 +227,10 @@
 <text x="350" y="193.2" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">4</text>
 <text x="354" y="193.2" font-size="2.3" fill="#091420" text-anchor="start">Smart devices on floor 1:</text>
 <text x="354" y="196.6" font-size="2.3" fill="#091420" text-anchor="start">sheets N-01 and N-04</text>
+<text x="350" y="202.4" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">5</text>
+<text x="354" y="202.4" font-size="2.3" fill="#091420" text-anchor="start">Columns clear of doors and windows,</text>
+<text x="354" y="205.8" font-size="2.3" fill="#091420" text-anchor="start">exit doors open outwards, a corridor</text>
+<text x="354" y="209.2" font-size="2.3" fill="#091420" text-anchor="start">door for every room</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>
