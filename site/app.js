@@ -246,7 +246,19 @@ const SHEETS = { Architectural: ['architectural', { Cover: 'A-00_cover_and_list_
   Fire: ['fire', { 'Floor 1': 'F-01_floor_1_fire_plan', 'Floor 2': 'F-02_floor_2_fire_plan', 'Floor 3': 'F-03_floor_3_fire_plan' }] };
 const SHEET_ICON = { Architectural: 'plan', Ways: 'route', Structural: 'columns', Electrical: 'bolt', Mechanical: 'wind', Civil: 'hill', Network: 'net', Fire: 'flame' };
 const opener = (text, src, title) => el('button', { type: 'button', className: 'linkish', textContent: text, ariaLabel: title, onclick: () => view(src, title) });
-for (const g in SHEETS) { const [dir, s] = SHEETS[g]; $('#sheets').append(el('div', { className: 'group' }, el('b', {}, icon(SHEET_ICON[g]), g), el('div', {}, ...Object.keys(s).map((t) => opener(t, `diagrams/building/${dir}/${s[t]}.svg`, `${g}: ${t}`))))); }
+// The second model shows the systems inside the walls. The buttons choose the system for the model and for the sheets below it.
+const inside = $('#inside'); let system = 'Mechanical', frame = null;
+const sheetPath = (g, file) => `diagrams/building/${SHEETS[g][0]}/${file}.svg`;
+function pickSystem(g) {
+  system = g; const id = SHEETS[g][0], list = SHEETS[g][1]; pressed($('#system-pick'), [...$('#system-pick').children].find((b) => b.dataset.system === g));
+  $('#sheets').replaceChildren(...Object.keys(list).map((t) => el('button', { type: 'button', className: 'sheet', onclick: () => view(sheetPath(g, list[t]), `${g}: ${t}`) }, el('img', { src: `diagrams/building/thumbs/${list[t].slice(0, 4)}.webp`, width: 720, height: 509, loading: 'lazy', alt: '' }), el('span', {}, el('b', {}, list[t].slice(0, 4)), t))));
+  $('#inside-full').href = `diagrams/building/systems/?system=${id}`; frame?.contentWindow?.postMessage({ system: id }, '*');
+}
+for (const g in SHEETS) { const b = el('button', { type: 'button', onclick: () => pickSystem(g) }, icon(SHEET_ICON[g]), g); b.dataset.system = g; $('#system-pick').append(b); }
+const startInside = () => { frame = el('iframe', { src: `diagrams/building/systems/?embed&system=${SHEETS[system][0]}`, title: 'Interactive 3D model of the systems inside the building' }); frame.onload = () => pickSystem(system); inside.append(frame); };
+if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); startInside(); } }, { rootMargin: '500px 0px' }).observe(inside); else startInside();
+// "Open sheet" on a part inside the model
+addEventListener('message', (e) => { if (!frame || e.source !== frame.contentWindow || typeof e.data?.sheet !== 'string') return; for (const g in SHEETS) for (const [t, f] of Object.entries(SHEETS[g][1])) if (f.startsWith(e.data.sheet + '_')) view(sheetPath(g, f), `${g}: ${t}`); });
 
 /* ---------- Diagrams and viewer ---------- */
 [['Use cases', 'analysis/use_case_diagram'], ['Context', 'analysis/context_diagram'], ['Data flow', 'analysis/dfd_level1'], ['Booking process', 'analysis/bpmn1_appointment'], ['Billing process', 'analysis/bpmn2_dispense_billing'], ['Classes', 'uml/class_hierarchy']]
@@ -259,6 +271,7 @@ $('#viewer-size').onclick = () => full(!vbody.classList.contains('full'));
 $('#viewer-close').onclick = () => viewer.close();
 viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
 viewer.addEventListener('close', () => $('#viewer-img').removeAttribute('src'));
+pickSystem(system);
 relayout(); addEventListener('themechange', relayout);
 
 /* A link to a department (as from Exit in the 3D page) stays on it while pictures above still load, until the visitor moves. */

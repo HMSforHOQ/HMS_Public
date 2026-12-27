@@ -36,7 +36,7 @@ Floor 1 also has eight smart devices (cameras, smoke detector, siren, server roo
 [![Floor 1 with every network device in its room](diagrams/network/network_3d_floor1.webp)](diagrams/network/network_3d.webp)
 
 ### Building and 3D model
-Architectural, ways of people and goods, structural, electrical, mechanical, civil, fire and network sheets: [all 30 sheets (PDF)](diagrams/building/HMS_Building_Drawings.pdf). The [3D model](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/) opens in the browser, shows the network and finds the shortest way between two rooms.
+Architectural, ways of people and goods, structural, electrical, mechanical, civil, fire and network sheets: [all 30 sheets (PDF)](diagrams/building/HMS_Building_Drawings.pdf). The [3D model](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/) opens in the browser, shows the network and finds the shortest way between two rooms. A [second model](https://hmsforhoq.github.io/HMS_Public/diagrams/building/systems/) shows what is inside the walls: structure, power, air, water, gases, network and fire safety.
 
 [![3D model](media/screenshots/building_3d.jpg)](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/)
 

@@ -1,5 +1,5 @@
 // The sheets that show whole systems: roof, section, fire, power, medical gas and network riser. Called by drawings.js.
-const B = require('./building'), F = require('./fire'), { furnish } = require('./furniture');
+const B = require('./building'), F = require('./fire'), parts = require('./parts'), { furnish } = require('./furniture');
 const wide = m => m.x1 - m.x0, deep = m => m.y1 - m.y0;
 
 module.exports = ({ sheet, grid, plan, label, wrap, tree, flow, power, DIRTY, C }) => {
@@ -16,17 +16,16 @@ module.exports = ({ sheet, grid, plan, label, wrap, tree, flow, power, DIRTY, C 
     const gridPart = g.s.splice(0); for (const m of f.rooms) if (m.garden) g.mrect(m.x0, m.y0, m.x1, m.y1, '#EEF6E9', 'none', 0); for (const [x0, y0, x1, y1, east] of F.zones(f)) g.mrect(x0, y0, x1, y1, east ? '#E6F1FB' : '#FDF3E1', 'none', 0);
     g.s.push(...gridPart.filter(t => !/fill="(#fff|#F6FAF3|#DDEFD6)" stroke="none"/.test(t)));
     // sprinklers and detectors
-    let heads = 0, smoke = 0; const gas = m => /Server|Network|Electrical/.test(m.name);
-    for (const m of f.rooms) {
-      if (m.garden) continue; const nx = Math.ceil(wide(m) / 4), ny = Math.ceil(deep(m) / 4), sx = Math.ceil(wide(m) / 9), sy = Math.ceil(deep(m) / 9);
-      if (!gas(m) && !m.lifts) for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { g.circ(g.X(m.x0 + wide(m) * (i + 0.5) / nx), g.Y(m.y0 + deep(m) * (j + 0.5) / ny) - (nx === 1 && j === (ny - 1) / 2 ? 3.4 : 0), 0.5, '#fff', BLUE, 0.25); heads++; }
-      for (let i = 0; i < sx; i++) for (let j = 0; j < sy; j++) { const x = g.X(m.x0 + wide(m) * (i + 0.5) / sx) + (m.kind === 'corridor' ? 3.6 : 2.2), y = g.Y(m.y0 + deep(m) * (j + 0.5) / sy) + (deep(m) < 2.9 ? 2.4 : 3.4); if (wide(m) > 1.5) g.rect(x - 0.6, y - 0.6, 1.2, 1.2, '#F3D9F7', PURPLE, 0.2); smoke++; }
-      if (gas(m)) g.mrect(m.x0 + 0.15, m.y0 + 0.15, m.x1 - 0.15, m.y1 - 0.15, 'none', PURPLE, 0.3, 'stroke-dasharray="1 0.8"');
+    let heads = 0, smoke = 0; 
+    for (const { m, gas, heads: hs, smoke: ss } of parts.sprinklers(f)) {
+      for (const [x, y, aside] of hs) { g.circ(g.X(x), g.Y(y) - (aside ? 3.4 : 0), 0.5, '#fff', BLUE, 0.25); heads++; }
+      for (const [a, b] of ss) { const x = g.X(a) + (m.kind === 'corridor' ? 3.6 : 2.2), y = g.Y(b) + (deep(m) < 2.9 ? 2.4 : 3.4); if (wide(m) > 1.5) g.rect(x - 0.6, y - 0.6, 1.2, 1.2, '#F3D9F7', PURPLE, 0.2); smoke++; }
+      if (gas) g.mrect(m.x0 + 0.15, m.y0 + 0.15, m.x1 - 0.15, m.y1 - 0.15, 'none', PURPLE, 0.3, 'stroke-dasharray="1 0.8"');
     }
     // fire walls: 120 minutes round shafts and stairs, 60 minutes round rooms with a higher risk
-    const edges = (m, col, w) => { for (const q of B.walls(f)) { const h = q.y0 === q.y1; if (h && (q.y0 === m.y0 || q.y0 === m.y1)) { const p = Math.max(q.x0, m.x0), r = Math.min(q.x1, m.x1); if (r > p) g.mpoly([[p, q.y0], [r, q.y0]], col, w); } if (!h && (q.x0 === m.x0 || q.x0 === m.x1)) { const p = Math.max(q.y0, m.y0), r = Math.min(q.y1, m.y1); if (r > p) g.mpoly([[q.x0, p], [q.x0, r]], col, w); } } };
-    for (const m of f.rooms) if (/Server|Network|Electrical|Waste|store|Linen|Laboratory|Pharmacy|Sterile|Drug/.test(m.name)) edges(m, AMBER, 0.6);
-    for (const m of f.rooms) if (m.stairs || m.lifts || m.name === 'Riser') edges(m, RED, 0.9);
+    const edges = (m, col, w) => { for (const e of parts.edges(f, m)) g.mpoly(e, col, w); };
+    for (const m of f.rooms) if (parts.risk(m)) edges(m, AMBER, 0.6);
+    for (const m of f.rooms) if (parts.shaft(m)) edges(m, RED, 0.9);
     // smoke barrier with a pair of doors in each corridor
     for (const [x, y0, y1, d0, d1] of [[b.n, 17.7, 27, 17.7, B.GY[4]], [b.s, 0, 9.3, B.GY[1], 9.3]]) {
       const my = (d0 + d1) / 2; g.mpoly(d0 === y0 ? [[x, d1], [x, y1]] : [[x, y0], [x, d0]], ORANGE, 1.1, '2.4 0.8');
@@ -36,7 +35,7 @@ module.exports = ({ sheet, grid, plan, label, wrap, tree, flow, power, DIRTY, C 
     g.mpoly(far.way, GREEN, 0.7, '1.6 0.8'); g.circ(g.X(far.way[0][0]), g.Y(far.way[0][1]), 1.1, GREEN, '#fff', 0.2);
     for (const m of f.rooms) if (m.kind !== 'corridor' && !/Riser/.test(m.name)) { const cx = (m.x0 + m.x1) / 2, small = wide(m) < 3; wrap(m.name, Math.max(7, Math.floor(wide(m) * 4 / 1.05))).forEach((l, i) => g.text(l, g.X(cx), g.Y((m.y0 + m.y1) / 2) + (small ? 0.4 : 0.6) + i * 2.1, 1.8, { a: 'middle', c: '#2B333C' })); }
     for (const [x, y] of F.cabinets(f)) g.rect(g.X(x) - 1.3, g.Y(y) - 1.3, 2.6, 2.6, RED, '#fff', 0.2).text('H', g.X(x), g.Y(y) + 0.8, 2.1, { a: 'middle', b: 1, c: '#fff' });
-    const signs = f.rooms.filter(m => m.stairs).map(m => [m.x0 - 0.9, m.doors[0][1] + 1.35]).concat(f.n === 1 ? [[3.5, 1], [52.5, 1], [68.6, 10.9], [68.8, 9.05]] : []);
+    const signs = parts.exitSigns(f);
     for (const [x, y] of signs) { g.rect(g.X(x) - 2.6, g.Y(y) - 1.2, 5.2, 2.4, GREEN, '#fff', 0.2).text('EXIT', g.X(x), g.Y(y) + 0.7, 1.9, { a: 'middle', b: 1, c: '#fff' }); g.circ(g.X(x), g.Y(y) + 2.5, 0.8, '#fff', RED, 0.5); }
     if (f.n === 1) { g.rect(g.X(7.2), g.Y(9) - 1.4, 7, 2.8, NAVY, '#fff', 0.2).text('FACP', g.X(7.2) + 3.5, g.Y(9) + 0.7, 2, { a: 'middle', b: 1, c: '#fff' }); }
     if (f.n === 1) g.mtext('Garden: two ways out, one to each compartment', 42, 12.6, 1.9, { c: MUTED });

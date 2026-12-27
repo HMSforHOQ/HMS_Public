@@ -1,0 +1,13 @@
+// Small pictures of all drawing sheets for the website: diagrams/building/thumbs/<number>.webp, drawn by Edge without a window.
+const http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), { spawn } = require('child_process');
+const DIR = path.join(__dirname, '../../diagrams/building'), OUT = path.join(DIR, 'thumbs'), WIDTH = 720;
+const files = fs.readdirSync(DIR, { withFileTypes: true }).filter(d => d.isDirectory()).flatMap(d => fs.readdirSync(path.join(DIR, d.name)).filter(f => f.endsWith('.svg')).map(f => `${d.name}/${f}`)); fs.mkdirSync(OUT, { recursive: true });
+const page = `<!doctype html><meta charset="utf-8"><script>(async()=>{for(const [n,f] of ${JSON.stringify(files)}.entries()){const i=new Image();await new Promise((y,q)=>{i.onload=y;i.onerror=()=>q(Error(f));i.src='/s/'+n;});const c=document.createElement('canvas');c.width=${WIDTH};c.height=Math.round(${WIDTH}*297/420);const k=c.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,c.width,c.height);k.imageSmoothingQuality='high';k.drawImage(i,0,0,c.width,c.height);await fetch('/p/'+n,{method:'POST',body:await new Promise(q=>c.toBlob(q,'image/webp',.72))});}await fetch('/done',{method:'POST'});})().catch(e=>fetch('/failed',{method:'POST',body:String(e)}));</script>`;
+const edge = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe'].find(fs.existsSync), profile = fs.mkdtempSync(path.join(os.tmpdir(), 'hms-edge-'));
+let run, total = 0; const stop = code => { run.kill(); server.close(); console.log(`${files.length} sheets, ${Math.round(total / 1024)} KB`); setTimeout(() => { try { fs.rmSync(profile, { recursive: true, force: true }); } catch {} process.exit(code); }, 1500); };
+const server = http.createServer((q, s) => {
+  const [, kind, n] = q.url.split('/'), file = files[+n];
+  if (q.method === 'GET') { const svg = kind === 's' && file; s.writeHead(svg || q.url === '/' ? 200 : 404, { 'content-type': svg ? 'image/svg+xml' : 'text/html' }); return s.end(svg ? fs.readFileSync(path.join(DIR, file)) : q.url === '/' ? page : ''); }
+  const l = []; q.on('data', d => l.push(d)).on('end', () => { s.end(); const b = Buffer.concat(l); if (kind === 'done') return stop(0); if (kind === 'failed') { console.error(b.toString()); return stop(1); } if (kind === 'p' && file) { fs.writeFileSync(path.join(OUT, path.basename(file).slice(0, 4) + '.webp'), b); total += b.length; } });
+}).listen(0, '127.0.0.1', () => { run = spawn(edge, ['--headless=new', '--no-first-run', `--user-data-dir=${profile}`, `http://127.0.0.1:${server.address().port}/`], { stdio: 'ignore' }); });
+setTimeout(() => { console.error('Not ready after 1 minute'); stop(1); }, 60000).unref();

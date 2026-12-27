@@ -14,12 +14,13 @@ Student concept design. It is not for construction: a licensed engineer must che
 | `fire/` | F-01 to F-03 fire walls, smoke barrier, ways out, sprinklers and detectors |
 | `network/` | N-01 to N-03 network points, cables and access points, N-04 riser diagram |
 | `3d/index.html` | Interactive 3D model. Open it in a browser; it works without internet |
+| `systems/index.html` | 3D model of what is inside the walls, for all eight disciplines. Click a part to see its data and its sheet |
 
 `HMS_Building_Drawings.pdf` has all 30 sheets on A3.
 
 ## One source
 
-`tools/building/building.js` holds the rooms, doors and network devices, and `design.js` the window screens, the garden and the ways. The sheets, the 3D model and the Packet Tracer job are made from it. Its check also covers the clear corridor width (2.45 m or more), the beds in a room (4 or fewer), columns standing in doors or windows, and that every room has a door to a corridor, a lobby or the outside.
+`tools/building/building.js` holds the rooms, doors and network devices, and `design.js` the window screens, the garden and the ways. `mech.js` and `parts.js` hold the ducts, pipes, structure, power, sprinklers and site. The sheets, the 3D models and the Packet Tracer job are made from it. Its check also covers the clear corridor width (2.45 m or more), the beds in a room (4 or fewer), columns standing in doors or windows, and that every room has a door to a corridor, a lobby or the outside.
 
 ```powershell
 cd tools\building
@@ -29,6 +30,8 @@ node design.js                        # checks the screens, the garden and the w
 node fire.js                          # checks the ways out, hose cabinets and smoke compartments
 node drawings.js sheets.html          # 30 SVG sheets, and one HTML file to print as a PDF
 node build3d.js                       # 3d/index.html
+node build-systems.js                 # systems/index.html
+node thumbs.js                        # small pictures of the sheets for the website, needs Microsoft Edge
 node packet-tracer.js <folder>        # devices, addresses and commands for Packet Tracer
 ```
 

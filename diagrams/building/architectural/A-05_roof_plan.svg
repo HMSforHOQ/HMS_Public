@@ -187,7 +187,7 @@
 <circle cx="54" cy="145.2" r="0.4" fill="#0F8FB3" stroke="none" stroke-width="0.15" />
 <circle cx="54" cy="52.8" r="1.1" fill="#fff" stroke="#0F8FB3" stroke-width="0.4" />
 <circle cx="54" cy="52.8" r="0.4" fill="#0F8FB3" stroke="none" stroke-width="0.15" />
-<polyline points="128.8,115.6 128.8,78 284,78" fill="none" stroke="#C9B79A" stroke-width="2.6" stroke-linejoin="round" stroke-linejoin="miter"/>
+<polyline points="128.8,115.6 128.8,78 284,78" fill="none" stroke="#C9B79A" stroke-width="2.6" stroke-linejoin="miter"/>
 <polyline points="128.8,78 96.4,78" fill="none" stroke="#C9B79A" stroke-width="2.6" stroke-linejoin="round" />
 <polyline points="133.4,115.6 127.6,115.6" fill="none" stroke="#C9B79A" stroke-width="2.6" stroke-linejoin="round" />
 <text x="170" y="78.6" font-size="1.9" fill="#091420" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Walkway</text>

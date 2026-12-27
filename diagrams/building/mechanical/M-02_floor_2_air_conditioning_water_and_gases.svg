@@ -550,7 +550,7 @@
 <circle cx="285.6" cy="71.4" r="0.9" fill="#D6F2FA" stroke="#0F8FB3" stroke-width="0.25" />
 <polyline points="288.8,89.2 294.4,89.2" fill="none" stroke="#0F8FB3" stroke-width="0.35" stroke-dasharray="1.5 0.6" stroke-linejoin="round" />
 <circle cx="294.4" cy="89.2" r="0.9" fill="#D6F2FA" stroke="#0F8FB3" stroke-width="0.25" />
-<polyline points="288.8,54.4 294.4,54.4" fill="none" stroke="#0F8FB3" stroke-width="0.35" stroke-dasharray="1.5 0.6" stroke-linejoin="round" />
+<polyline points="288.8,79.2 288.8,54.4 294.4,54.4" fill="none" stroke="#0F8FB3" stroke-width="0.35" stroke-dasharray="1.5 0.6" stroke-linejoin="round" />
 <circle cx="294.4" cy="54.4" r="0.9" fill="#D6F2FA" stroke="#0F8FB3" stroke-width="0.25" />
 <polyline points="125.2,130 125.2,136.2" fill="none" stroke="#0F8FB3" stroke-width="0.35" stroke-dasharray="1.5 0.6" stroke-linejoin="round" />
 <circle cx="125.2" cy="136.2" r="0.9" fill="#D6F2FA" stroke="#0F8FB3" stroke-width="0.25" />

@@ -154,9 +154,13 @@
   <h2><span class="sign"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></span>The building</h2>
   <p class="lead">Turn it, open a floor, click a room.</p>
   <div class="model" id="model"><img loading="lazy" src="media/screenshots/building_3d.jpg" width="1280" height="725" alt="The 3D model of the hospital"></div>
-  <p class="row under"><a class="btn second" href="diagrams/building/3d/"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg>Full page</a><a class="btn second" href="diagrams/building/HMS_Building_Drawings.pdf"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>All sheets (PDF)</a></p>
-  <h3>Drawing sheets</h3>
-  <div id="sheets"></div>
+  <p class="row under"><a class="btn second" href="diagrams/building/3d/"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg>Full page</a></p>
+  <h3 id="systems">Inside the walls</h3>
+  <p class="sub">Choose a system, then click a part.</p>
+  <div class="roles" id="system-pick" role="group" aria-label="System"></div>
+  <div class="model" id="inside"></div>
+  <p class="row under"><a class="btn second" id="inside-full" href="diagrams/building/systems/"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg>Full page</a><a class="btn second" href="diagrams/building/HMS_Building_Drawings.pdf"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>All sheets (PDF)</a></p>
+  <div id="sheets" aria-live="polite"></div>
   <details class="more"><summary title="About this part"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span class="sr">About this part</span></summary><p>One set of data describes the rooms, doors, cables, stairs, screens and ways. The model and all 30 sheets are drawn from it. For study only, not for construction.</p></details>
 </section>
 
