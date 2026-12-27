@@ -196,10 +196,10 @@
 <line x1="141.6" y1="87.2" x2="145.6" y2="87.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="152" y1="87.2" x2="154.4" y2="87.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="157.6" y1="87.2" x2="278.6" y2="87.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="38" y1="75.8" x2="50" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="54" y1="75.8" x2="78" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="82" y1="75.8" x2="106" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="110" y1="75.8" x2="124.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="38" y1="75.8" x2="60.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="64.8" y1="75.8" x2="88.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="92.8" y1="75.8" x2="116.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="120.8" y1="75.8" x2="124.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="128.8" y1="75.8" x2="134.2" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="139.4" y1="75.8" x2="160.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="167.6" y1="75.8" x2="191" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
@@ -215,16 +215,16 @@
 <line x1="290" y1="124" x2="290" y2="105.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="290" y1="100.6" x2="290" y2="83" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="290" y1="77.8" x2="290" y2="50" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="38" y1="132.2" x2="49.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="54.2" y1="132.2" x2="77.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="82.2" y1="132.2" x2="105.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="110.2" y1="132.2" x2="141.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="147" y1="132.2" x2="189.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="194.2" y1="132.2" x2="208.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="38" y1="132.2" x2="60.4" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="64.8" y1="132.2" x2="67.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="71.6" y1="132.2" x2="116.4" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="120.8" y1="132.2" x2="141.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="147" y1="132.2" x2="200.4" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="204.8" y1="132.2" x2="208.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="213.2" y1="132.2" x2="218.4" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="222.8" y1="132.2" x2="227.6" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="231.6" y1="132.2" x2="246" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="250" y1="132.2" x2="269" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="231.6" y1="132.2" x2="256.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="260.8" y1="132.2" x2="269" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="276.2" y1="132.2" x2="284.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="288.6" y1="132.2" x2="318" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="133.4" y1="120.8" x2="256" y2="120.8" stroke="#8E97A2" stroke-width="0.45"/>
@@ -474,7 +474,7 @@
 <circle cx="62.4" cy="156.6" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="39.4" cy="143.5" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="64.6" cy="143.5" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
-<text x="55.8" y="134.5" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="58.8" y="134.5" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="52" y="145.1" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">ECG and echo</text>
 <text x="52" y="147.7" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">500 lx - C6</text>
 <rect x="69.47" y="150.35" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
@@ -488,7 +488,7 @@
 <circle cx="90.4" cy="156.6" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="67.4" cy="143.5" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="92.6" cy="143.5" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
-<text x="83.8" y="134.5" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="73.2" y="134.5" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="80" y="145.1" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Cardiology clinic</text>
 <text x="80" y="147.7" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">500 lx - C7</text>
 <rect x="97.47" y="150.35" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
@@ -502,7 +502,7 @@
 <circle cx="118.4" cy="156.6" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="95.4" cy="143.5" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="120.6" cy="143.5" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
-<text x="111.8" y="134.5" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="114.8" y="134.5" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="108" y="145.1" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Sample collection</text>
 <text x="108" y="147.7" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">500 lx - C8</text>
 <rect x="41.47" y="68.15" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
@@ -516,7 +516,7 @@
 <circle cx="62.4" cy="51.4" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="39.4" cy="61.3" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="64.6" cy="61.3" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
-<text x="55.6" y="74.9" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="59.2" y="74.9" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="52" y="62.9" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Meeting room</text>
 <text x="52" y="65.5" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">500 lx - C9</text>
 <rect x="69.47" y="68.15" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
@@ -530,7 +530,7 @@
 <circle cx="90.4" cy="51.4" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="67.4" cy="61.3" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="92.6" cy="61.3" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
-<text x="83.6" y="74.9" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="87.2" y="74.9" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="80" y="62.9" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Doctors office</text>
 <text x="80" y="65.5" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">500 lx - C10</text>
 <rect x="97.47" y="68.15" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
@@ -544,7 +544,7 @@
 <circle cx="118.4" cy="51.4" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="95.4" cy="61.3" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="120.6" cy="61.3" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
-<text x="111.6" y="74.9" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="115.2" y="74.9" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="108" y="62.9" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Prayer room</text>
 <text x="108" y="65.5" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">200 lx - C11</text>
 <rect x="125.7" y="68.7" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
@@ -560,7 +560,7 @@
 <text x="136.7" y="72.5" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">C13</text>
 <rect x="144.6" y="68.7" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
 <circle cx="145.2" cy="65.4" r="0.65" fill="#A86400" stroke="none" stroke-width="0.15" />
-<text x="149.6" y="66.3" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="142.4" y="66.3" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="145.8" y="69.9" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Ensuite</text>
 <text x="145.8" y="72.5" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">C14</text>
 <rect x="125.47" y="55.8" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
@@ -711,7 +711,7 @@
 <circle cx="202.4" cy="156.6" r="0.65" fill="#A86400" stroke="none" stroke-width="0.15" />
 <circle cx="179.4" cy="143.5" r="0.65" fill="#A86400" stroke="none" stroke-width="0.15" />
 <circle cx="204.6" cy="143.5" r="0.65" fill="#A86400" stroke="none" stroke-width="0.15" />
-<text x="195.8" y="134.5" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="198.8" y="134.5" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="192" y="145.1" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Blood bank</text>
 <text x="192" y="147.7" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">200 lx - C24</text>
 <rect x="209.8" y="150.35" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
@@ -752,7 +752,7 @@
 <circle cx="258.4" cy="156.6" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="235.4" cy="143.5" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
 <circle cx="260.6" cy="143.5" r="0.65" fill="#2559C7" stroke="none" stroke-width="0.15" />
-<text x="251.6" y="134.5" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="255.2" y="134.5" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="248" y="145.1" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Doctors on call</text>
 <text x="248" y="147.7" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">500 lx - C28</text>
 <rect x="266.1" y="150.35" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
@@ -886,6 +886,9 @@
 <text x="354" y="202.4" font-size="2.3" fill="#091420" text-anchor="start">Columns clear of doors and windows,</text>
 <text x="354" y="205.8" font-size="2.3" fill="#091420" text-anchor="start">exit doors open outwards, a corridor</text>
 <text x="354" y="209.2" font-size="2.3" fill="#091420" text-anchor="start">door for every room</text>
+<text x="350" y="215" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">6</text>
+<text x="354" y="215" font-size="2.3" fill="#091420" text-anchor="start">Single doors next to the corner,</text>
+<text x="354" y="218.4" font-size="2.3" fill="#091420" text-anchor="start">open against the side wall</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>

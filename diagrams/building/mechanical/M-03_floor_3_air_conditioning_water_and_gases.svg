@@ -188,12 +188,12 @@
 <line x1="157.6" y1="87.2" x2="278.6" y2="87.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="290" y1="87.2" x2="318" y2="87.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="38" y1="75.8" x2="95.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="99.8" y1="75.8" x2="109.2" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="113.2" y1="75.8" x2="132" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="136" y1="75.8" x2="160.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="99.8" y1="75.8" x2="116.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="120.8" y1="75.8" x2="144.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="148.8" y1="75.8" x2="160.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="167.2" y1="75.8" x2="198.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="204.8" y1="75.8" x2="217.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="222.2" y1="75.8" x2="238.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="204.8" y1="75.8" x2="207.2" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="211.6" y1="75.8" x2="238.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="245.2" y1="75.8" x2="279.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="284.6" y1="75.8" x2="290" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="122" y1="120.8" x2="122" y2="117.2" stroke="#8E97A2" stroke-width="0.45"/>
@@ -204,14 +204,14 @@
 <line x1="290" y1="104.6" x2="290" y2="84.6" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="290" y1="79.4" x2="290" y2="50" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="38" y1="132.2" x2="95.4" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="99.8" y1="132.2" x2="111.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="115.2" y1="132.2" x2="136" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="140" y1="132.2" x2="159.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="99.8" y1="132.2" x2="101.6" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="105.6" y1="132.2" x2="144.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="148.8" y1="132.2" x2="159.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="164.8" y1="132.2" x2="191.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="196.8" y1="132.2" x2="218" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="222" y1="132.2" x2="246" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="250" y1="132.2" x2="270.6" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="274.6" y1="132.2" x2="284.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="196.8" y1="132.2" x2="228.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="232.8" y1="132.2" x2="235.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="239.2" y1="132.2" x2="263.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="267.2" y1="132.2" x2="284.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="288.6" y1="132.2" x2="318" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="133.4" y1="120.8" x2="256" y2="120.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="260" y1="120.8" x2="278.6" y2="120.8" stroke="#8E97A2" stroke-width="0.45"/>
@@ -459,8 +459,8 @@
 <circle cx="135.2" cy="108" r="0.9" fill="#D6F2FA" stroke="#0F8FB3" stroke-width="0.25" />
 <polyline points="125.2,79.2 125.2,71.8" fill="none" stroke="#0F8FB3" stroke-width="0.35" stroke-dasharray="1.5 0.6" stroke-linejoin="round" />
 <circle cx="125.2" cy="71.8" r="0.9" fill="#D6F2FA" stroke="#0F8FB3" stroke-width="0.25" />
-<polyline points="209.2,79.2 209.2,71.8" fill="none" stroke="#0F8FB3" stroke-width="0.35" stroke-dasharray="1.5 0.6" stroke-linejoin="round" />
-<circle cx="209.2" cy="71.8" r="0.9" fill="#D6F2FA" stroke="#0F8FB3" stroke-width="0.25" />
+<polyline points="230.8,79.2 230.8,71.8" fill="none" stroke="#0F8FB3" stroke-width="0.35" stroke-dasharray="1.5 0.6" stroke-linejoin="round" />
+<circle cx="230.8" cy="71.8" r="0.9" fill="#D6F2FA" stroke="#0F8FB3" stroke-width="0.25" />
 <polyline points="266.4,79.2 266.4,71.4" fill="none" stroke="#0F8FB3" stroke-width="0.35" stroke-dasharray="1.5 0.6" stroke-linejoin="round" />
 <circle cx="266.4" cy="71.4" r="0.9" fill="#D6F2FA" stroke="#0F8FB3" stroke-width="0.25" />
 <polyline points="288.8,91.6 294.4,91.6" fill="none" stroke="#0F8FB3" stroke-width="0.35" stroke-dasharray="1.5 0.6" stroke-linejoin="round" />
@@ -566,6 +566,9 @@
 <text x="354" y="202.4" font-size="2.3" fill="#091420" text-anchor="start">Columns clear of doors and windows,</text>
 <text x="354" y="205.8" font-size="2.3" fill="#091420" text-anchor="start">exit doors open outwards, a corridor</text>
 <text x="354" y="209.2" font-size="2.3" fill="#091420" text-anchor="start">door for every room</text>
+<text x="350" y="215" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">6</text>
+<text x="354" y="215" font-size="2.3" fill="#091420" text-anchor="start">Single doors next to the corner,</text>
+<text x="354" y="218.4" font-size="2.3" fill="#091420" text-anchor="start">open against the side wall</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>

@@ -7,7 +7,7 @@ INSERT INTO corridor (place_a, place_b, metres) VALUES
 ('Main entrance', 'Reception',     15),
 ('Reception',     'Emergency',     40),
 ('Reception',     'Elevator F1',   25),
-('Reception',     'Pharmacy',      20),
+('Reception',     'Pharmacy',      22),
 ('Emergency',     'A-101',         30),
 ('Emergency',     'Elevator F1',   35),
 ('A-101',         'A-102',          8),

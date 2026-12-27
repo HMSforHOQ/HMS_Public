@@ -188,12 +188,12 @@
 <line x1="157.6" y1="87.2" x2="278.6" y2="87.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="290" y1="87.2" x2="318" y2="87.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="38" y1="75.8" x2="95.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="99.8" y1="75.8" x2="109.2" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="113.2" y1="75.8" x2="132" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="136" y1="75.8" x2="160.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="99.8" y1="75.8" x2="116.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="120.8" y1="75.8" x2="144.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="148.8" y1="75.8" x2="160.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="167.2" y1="75.8" x2="198.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="204.8" y1="75.8" x2="217.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="222.2" y1="75.8" x2="238.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="204.8" y1="75.8" x2="207.2" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="211.6" y1="75.8" x2="238.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="245.2" y1="75.8" x2="279.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="284.6" y1="75.8" x2="290" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="122" y1="120.8" x2="122" y2="117.2" stroke="#8E97A2" stroke-width="0.45"/>
@@ -204,14 +204,14 @@
 <line x1="290" y1="104.6" x2="290" y2="84.6" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="290" y1="79.4" x2="290" y2="50" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="38" y1="132.2" x2="95.4" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="99.8" y1="132.2" x2="111.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="115.2" y1="132.2" x2="136" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="140" y1="132.2" x2="159.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="99.8" y1="132.2" x2="101.6" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="105.6" y1="132.2" x2="144.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="148.8" y1="132.2" x2="159.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="164.8" y1="132.2" x2="191.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="196.8" y1="132.2" x2="218" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="222" y1="132.2" x2="246" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="250" y1="132.2" x2="270.6" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="274.6" y1="132.2" x2="284.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="196.8" y1="132.2" x2="228.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="232.8" y1="132.2" x2="235.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="239.2" y1="132.2" x2="263.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="267.2" y1="132.2" x2="284.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="288.6" y1="132.2" x2="318" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="133.4" y1="120.8" x2="256" y2="120.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="260" y1="120.8" x2="278.6" y2="120.8" stroke="#8E97A2" stroke-width="0.45"/>
@@ -328,14 +328,14 @@
 <polyline points="148.8,87.2 148.8,79.92 242,79.92 242,75.8" fill="none" stroke="#C9353A" stroke-width="0.75" stroke-linejoin="round" />
 <circle cx="148.8" cy="87.2" r="0.9" fill="#C9353A" stroke="#fff" stroke-width="0.2" />
 <path d="M0 0 L-3 1.4 L-3 -1.4 Z" fill="#C9353A" transform="translate(242 75.8) rotate(-90.0)"/>
-<polyline points="134,75.8 134,81.52 220,81.52 220,75.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" />
-<polyline points="134,75.8 134,81.52 220,81.52 220,75.8" fill="none" stroke="#0B8A3A" stroke-width="0.75" stroke-linejoin="round" />
-<circle cx="134" cy="75.8" r="0.9" fill="#0B8A3A" stroke="#fff" stroke-width="0.2" />
-<path d="M0 0 L-3 1.4 L-3 -1.4 Z" fill="#0B8A3A" transform="translate(220 75.8) rotate(-90.0)"/>
-<polyline points="194,132.2 194,124.88 282.72,124.88 282.72,83.12 220,83.12 220,75.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" />
-<polyline points="194,132.2 194,124.88 282.72,124.88 282.72,83.12 220,83.12 220,75.8" fill="none" stroke="#7B3FC4" stroke-width="0.75" stroke-linejoin="round" />
+<polyline points="146.8,75.8 146.8,81.52 209.4,81.52 209.4,75.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="146.8,75.8 146.8,81.52 209.4,81.52 209.4,75.8" fill="none" stroke="#0B8A3A" stroke-width="0.75" stroke-linejoin="round" />
+<circle cx="146.8" cy="75.8" r="0.9" fill="#0B8A3A" stroke="#fff" stroke-width="0.2" />
+<path d="M0 0 L-3 1.4 L-3 -1.4 Z" fill="#0B8A3A" transform="translate(209.4 75.8) rotate(-90.0)"/>
+<polyline points="194,132.2 194,124.88 282.72,124.88 282.72,83.12 209.4,83.12 209.4,75.8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" />
+<polyline points="194,132.2 194,124.88 282.72,124.88 282.72,83.12 209.4,83.12 209.4,75.8" fill="none" stroke="#7B3FC4" stroke-width="0.75" stroke-linejoin="round" />
 <circle cx="194" cy="132.2" r="0.9" fill="#7B3FC4" stroke="#fff" stroke-width="0.2" />
-<path d="M0 0 L-3 1.4 L-3 -1.4 Z" fill="#7B3FC4" transform="translate(220 75.8) rotate(-90.0)"/>
+<path d="M0 0 L-3 1.4 L-3 -1.4 Z" fill="#7B3FC4" transform="translate(209.4 75.8) rotate(-90.0)"/>
 <polyline points="242,75.8 242,84.72 130.88,84.72 130.88,123.28 162,123.28 162,132.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" />
 <polyline points="242,75.8 242,84.72 130.88,84.72 130.88,123.28 162,123.28 162,132.2" fill="none" stroke="#8A5A2B" stroke-width="0.75" stroke-dasharray="2 0.9" stroke-linejoin="round" />
 <circle cx="242" cy="75.8" r="0.9" fill="#8A5A2B" stroke="#fff" stroke-width="0.2" />
@@ -373,8 +373,8 @@
 <text x="206" y="130.53" font-size="2.3" fill="#fff" text-anchor="middle" font-weight="700">2</text>
 <circle cx="195.4" cy="79.92" r="1.9" fill="#C9353A" stroke="#fff" stroke-width="0.35" />
 <text x="195.4" y="80.77" font-size="2.3" fill="#fff" text-anchor="middle" font-weight="700">3</text>
-<circle cx="164.1" cy="81.52" r="1.9" fill="#0B8A3A" stroke="#fff" stroke-width="0.35" />
-<text x="164.1" y="82.37" font-size="2.3" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+<circle cx="159.32" cy="81.52" r="1.9" fill="#0B8A3A" stroke="#fff" stroke-width="0.35" />
+<text x="159.32" y="82.37" font-size="2.3" fill="#fff" text-anchor="middle" font-weight="700">4</text>
 <circle cx="251.67" cy="124.88" r="1.9" fill="#7B3FC4" stroke="#fff" stroke-width="0.35" />
 <text x="251.67" y="125.73" font-size="2.3" fill="#fff" text-anchor="middle" font-weight="700">5</text>
 <circle cx="151.11" cy="123.28" r="1.9" fill="#8A5A2B" stroke="#fff" stroke-width="0.35" />
@@ -402,11 +402,11 @@
 <text x="15" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">4</text>
 <text x="23" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">Staff</text>
 <text x="61" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">Changing room to the scrub room</text>
-<text x="129" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">24 m</text>
+<text x="129" y="199.4" font-size="2.1" fill="#091420" text-anchor="start">19 m</text>
 <text x="15" y="203" font-size="2.1" fill="#091420" text-anchor="start">5</text>
 <text x="23" y="203" font-size="2.1" fill="#091420" text-anchor="start">Clean goods</text>
 <text x="61" y="203" font-size="2.1" fill="#091420" text-anchor="start">Sterile services to the sterile store</text>
-<text x="129" y="203" font-size="2.1" fill="#091420" text-anchor="start">52 m</text>
+<text x="129" y="203" font-size="2.1" fill="#091420" text-anchor="start">55 m</text>
 <rect x="14" y="204" width="130" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
 <text x="15" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">6</text>
 <text x="23" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">Used goods and waste</text>
@@ -491,6 +491,9 @@
 <text x="354" y="202.4" font-size="2.3" fill="#091420" text-anchor="start">Columns clear of doors and windows,</text>
 <text x="354" y="205.8" font-size="2.3" fill="#091420" text-anchor="start">exit doors open outwards, a corridor</text>
 <text x="354" y="209.2" font-size="2.3" fill="#091420" text-anchor="start">door for every room</text>
+<text x="350" y="215" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">6</text>
+<text x="354" y="215" font-size="2.3" fill="#091420" text-anchor="start">Single doors next to the corner,</text>
+<text x="354" y="218.4" font-size="2.3" fill="#091420" text-anchor="start">open against the side wall</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>

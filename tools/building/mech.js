@@ -22,7 +22,7 @@ function floor(f) {
       }
       o.grille = /Toilets/.test(m.name) ? [28.9, 13.4] : [m.x1 - 0.7, north ? m.y1 - 0.7 : m.y0 + 0.7];
     }
-    const b = bath(m); if (b) o.wet = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]; else if (m.wet || WET.test(m.name)) o.wet = m.iso ? [m.x0 + 2.1, m.y0 + 0.6] : m.y1 - m.y0 < 3 ? [m.x0 + 0.45, m.y0 + 0.5] : [m.x0 + 0.8, north ? m.y0 + 1 : south ? m.y1 - 1 : cy];
+    const b = bath(m); if (b) o.wet = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2]; else if (m.wet || WET.test(m.name)) o.wet = m.iso ? [m.x0 + 2.1, m.y0 + 0.6] : m.y1 - m.y0 < 3 ? [m.x0 + 0.45, m.y0 + 0.5] : [B.sinkX(m), north ? m.y0 + 1 : south ? m.y1 - 1 : cy];
     if (o.wet) wet.push(o.wet);
     for (const it of furnish(m)) if (it.t === 'bed' || it.t === 'ortable') o.gas.push([it.x + it.w / 2, it.w > it.h ? it.y + it.h / 2 : m.y0 > 14 ? it.y + it.h : it.y]);
     return o;

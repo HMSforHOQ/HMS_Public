@@ -28,12 +28,12 @@ const floors = [
     r('K15', 'Server room', 'support', 54, 9.3, XE, 17.7, [[XE, 13.5, 1]], { secure: true }),
     r('F1-LOB', 'Lobby and waiting', 'public', 0, YS, 21, YN),
     r('F1-ENT', 'Entrance hall', 'public', 0, 0, 7, YS, [[3.5, 0, 2.4]]),
-    r('F1-BIL', 'Billing and records', 'staff', 7, 0, 14, YS, [[10.5, YS, 1]]),
+    r('F1-BIL', 'Billing and records', 'staff', 7, 0, 14, YS, [[7.8, YS, 1]]),
     r('F1-CAF', 'Cafe', 'public', 14, 0, 21, YS, [[17.5, YS, 1.8]]),
-    r('F1-C1', 'Clinic 1 - Pediatrics', 'clinical', 0, YN, 7, 27, [[4.5, YN, 1.1]]),
-    r('F1-C2', 'Clinic 2 - Internal medicine', 'clinical', 7, YN, 14, 27, [[11.5, YN, 1.1]]),
-    r('F1-PHA', 'Pharmacy', 'support', 14, YN, 21, 27, [[18.5, YN, 1.1]]),
-    r('F1-C3', 'Treatment room', 'clinical', 21, YN, 28, 27, [[24, YN, 1.1]]),
+    r('F1-C1', 'Clinic 1 - Pediatrics', 'clinical', 0, YN, 7, 27, [[6.15, YN, 1.1]]),
+    r('F1-C2', 'Clinic 2 - Internal medicine', 'clinical', 7, YN, 14, 27, [[13.15, YN, 1.1]]),
+    r('F1-PHA', 'Pharmacy', 'support', 14, YN, 21, 27, [[20.15, YN, 1.1]]),
+    r('F1-C3', 'Treatment room', 'clinical', 21, YN, 28, 27, [[21.85, YN, 1.1]]),
     r('F1-NS', 'Nurse station', 'staff', 28, YN, 35, 27, [[31.5, YN, 1.8]]),
     r('A-104', 'A-104', 'ward', 35, YN, 42, 27, [[37, YN, 1.3]], { beds: 2, db: 'General', bath: 1 }),
     r('A-103', 'A-103', 'ward', 42, YN, 49, 27, [[45, YN, 1.3]], { beds: 2, db: 'General', bath: 1 }),
@@ -54,12 +54,12 @@ const floors = [
     r('K25', 'Network room', 'support', 57, 9.3, XE, 17.7, [[XE, 13.5, 1]], { secure: true }),
     r('K27', 'Linen store', 'support', 54, 9.3, 57, 17.7, [[55, 9.3, 1]]),
     r('F2-LOU', 'Family and relatives lounge', 'public', 0, YS, 21, YN),
-    r('F2-ECG', 'ECG and echo', 'clinical', 0, 0, 7, YS, [[3.5, YS, 1.1]]),
-    r('F2-CAR', 'Cardiology clinic', 'clinical', 7, 0, 14, YS, [[10.5, YS, 1.1]]),
-    r('F2-SAM', 'Sample collection', 'clinical', 14, 0, 21, YS, [[17.5, YS, 1.1]]),
-    r('F2-MEE', 'Meeting room', 'staff', 0, YN, 7, 27, [[3.5, YN, 1]]),
-    r('F2-DOC', 'Doctors office', 'staff', 7, YN, 14, 27, [[10.5, YN, 1]]),
-    r('F2-PRA', 'Prayer room', 'public', 14, YN, 21, 27, [[17.5, YN, 1]]),
+    r('F2-ECG', 'ECG and echo', 'clinical', 0, 0, 7, YS, [[6.15, YS, 1.1]]),
+    r('F2-CAR', 'Cardiology clinic', 'clinical', 7, 0, 14, YS, [[7.85, YS, 1.1]]),
+    r('F2-SAM', 'Sample collection', 'clinical', 14, 0, 21, YS, [[20.15, YS, 1.1]]),
+    r('F2-MEE', 'Meeting room', 'staff', 0, YN, 7, 27, [[6.2, YN, 1]]),
+    r('F2-DOC', 'Doctors office', 'staff', 7, YN, 14, 27, [[13.2, YN, 1]]),
+    r('F2-PRA', 'Prayer room', 'public', 14, YN, 21, 27, [[20.2, YN, 1]]),
     // Isolation suite: the air goes from the corridor to the anteroom, the room and the ensuite, and never back.
     r('F2-CLN', 'Cleaner room', 'support', 21, YN, 23.45, 23.5, [[22.2, YN, 1]]),
     r('F2-ANT', 'Anteroom', 'ward', 23.45, YN, 25.9, 23.5, [[24.7, YN, 1.3]], { pressure: -5 }),
@@ -74,11 +74,11 @@ const floors = [
     r('B-204A', 'B-204 bay A', 'ward', 63, 9.6, 70, 18.3, [[63, 13.7, 1.3]], { beds: 3, db: 'Ward', bath: 1 }),
     r('B-204B', 'B-204 bay B', 'ward', 63, 18.3, 70, 27, [[63, 19.4, 1.3]], { beds: 3, db: 'Ward', bath: 1 }),
     r('F2-LAB', 'Laboratory', 'clinical', 21, 0, 35, YS, [[26.6, YS, 1.3]], { benches: 3 }),
-    r('F2-BLO', 'Blood bank', 'support', 35, 0, 42, YS, [[38.5, YS, 1.1]]),
+    r('F2-BLO', 'Blood bank', 'support', 35, 0, 42, YS, [[41.15, YS, 1.1]]),
     r('F2-DIR', 'Dirty utility', 'support', 42, 0, 44.5, YS, [[43.25, YS, 1.1]]),
     r('F2-UTI', 'Clean utility', 'support', 44.5, 0, 46.8, YS, [[45.65, YS, 1.1]]),
     r('F2-MED', 'Drug room', 'support', 46.8, 0, 49, YS, [[47.9, YS, 1]]),
-    r('F2-RST', 'Doctors on call', 'staff', 49, 0, 56, YS, [[52.5, YS, 1]]),
+    r('F2-RST', 'Doctors on call', 'staff', 49, 0, 56, YS, [[55.2, YS, 1]]),
     r('F2-WNS', 'Ward nurse station', 'staff', 56, 0, 61.3, YS, [[58.65, YS, 1.8]]),
     r('F2-EQU', 'Equipment store', 'support', 61.3, 0, 70, YS, [[62.1, YS, 1.1]]),
   ], open: [...openCommon, [21, YS, 21, 9.3], [21, 17.7, 21, YN], [21, 10.2, 21, 13.2]] },
@@ -90,22 +90,22 @@ const floors = [
     r('F3-LOB', 'Administration lobby', 'public', 14, YS, 21, YN, [[14, 13.5, 1.8]]),
     // The roof garden closes the west end, so the two large rooms there reach 1.6 m past it to have a door to the lobby.
     r('F3-ADM', 'Administration', 'staff', 0, 0, 15.6, YS, [[14.9, YS, 1.1]]),
-    r('F3-MEE', 'Board room', 'staff', 15.6, 0, 22, YS, [[18.8, YS, 1]]),
-    r('F3-DIR', 'Hospital director', 'staff', 22, 0, 28, YS, [[25, YS, 1]]),
+    r('F3-MEE', 'Board room', 'staff', 15.6, 0, 22, YS, [[16.4, YS, 1]]),
+    r('F3-DIR', 'Hospital director', 'staff', 22, 0, 28, YS, [[27.2, YS, 1]]),
     r('F3-TRA', 'Training room', 'staff', 0, YN, 15.6, 27, [[14.9, YN, 1.1]]),
-    r('F3-ITO', 'IT office', 'staff', 15.6, YN, 21, 27, [[18.3, YN, 1]]),
-    r('F3-CHA', 'Staff changing', 'support', 21, YN, 28, 27, [[24, YN, 1]]),
+    r('F3-ITO', 'IT office', 'staff', 15.6, YN, 21, 27, [[20.2, YN, 1]]),
+    r('F3-CHA', 'Staff changing', 'support', 21, YN, 28, 27, [[27.2, YN, 1]]),
     r('F3-REC', 'Recovery', 'critical', 28, YN, 35, 27, [[31.5, YN, 1.6]], { bays: 2 }),
     r('C-301', 'C-301', 'critical', 35, YN, 42, 27, [[40.9, YN, 1.6]], { or: true, db: 'Operation' }),
-    r('F3-SCR', 'Scrub and sterile store', 'support', 42, YN, 49, 27, [[45.5, YN, 1.1], [42, 23.5, 1.1], [49, 23.5, 1.1]]),
+    r('F3-SCR', 'Scrub and sterile store', 'support', 42, YN, 49, 27, [[42.85, YN, 1.1], [42, 23.5, 1.1], [49, 23.5, 1.1]]),
     r('C-302', 'C-302', 'critical', 49, YN, 56, 27, [[51, YN, 1.6]], { or: true, db: 'Operation' }),
     r('C-303', 'C-303', 'ward', 56, YN, 63, 27, [[61, YN, 1.3]], { beds: 2, db: 'General', bath: 1 }),
     r('F3-DAY', 'Day room', 'public', 63, 17.7, 70, 27, [[63, 19, 1.3]]),
     r('C-304', 'C-304', 'ward', 63, 9.6, 70, 17.7, [[63, 12.7, 1.3]], { beds: 1, db: 'Private', bath: 1 }),
     r('F3-CSS', 'Sterile services', 'support', 28, 0, 42, YS, [[31, YS, 1.4], [39, YS, 1.4]]),
-    r('F3-HR', 'Staff affairs', 'staff', 42, 0, 49, YS, [[45.5, YS, 1]]),
-    r('F3-FIN', 'Finance', 'staff', 49, 0, 56, YS, [[52.5, YS, 1]]),
-    r('F3-SRG', 'Surgeons office', 'staff', 56, 0, 61.3, YS, [[58.65, YS, 1]]),
+    r('F3-HR', 'Staff affairs', 'staff', 42, 0, 49, YS, [[48.2, YS, 1]]),
+    r('F3-FIN', 'Finance', 'staff', 49, 0, 56, YS, [[49.8, YS, 1]]),
+    r('F3-SRG', 'Surgeons office', 'staff', 56, 0, 61.3, YS, [[56.8, YS, 1]]),
     r('F3-EQU', 'Equipment store', 'support', 61.3, 0, 70, YS, [[62.1, YS, 1.1]]),
   ], open: [...openCommon, [21, YS, 21, 9.3], [21, 17.7, 21, YN], [21, 10.2, 21, 13.2]] },
 ];
@@ -119,14 +119,14 @@ const solar = []; for (let x = 36; x < 60; x += 2.6) for (const y of [1.2, 4]) s
 // Walking routes of app/src/hms/db/sql/04_map.sql, drawn on the plan. Same names as the corridor table.
 const N = 19, S = 8, Wc = 22.3, Ec = 61.7;
 const places = {
-  'Main entrance': [1, 3.5, 0], 'Reception': [1, 7.3, 11.7], 'Pharmacy': [1, 18.5, YN], 'Emergency': [1, 43.4, S],
+  'Main entrance': [1, 3.5, 0], 'Reception': [1, 7.3, 11.7], 'Pharmacy': [1, 20.15, YN], 'Emergency': [1, 43.4, S],
   'A-101': [1, 61, N], 'A-102': [1, 53, N], 'A-103': [1, 45, N], 'A-104': [1, 37, N], 'Elevator F1': [1, 25, N],
   'Elevator F2': [2, 25, N], 'Laboratory': [2, 26.6, S], 'B-201': [2, 39, N], 'B-202': [2, 47, N], 'B-203': [2, 57, N], 'B-204': [2, Ec, 13.7], 'Stairs F2': [2, Ec, 7.8],
   'Elevator F3': [3, 25, N], 'C-301': [3, 40.9, N], 'C-302': [3, 51, N], 'C-303': [3, 61, N], 'C-304': [3, Ec, 12.7], 'Stairs F3': [3, Ec, 7.8],
 };
 const via = {
   'Main entrance|Reception': [[3.5, 11.7]], 'Reception|Emergency': [[Wc, 11.7], [Wc, S]], 'Reception|Elevator F1': [[Wc, 11.7], [Wc, N]],
-  'Reception|Pharmacy': [[18.5, 11.7]], 'Emergency|A-101': [[Ec, S], [Ec, N]], 'Emergency|Elevator F1': [[Wc, S], [Wc, N]],
+  'Reception|Pharmacy': [[20.15, 11.7]], 'Emergency|A-101': [[Ec, S], [Ec, N]], 'Emergency|Elevator F1': [[Wc, S], [Wc, N]],
   'Elevator F2|Laboratory': [[Wc, N], [Wc, S]], 'B-203|B-204': [[Ec, N]], 'C-303|C-304': [[Ec, N]],
 };
 
@@ -216,6 +216,8 @@ function windows(f) {
 const columns = GX.flatMap((x, i) => GY.map((y, j) => ({ x, y, i, j }))).filter(c => !(c.i === 4 && (c.j === 2 || c.j === 3)));
 /** Which way a door swings from its wall: +1 to the north or east. Into its room, and a door in an outside wall opens outwards, the way people leave. */
 const swing = (m, [x, y]) => { const h = y === m.y0 || y === m.y1, into = h ? (y === m.y0 ? 1 : -1) : (x === m.x0 ? 1 : -1); return (h ? y === 0 || y === D : x === 0 || x === W) ? -into : into; };
+/** The side of a single door that carries the hinges: -1 west or south, 1 east or north. The side of the nearest corner, so that the open leaf lies against the side wall. */
+const hinge = (m, [x, y]) => { const h = y === m.y0 || y === m.y1; return (h ? m.x1 + m.x0 - 2 * x : m.y1 + m.y0 - 2 * y) < -0.01 ? 1 : -1; };
 const area = m => (m.x1 - m.x0) * (m.y1 - m.y0);
 
 function check() {
@@ -250,6 +252,8 @@ function check() {
   for (const f of floors) for (const m of f.rooms) {
     const w = Math.min(m.x1 - m.x0, m.y1 - m.y0) - WALL;
     if (m.kind === 'corridor' && w < 2.45) out.push(`floor ${f.n}: ${m.name} is ${w.toFixed(2)} m clear, 2.45 m is needed`);
+    // A single door in the long wall of a room stands next to a corner. Rooms with a card reader have it in the middle, on the line of the racks.
+    if (!/core|corridor/.test(m.kind) && !m.secure) for (const [x, y, dw] of m.doors) if (dw <= 1.25 && (y === m.y0 || y === m.y1) && Math.min(x - m.x0, m.x1 - x) - dw / 2 > 0.8) out.push(`floor ${f.n}: the door of ${m.id} is far from the corner`);
     if (m.beds > 4) out.push(`floor ${f.n}: ${m.id} has ${m.beds} beds, 4 is the limit`);
   }
   for (const v of [...devices, ...smart]) {
@@ -267,5 +271,7 @@ function check() {
   }
   return { problems: out, map };
 }
-module.exports = { W, D, STOREY, WALL, EXT, GX, GY, floors, courtyard, roofUnits, solar, places, route, length, vlans, devices, smartVlans, smart, cableLength, walls, windows, columns, swing, area, check };
+/** Where the sink of a room stands along the corridor wall: near the west corner, or the east one when a door is there. */
+const sinkX = m => { const at = x => m.doors.some(d => (d[1] === m.y0 || d[1] === m.y1) && Math.abs(d[0] - x) < d[2] / 2 + 0.2), w = m.x0 + 0.8, e = m.x1 - 0.8; return at(w) && !at(e) ? e : w; };
+module.exports = { W, D, STOREY, WALL, EXT, GX, GY, floors, courtyard, roofUnits, solar, places, route, length, vlans, devices, smartVlans, smart, cableLength, walls, windows, columns, swing, hinge, sinkX, area, check };
 if (require.main === module) { const c = check(); console.log(c.problems.length ? c.problems.join('\n') : `plan is consistent; ${c.map.length} map distances checked`); console.log('longest cable', Math.max(...[...devices, ...smart].filter(v => v.port).map(cableLength)), 'm'); process.exitCode = c.problems.length ? 1 : 0; }

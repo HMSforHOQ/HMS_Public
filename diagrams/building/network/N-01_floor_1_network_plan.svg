@@ -193,11 +193,11 @@
 <line x1="157.6" y1="87.2" x2="210.4" y2="87.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="217.6" y1="87.2" x2="278.6" y2="87.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="290" y1="87.2" x2="318" y2="87.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="38" y1="75.8" x2="53.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="58.2" y1="75.8" x2="81.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="86.2" y1="75.8" x2="109.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="114.2" y1="75.8" x2="131.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="136.2" y1="75.8" x2="160.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="38" y1="75.8" x2="60.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="64.8" y1="75.8" x2="88.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="92.8" y1="75.8" x2="116.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="120.8" y1="75.8" x2="123.2" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="127.6" y1="75.8" x2="160.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="167.6" y1="75.8" x2="183.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="188.6" y1="75.8" x2="215.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="220.6" y1="75.8" x2="247.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
@@ -213,8 +213,8 @@
 <line x1="290" y1="106" x2="290" y2="84.6" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="290" y1="79.4" x2="290" y2="50" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="38" y1="132.2" x2="44" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="60" y1="132.2" x2="78" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="82" y1="132.2" x2="104.4" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="60" y1="132.2" x2="67.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="71.2" y1="132.2" x2="104.4" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="111.6" y1="132.2" x2="159.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="164.8" y1="132.2" x2="208" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="215.2" y1="132.2" x2="244.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
@@ -655,6 +655,9 @@
 <text x="354" y="202.4" font-size="2.3" fill="#091420" text-anchor="start">Columns clear of doors and windows,</text>
 <text x="354" y="205.8" font-size="2.3" fill="#091420" text-anchor="start">exit doors open outwards, a corridor</text>
 <text x="354" y="209.2" font-size="2.3" fill="#091420" text-anchor="start">door for every room</text>
+<text x="350" y="215" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">6</text>
+<text x="354" y="215" font-size="2.3" fill="#091420" text-anchor="start">Single doors next to the corner,</text>
+<text x="354" y="218.4" font-size="2.3" fill="#091420" text-anchor="start">open against the side wall</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>

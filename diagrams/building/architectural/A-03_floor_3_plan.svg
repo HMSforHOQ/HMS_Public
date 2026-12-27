@@ -300,12 +300,12 @@
 <line x1="157.6" y1="87.2" x2="278.6" y2="87.2" stroke="#091420" stroke-width="0.8"/>
 <line x1="290" y1="87.2" x2="318" y2="87.2" stroke="#091420" stroke-width="0.8"/>
 <line x1="38" y1="75.8" x2="95.4" y2="75.8" stroke="#091420" stroke-width="0.8"/>
-<line x1="99.8" y1="75.8" x2="109.2" y2="75.8" stroke="#091420" stroke-width="0.8"/>
-<line x1="113.2" y1="75.8" x2="132" y2="75.8" stroke="#091420" stroke-width="0.8"/>
-<line x1="136" y1="75.8" x2="160.8" y2="75.8" stroke="#091420" stroke-width="0.8"/>
+<line x1="99.8" y1="75.8" x2="116.8" y2="75.8" stroke="#091420" stroke-width="0.8"/>
+<line x1="120.8" y1="75.8" x2="144.8" y2="75.8" stroke="#091420" stroke-width="0.8"/>
+<line x1="148.8" y1="75.8" x2="160.8" y2="75.8" stroke="#091420" stroke-width="0.8"/>
 <line x1="167.2" y1="75.8" x2="198.4" y2="75.8" stroke="#091420" stroke-width="0.8"/>
-<line x1="204.8" y1="75.8" x2="217.8" y2="75.8" stroke="#091420" stroke-width="0.8"/>
-<line x1="222.2" y1="75.8" x2="238.8" y2="75.8" stroke="#091420" stroke-width="0.8"/>
+<line x1="204.8" y1="75.8" x2="207.2" y2="75.8" stroke="#091420" stroke-width="0.8"/>
+<line x1="211.6" y1="75.8" x2="238.8" y2="75.8" stroke="#091420" stroke-width="0.8"/>
 <line x1="245.2" y1="75.8" x2="279.4" y2="75.8" stroke="#091420" stroke-width="0.8"/>
 <line x1="284.6" y1="75.8" x2="290" y2="75.8" stroke="#091420" stroke-width="0.8"/>
 <line x1="122" y1="120.8" x2="122" y2="117.2" stroke="#091420" stroke-width="0.8"/>
@@ -316,14 +316,14 @@
 <line x1="290" y1="104.6" x2="290" y2="84.6" stroke="#091420" stroke-width="0.8"/>
 <line x1="290" y1="79.4" x2="290" y2="50" stroke="#091420" stroke-width="0.8"/>
 <line x1="38" y1="132.2" x2="95.4" y2="132.2" stroke="#091420" stroke-width="0.8"/>
-<line x1="99.8" y1="132.2" x2="111.2" y2="132.2" stroke="#091420" stroke-width="0.8"/>
-<line x1="115.2" y1="132.2" x2="136" y2="132.2" stroke="#091420" stroke-width="0.8"/>
-<line x1="140" y1="132.2" x2="159.2" y2="132.2" stroke="#091420" stroke-width="0.8"/>
+<line x1="99.8" y1="132.2" x2="101.6" y2="132.2" stroke="#091420" stroke-width="0.8"/>
+<line x1="105.6" y1="132.2" x2="144.8" y2="132.2" stroke="#091420" stroke-width="0.8"/>
+<line x1="148.8" y1="132.2" x2="159.2" y2="132.2" stroke="#091420" stroke-width="0.8"/>
 <line x1="164.8" y1="132.2" x2="191.2" y2="132.2" stroke="#091420" stroke-width="0.8"/>
-<line x1="196.8" y1="132.2" x2="218" y2="132.2" stroke="#091420" stroke-width="0.8"/>
-<line x1="222" y1="132.2" x2="246" y2="132.2" stroke="#091420" stroke-width="0.8"/>
-<line x1="250" y1="132.2" x2="270.6" y2="132.2" stroke="#091420" stroke-width="0.8"/>
-<line x1="274.6" y1="132.2" x2="284.2" y2="132.2" stroke="#091420" stroke-width="0.8"/>
+<line x1="196.8" y1="132.2" x2="228.8" y2="132.2" stroke="#091420" stroke-width="0.8"/>
+<line x1="232.8" y1="132.2" x2="235.2" y2="132.2" stroke="#091420" stroke-width="0.8"/>
+<line x1="239.2" y1="132.2" x2="263.2" y2="132.2" stroke="#091420" stroke-width="0.8"/>
+<line x1="267.2" y1="132.2" x2="284.2" y2="132.2" stroke="#091420" stroke-width="0.8"/>
 <line x1="288.6" y1="132.2" x2="318" y2="132.2" stroke="#091420" stroke-width="0.8"/>
 <line x1="133.4" y1="120.8" x2="256" y2="120.8" stroke="#091420" stroke-width="0.8"/>
 <line x1="260" y1="120.8" x2="278.6" y2="120.8" stroke="#091420" stroke-width="0.8"/>
@@ -440,17 +440,17 @@
 <path d="M256 120.8 L256 116.8 A4 4 0 0 1 260 120.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M94 107.6 L97.6 107.6 A3.6 3.6 0 0 0 94 104" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M94 100.4 L97.6 100.4 A3.6 3.6 0 0 1 94 104" fill="none" stroke="#5B6470" stroke-width="0.15"/>
-<path d="M95.4 132.2 L95.4 136.6 A4.4 4.4 0 0 0 99.8 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
-<path d="M111.2 132.2 L111.2 136.2 A4 4 0 0 0 115.2 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
-<path d="M136 132.2 L136 136.2 A4 4 0 0 0 140 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
-<path d="M95.4 75.8 L95.4 71.4 A4.4 4.4 0 0 1 99.8 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
-<path d="M109.2 75.8 L109.2 71.8 A4 4 0 0 1 113.2 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
-<path d="M132 75.8 L132 71.8 A4 4 0 0 1 136 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
+<path d="M99.8 132.2 L99.8 136.6 A4.4 4.4 0 0 1 95.4 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
+<path d="M101.6 132.2 L101.6 136.2 A4 4 0 0 0 105.6 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
+<path d="M148.8 132.2 L148.8 136.2 A4 4 0 0 1 144.8 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
+<path d="M99.8 75.8 L99.8 71.4 A4.4 4.4 0 0 0 95.4 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
+<path d="M120.8 75.8 L120.8 71.8 A4 4 0 0 0 116.8 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
+<path d="M148.8 75.8 L148.8 71.8 A4 4 0 0 0 144.8 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M160.8 75.8 L160.8 72.6 A3.2 3.2 0 0 1 164 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M167.2 75.8 L167.2 72.6 A3.2 3.2 0 0 0 164 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M198.4 75.8 L198.4 72.6 A3.2 3.2 0 0 1 201.6 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M204.8 75.8 L204.8 72.6 A3.2 3.2 0 0 0 201.6 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
-<path d="M217.8 75.8 L217.8 71.4 A4.4 4.4 0 0 1 222.2 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
+<path d="M207.2 75.8 L207.2 71.4 A4.4 4.4 0 0 1 211.6 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M206 66.2 L210.4 66.2 A4.4 4.4 0 0 0 206 61.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M234 66.2 L229.6 66.2 A4.4 4.4 0 0 1 234 61.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M238.8 75.8 L238.8 72.6 A3.2 3.2 0 0 1 242 75.8" fill="none" stroke="#5B6470" stroke-width="0.15"/>
@@ -465,9 +465,9 @@
 <path d="M164.8 132.2 L164.8 135 A2.8 2.8 0 0 1 162 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M191.2 132.2 L191.2 135 A2.8 2.8 0 0 0 194 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M196.8 132.2 L196.8 135 A2.8 2.8 0 0 1 194 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
-<path d="M218 132.2 L218 136.2 A4 4 0 0 0 222 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
-<path d="M246 132.2 L246 136.2 A4 4 0 0 0 250 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
-<path d="M270.6 132.2 L270.6 136.2 A4 4 0 0 0 274.6 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
+<path d="M232.8 132.2 L232.8 136.2 A4 4 0 0 1 228.8 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
+<path d="M235.2 132.2 L235.2 136.2 A4 4 0 0 0 239.2 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
+<path d="M263.2 132.2 L263.2 136.2 A4 4 0 0 0 267.2 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <path d="M284.2 132.2 L284.2 136.6 A4.4 4.4 0 0 0 288.6 132.2" fill="none" stroke="#5B6470" stroke-width="0.15"/>
 <polyline points="43.6,160.4 60.4,160.4" fill="none" stroke="#A8743A" stroke-width="0.7" stroke-dasharray="1 0.35" stroke-linejoin="round" />
 <polyline points="71.6,160.4 88.4,160.4" fill="none" stroke="#A8743A" stroke-width="0.7" stroke-dasharray="1 0.35" stroke-linejoin="round" />
@@ -753,6 +753,9 @@
 <text x="354" y="202.4" font-size="2.3" fill="#091420" text-anchor="start">Columns clear of doors and windows,</text>
 <text x="354" y="205.8" font-size="2.3" fill="#091420" text-anchor="start">exit doors open outwards, a corridor</text>
 <text x="354" y="209.2" font-size="2.3" fill="#091420" text-anchor="start">door for every room</text>
+<text x="350" y="215" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">6</text>
+<text x="354" y="215" font-size="2.3" fill="#091420" text-anchor="start">Single doors next to the corner,</text>
+<text x="354" y="218.4" font-size="2.3" fill="#091420" text-anchor="start">open against the side wall</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>

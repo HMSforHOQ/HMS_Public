@@ -70,7 +70,7 @@ function along(from, to, lane, turn = 0) {
 }
 const ways = [], go = (floor, kind, name, from, to, { turn = 0, pre = [], post = [] } = {}) => ways.push({ floor, kind, name, pts: [...pre, ...(from ? along(from, to, KINDS[kind][2], turn) : []), ...post] });
 go(1, 'visitor', 'Main entrance to the visitor lift', [21, 11.7], LIFT.visitor, { pre: [[3.5, 0], [3.5, 11.7]] });
-go(1, 'visitor', 'Main entrance to clinics and pharmacy', null, null, { pre: [[2.7, 0], [2.7, 19.3], [18.5, 19.3], [18.5, 20.55]] });
+go(1, 'visitor', 'Main entrance to clinics and pharmacy', null, null, { pre: [[2.7, 0], [2.7, 19.3], [20.15, 19.3], [20.15, 20.55]] });
 go(1, 'patient', 'Ambulance to resuscitation', null, null, { pre: [[52.5, 0], [52.5, 3.4], [57.5, 3.4]] });
 go(1, 'patient', 'Emergency to the bed lift', [52.5, 6.45], LIFT.bed, { turn: 1, pre: [[52.5, 3.4]] });
 go(1, 'staff', 'Service entrance to the staff room', [63, 10.5], [63, 12.5], { pre: [[70, 10.5]], post: [[64.5, 12.5]] });
@@ -88,8 +88,8 @@ go(2, 'dirty', 'Dirty utility to the bed lift', [43.25, 6.45], LIFT.bed, { turn:
 go(3, 'visitor', 'Visitor lift to the administration', LIFT.visitor, [21, 11.7], { post: [[17.5, 11.7]] });
 go(3, 'visitor', 'Visitor lift to C-303 and C-304', LIFT.visitor, [61, 20.55], { turn: 1 });
 go(3, 'patient', 'Bed lift to the operating rooms', LIFT.bed, [51, 20.55], { turn: -1 });
-go(3, 'staff', 'Changing room to the scrub room', [24, 20.55], [45.5, 20.55], { turn: -1 });
-go(3, 'clean', 'Sterile services to the sterile store', [39, 6.45], [45.5, 20.55], { turn: 1 });
+go(3, 'staff', 'Changing room to the scrub room', [27.2, 20.55], [42.85, 20.55], { turn: -1 });
+go(3, 'clean', 'Sterile services to the sterile store', [39, 6.45], [42.85, 20.55], { turn: 1 });
 go(3, 'dirty', 'Operating rooms to sterile services', [51, 20.55], [31, 6.45], { turn: 1 });
 for (const w of ways) w.metres = B.length(w.pts);
 /** Points every 0.25 m of a way. */
