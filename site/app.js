@@ -245,7 +245,6 @@ const SHEETS = { Architectural: ['architectural', { Cover: 'A-00_cover_and_list_
   Network: ['network', { 'Floor 1': 'N-01_floor_1_network_plan', 'Floor 2': 'N-02_floor_2_network_plan', 'Floor 3': 'N-03_floor_3_network_plan', Riser: 'N-04_network_riser_diagram' }],
   Fire: ['fire', { 'Floor 1': 'F-01_floor_1_fire_plan', 'Floor 2': 'F-02_floor_2_fire_plan', 'Floor 3': 'F-03_floor_3_fire_plan' }] };
 const SHEET_ICON = { Architectural: 'plan', Ways: 'route', Structural: 'columns', Electrical: 'bolt', Mechanical: 'wind', Civil: 'hill', Network: 'net', Fire: 'flame' };
-const opener = (text, src, title) => el('button', { type: 'button', className: 'linkish', textContent: text, ariaLabel: title, onclick: () => view(src, title) });
 // The second model shows the systems inside the walls. The buttons choose the system for the model and for the sheets below it.
 const inside = $('#inside'); let system = 'Mechanical', frame = null;
 const sheetPath = (g, file) => `diagrams/building/${SHEETS[g][0]}/${file}.svg`;
@@ -261,8 +260,13 @@ if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e
 addEventListener('message', (e) => { if (!frame || e.source !== frame.contentWindow || typeof e.data?.sheet !== 'string') return; for (const g in SHEETS) for (const [t, f] of Object.entries(SHEETS[g][1])) if (f.startsWith(e.data.sheet + '_')) view(sheetPath(g, f), `${g}: ${t}`); });
 
 /* ---------- Diagrams and viewer ---------- */
-[['Use cases', 'analysis/use_case_diagram'], ['Context', 'analysis/context_diagram'], ['Data flow', 'analysis/dfd_level1'], ['Booking process', 'analysis/bpmn1_appointment'], ['Billing process', 'analysis/bpmn2_dispense_billing'], ['Classes', 'uml/class_hierarchy']]
-  .forEach(([t, f]) => $('#diagrams').append(el('li', {}, opener(t, `diagrams/${f}.png`, t))));
+// A card shows one part of the diagram up close: [name, what it shows, icon, file, zoom, place]. On hover it moves back to the whole diagram, a click opens it.
+[['Use cases', 'Who does what', 'users', 'analysis/use_case_diagram', 2.1, '4% 12%'], ['Context', 'What goes in and out', 'swap', 'analysis/context_diagram', 1.9, '50% 50%'], ['Data flow', 'Where the data is kept', 'db', 'analysis/dfd_level1', 2, '44% 20%'],
+  ['Booking', 'From request to visit', 'calendar', 'analysis/bpmn1_appointment', 2.5, '16% 38%'], ['Billing', 'From prescription to payment', 'receipt', 'analysis/bpmn2_dispense_billing', 2.4, '10% 64%'], ['Classes', 'People in the code', 'code', 'uml/class_hierarchy', 2, '42% 30%']]
+  .forEach(([t, note, ic, f, zoom, place]) => {
+    const img = el('img', { src: `diagrams/thumbs/${f.split('/')[1]}.webp`, loading: 'lazy', alt: '' }); img.style.setProperty('--zoom', zoom); img.style.transformOrigin = place;
+    $('#diagrams').append(el('li', {}, el('button', { type: 'button', className: 'chart', onclick: () => view(`diagrams/${f}.png`, t) }, el('span', { className: 'paper' }, img), icon(ic), el('b', {}, t), el('span', { className: 'what' }, note))));
+  });
 const viewer = $('#viewer'), vbody = $('.viewer-body');
 function view(src, title) { $('#viewer-img').src = src; $('#viewer-img').alt = title; $('#viewer-title').textContent = title; full(false); viewer.showModal(); }
 function full(on) { vbody.classList.toggle('full', on); $('#viewer-size span').textContent = on ? 'Fit to window' : 'Enlarge'; }

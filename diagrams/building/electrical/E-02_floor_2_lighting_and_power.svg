@@ -555,7 +555,7 @@
 <text x="126.9" y="73.8" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">C12</text>
 <rect x="135.5" y="68.7" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
 <circle cx="135.4" cy="65.4" r="0.65" fill="#A86400" stroke="none" stroke-width="0.15" />
-<text x="141" y="74.9" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="132.6" y="74.9" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="136.7" y="69.9" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Anteroom</text>
 <text x="136.7" y="72.5" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">C13</text>
 <rect x="144.6" y="68.7" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
@@ -569,7 +569,7 @@
 <circle cx="125.6" cy="51.4" r="0.65" fill="#A86400" stroke="none" stroke-width="0.15" />
 <circle cx="136" cy="51.4" r="0.65" fill="#A86400" stroke="none" stroke-width="0.15" />
 <circle cx="146.4" cy="51.4" r="0.65" fill="#A86400" stroke="none" stroke-width="0.15" />
-<text x="141" y="63.1" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="132.6" y="63.1" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="136" y="57" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Isolation room</text>
 <text x="136" y="59.6" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">300 lx - C15</text>
 <rect x="153.47" y="68.15" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />

@@ -100,7 +100,7 @@ function garden(g) {
 function screenLines(g, f) { for (const s of P3.screens(f)) { const o = P3.OUT, a = s.side === 'south' ? [[s.x - s.w / 2, -o], [s.x + s.w / 2, -o]] : [[s.x + (s.side === 'west' ? -o : o), s.y - s.w / 2], [s.x + (s.side === 'west' ? -o : o), s.y + s.w / 2]]; g.mpoly(a, '#A8743A', 0.7, '1 0.35'); } }
 function tree(g, x, y, r) { g.circ(g.X(x), g.Y(y), r * g.k, '#C5E3B8', '#5E9A4C', 0.15).circ(g.X(x), g.Y(y), 0.4, '#5E9A4C', 'none'); }
 function door(g, m, x, y, w) {
-  const h = y === m.y0 || y === m.y1, into = B.swing(m, [x, y]), parts = w > 1.25 ? [[-1, w / 2], [1, w / 2]] : [[B.hinge(m, [x, y]), w]];
+  const h = y === m.y0 || y === m.y1, into = B.swing(m, [x, y]), parts = B.leaves(m, [x, y, w]);
   for (const [side, l] of parts) {
     const hx = h ? x + side * w / 2 : x, hy = h ? y : y + side * w / 2, ex = h ? hx : x + into * l, ey = h ? y + into * l : hy, cx = h ? hx - side * l : x, cy = h ? y : hy - side * l;
     const sweep = h ? (into * side > 0 ? 0 : 1) : (into * side > 0 ? 1 : 0);
@@ -221,7 +221,7 @@ for (const f of B.floors) {
     for (const [x, y] of o.lamps) { g.mrect(x - 0.3, y - 0.3, x + 0.3, y + 0.3, '#FFF3C4', '#8A6A00', 0.18); lamps++; }
     if (!o.circuit) continue;
     for (const [x, y] of o.sockets) { g.circ(g.X(x), g.Y(y), 0.65, p, 'none'); socks++; }
-    const dd = m.doors[0]; if (dd) { const hz = dd[1] === m.y0 || dd[1] === m.y1, side = dd[2] <= 1.25 || m.or ? -B.hinge(m, dd) : 1, off = side * (dd[2] / 2 + 0.4), sx = hz ? dd[0] + off : dd[0] + (dd[0] === m.x0 ? 0.4 : -0.4), sy = hz ? dd[1] + (dd[1] === m.y0 ? 0.4 : -0.4) : dd[1] + off; g.text('S', g.X(sx), g.Y(sy) + 0.7, 2.2, { a: 'middle', b: 1 }); }
+    const dd = m.doors[0]; if (dd) { const hz = dd[1] === m.y0 || dd[1] === m.y1, side = dd[2] <= 1.3 || m.or ? -B.hinge(m, dd) : 1, off = side * (dd[2] / 2 + 0.4), sx = hz ? dd[0] + off : dd[0] + (dd[0] === m.x0 ? 0.4 : -0.4), sy = hz ? dd[1] + (dd[1] === m.y0 ? 0.4 : -0.4) : dd[1] + off; g.text('S', g.X(sx), g.Y(sy) + 0.7, 2.2, { a: 'middle', b: 1 }); }
     ci = o.circuit; label(g, m, [w < 3 ? `C${ci}` : `${LUX[m.kind]} lx - C${ci}`], 1.9);
   }
   const db = parts.board(f); g.mrect(db[0] - 0.7, db[1] - 0.35, db[0] + 0.7, db[1] + 0.35, NAVY).text(f.n === 1 ? 'MDB' : `DB-${f.n}`, g.X(db[0]) + 3.4, g.Y(db[1]) + 0.8, 2.1, { b: 1, halo: 1 });

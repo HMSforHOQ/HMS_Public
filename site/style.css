@@ -147,11 +147,14 @@ figcaption{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:
 main h3+div,main h3+ul{margin-top:0}#building h3,#records h3{margin:40px 0 12px}
 .group{display:grid;grid-template-columns:150px 1fr;gap:4px 24px;padding:10px 0;border-top:1px solid var(--border);align-items:center}
 .group b{display:flex;align-items:center;gap:10px;font-weight:600}.group b .ic{color:var(--teal-dark)}
-.group div,.links{display:flex;flex-wrap:wrap;gap:0 24px}
-.linkish{border:0;background:none;padding:8px 0;min-height:44px;font:inherit;color:var(--teal-dark);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.group div{display:flex;flex-wrap:wrap;gap:0 24px}
 .studies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .studies a{display:grid;gap:4px;padding:28px 24px 20px;border-radius:8px;background:var(--panel);color:#fff;text-decoration:none}.studies a:hover{background:var(--panel-hover)}
 .studies .ic{width:44px;height:44px;margin-bottom:18px;color:var(--teal);stroke-width:1.5}.studies b{font-size:1.25rem;line-height:1.3}.studies span{color:#B4BFCC}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.chart{display:grid;grid-template-columns:28px 1fr;column-gap:14px;align-items:center;width:100%;height:100%;padding:0 0 18px;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:zoom-in;transition:border-color .2s}.chart:hover{border-color:var(--teal)}
+.paper{grid-column:1/3;display:block;aspect-ratio:16/10;margin-bottom:16px;padding:10px;background:#fff;border-bottom:1px solid var(--border);overflow:hidden}.paper img{width:100%;height:100%;object-fit:contain;transform:scale(var(--zoom));transition:transform .55s cubic-bezier(.2,.7,.2,1)}.chart:is(:hover,:focus-visible) img{transform:none}
+.chart .ic{grid-row:2/4;width:28px;height:28px;margin-left:18px;color:var(--teal-dark);stroke-width:1.6}.chart b,.what{margin-left:18px}.chart b{font-size:1.125rem;line-height:1.3}.what{color:var(--muted);line-height:1.4}
 footer{position:relative;z-index:2;background:var(--navy);color:#fff;margin-top:80px;padding:80px var(--gap)}
 footer>div{max-width:1100px;margin-left:calc(var(--rail) + 64px - var(--gap))}
 footer p{max-width:64ch;margin-top:16px;color:#C9D2DD}
@@ -179,11 +182,13 @@ dialog::backdrop{background:rgba(9,20,32,.8)}
   .directory a{padding:8px 0;border-radius:8px}
   main section{padding:72px var(--gap) 16px}
   .triage,.app,.pair,.studies{grid-template-columns:minmax(0,1fr)}
+  .charts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   #screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#screens button{padding-inline:8px;gap:9px}#screens button:disabled .ic:first-child{display:none}#screens .shut{order:-1;margin:-2px 0 0;width:1.3em;height:1.3em}
   .test,.group{grid-template-columns:1fr}
   footer>div{margin-left:0}
 }
 @media (max-width:560px){
+  .charts{grid-template-columns:minmax(0,1fr)}
   .fields>div,.fields select{width:100%}
   #hops{flex-direction:column;gap:0;align-items:stretch}
   #hops li{flex-direction:column}

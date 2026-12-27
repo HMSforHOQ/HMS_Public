@@ -218,6 +218,9 @@ const columns = GX.flatMap((x, i) => GY.map((y, j) => ({ x, y, i, j }))).filter(
 const swing = (m, [x, y]) => { const h = y === m.y0 || y === m.y1, into = h ? (y === m.y0 ? 1 : -1) : (x === m.x0 ? 1 : -1); return (h ? y === 0 || y === D : x === 0 || x === W) ? -into : into; };
 /** The side of a single door that carries the hinges: -1 west or south, 1 east or north. The side of the nearest corner, so that the open leaf lies against the side wall. */
 const hinge = (m, [x, y]) => { const h = y === m.y0 || y === m.y1; return (h ? m.x1 + m.x0 - 2 * x : m.y1 + m.y0 - 2 * y) < -0.01 ? 1 : -1; };
+/** The leaves of a swing door: [side of the hinges, width]. A 1.30 m door has a 0.90 m leaf for daily use, on the side of the corner, and a 0.40 m leaf that opens for a bed. Wider doors have two equal leaves. */
+const leaves = (m, [x, y, w]) => { const s = hinge(m, [x, y]); return w <= 1.25 ? [[s, w]] : w === 1.3 ? [[s, 0.9], [-s, 0.4]] : [[-1, w / 2], [1, w / 2]]; };
+for (const f of floors) for (const m of f.rooms) for (const k of m.doors) k[3] = leaves(m, k);   // the 3D models read the leaves from here
 const area = m => (m.x1 - m.x0) * (m.y1 - m.y0);
 
 function check() {
@@ -273,5 +276,5 @@ function check() {
 }
 /** Where the sink of a room stands along the corridor wall: near the west corner, or the east one when a door is there. */
 const sinkX = m => { const at = x => m.doors.some(d => (d[1] === m.y0 || d[1] === m.y1) && Math.abs(d[0] - x) < d[2] / 2 + 0.2), w = m.x0 + 0.8, e = m.x1 - 0.8; return at(w) && !at(e) ? e : w; };
-module.exports = { W, D, STOREY, WALL, EXT, GX, GY, floors, courtyard, roofUnits, solar, places, route, length, vlans, devices, smartVlans, smart, cableLength, walls, windows, columns, swing, hinge, sinkX, area, check };
+module.exports = { W, D, STOREY, WALL, EXT, GX, GY, floors, courtyard, roofUnits, solar, places, route, length, vlans, devices, smartVlans, smart, cableLength, walls, windows, columns, swing, hinge, leaves, sinkX, area, check };
 if (require.main === module) { const c = check(); console.log(c.problems.length ? c.problems.join('\n') : `plan is consistent; ${c.map.length} map distances checked`); console.log('longest cable', Math.max(...[...devices, ...smart].filter(v => v.port).map(cableLength)), 'm'); process.exitCode = c.problems.length ? 1 : 0; }

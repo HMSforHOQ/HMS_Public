@@ -573,7 +573,7 @@
 <circle cx="286.4" cy="51.4" r="0.65" fill="#A86400" stroke="none" stroke-width="0.15" />
 <circle cx="263.4" cy="61.3" r="0.65" fill="#A86400" stroke="none" stroke-width="0.15" />
 <circle cx="288.6" cy="61.3" r="0.65" fill="#A86400" stroke="none" stroke-width="0.15" />
-<text x="286.2" y="74.9" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
+<text x="277.8" y="74.9" font-size="2.2" fill="#091420" text-anchor="middle" font-weight="700">S</text>
 <text x="276" y="62.9" font-size="1.9" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">C-303</text>
 <text x="276" y="65.5" font-size="1.9" fill="#5B6470" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">300 lx - C16</text>
 <rect x="293.47" y="79.8" width="2.4" height="2.4" fill="#FFF3C4" stroke="#8A6A00" stroke-width="0.18" />
