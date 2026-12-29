@@ -63,13 +63,16 @@ export function reflects(m, gloss, mirror_ = mirror) {
   }; m.customProgramCacheKey = () => 'mirror'; return m;
 }
 for (const o of roomMeshes) { const g = o.userData.room.garden; metres(o.geometry, g ? 1.2 : 1.1); const m = new THREE.MeshPhysicalMaterial({ color: o.material.color, ...(g ? T.ground : T.vinyl), clearcoat: g ? 0 : 0.5, clearcoatRoughness: 0.1 }); o.material = g ? m : reflects(m, /corridor|core|critical|public/.test(o.userData.room.kind) ? 1 : 0.75); }
+/** Draws into the picture of a mirror. A picture cannot be read while it is drawn, so the materials get an empty one meanwhile. */
+const blank = new THREE.DataTexture(new Uint8Array(4), 1, 1); blank.needsUpdate = true;
+function into(renderer, q, draw) { q.map.value = blank; renderer.setRenderTarget(q.target); draw(); renderer.setRenderTarget(null); q.map.value = q.target.texture; }
 const plane = new THREE.Plane(), clip = new THREE.Vector4(), corner = new THREE.Vector4(), up = new THREE.Vector3(0, 1, 0), look = new THREE.Vector3(), from = new THREE.Vector3(), hidden = [];
 function drawMirror(renderer, camera, y, mirror) {
   from.setFromMatrixPosition(camera.matrixWorld); camera.getWorldDirection(look).add(from); eye.position.set(from.x, 2 * y - from.y, from.z); eye.up.set(0, -1, 0); look.y = 2 * y - look.y; eye.lookAt(look); eye.near = camera.near; eye.far = mirror.far; eye.projectionMatrix.copy(camera.projectionMatrix); eye.updateMatrixWorld(); eye.matrixWorldInverse.copy(eye.matrixWorld).invert();
   mirror.matrix.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(eye.projectionMatrix).multiply(eye.matrixWorldInverse);
   // The near plane is laid on the floor, so that nothing below the floor is drawn.
   plane.setFromNormalAndCoplanarPoint(up, look.set(0, y + 0.02, 0)).applyMatrix4(eye.matrixWorldInverse); clip.set(plane.normal.x, plane.normal.y, plane.normal.z, plane.constant); const e = eye.projectionMatrix.elements; corner.set((Math.sign(clip.x) + e[8]) / e[0], (Math.sign(clip.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); clip.multiplyScalar(2 / clip.dot(corner)); e[2] = clip.x; e[6] = clip.y; e[10] = clip.z + 1; e[14] = clip.w; eye.projectionMatrixInverse.copy(eye.projectionMatrix).invert();
-  const back = scene.background; scene.background = null; for (const q of mirrors) q.on.value = 0; renderer.setRenderTarget(mirror.target); renderer.setClearColor(0, 0); renderer.clear(); renderer.render(scene, eye); renderer.setRenderTarget(null); scene.background = back; mirror.y.value = y;
+  const back = scene.background; scene.background = null; for (const q of mirrors) q.on.value = 0; into(renderer, mirror, () => { renderer.setClearColor(0, 0); renderer.clear(); renderer.render(scene, eye); }); scene.background = back; mirror.y.value = y;
 }
 
 // ---------- volumetric light: the ray of each pixel is followed through the beam, in steps, with dust in the air ----------
@@ -131,7 +134,7 @@ export function plants(kind, w, d, m) { const r = dice(41 + kind * 97), needle =
 
 // ---------- light, and the shadows of a building that has its walls and ceilings although the picture shows it open ----------
 export const lamps = new THREE.DirectionalLight(0xffffff, 1); lamps.position.set(9, 60, 14); lamps.castShadow = true; scene.add(lamps); for (const l of [sun, lamps]) { l.shadow.mapSize.set(4096, 4096); l.shadow.bias = -0.0004; l.shadow.normalBias = 0.03; l.shadow.radius = 2.5; l.shadow.autoUpdate = false; } Object.assign(sun.shadow.camera, { left: -62, right: 62, top: 46, bottom: -46, near: 10, far: 220 }); Object.assign(lamps.shadow.camera, { left: -38, right: 38, top: 18, bottom: -18, near: 10, far: 90 }); lamps.shadow.camera.updateProjectionMatrix(); sun.shadow.camera.updateProjectionMatrix();
-let dark = false, inside = true;
+let dark = 0, inside = 1; const tint = new THREE.Color();
 const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uDark: { value: 0 }, uTime: time }, vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: `uniform sampler2D tDiffuse; uniform float uDark, uTime; varying vec2 vUv;
 vec3 neutral(vec3 c) { float s = .8 - .04, d = .15, x = min(c.r, min(c.g, c.b)), o = x < .08 ? x - 6.25 * x * x : .04; c -= o; float p = max(c.r, max(c.g, c.b)); if (p < s) return c; float k = 1. - s, n = 1. - k * k / (p + k - s); c *= n / p; return mix(c, vec3(n), 1. - 1. / (d * (p - n) + 1.)); }
 void main() { vec3 c = neutral(max(texture2D(tDiffuse, vUv).rgb, 0.)); c = mix(c * 12.92, 1.055 * pow(max(c, vec3(1e-5)), vec3(1. / 2.4)) - .055, step(.0031308, c));   // from here on in display colours
@@ -144,14 +147,20 @@ export function studio(renderer, camera, start = 3) {
   const born = performance.now(); let level = start, sharp = false, w = 0, h = 0, slow = 0, frames = 0; camera.layers.enable(1); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.03).texture; pm.dispose();
   const box = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 2 }), composer = new EffectComposer(renderer, box), bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.5, 0.45, 1); composer.addPass(new RenderPass(scene, camera)); composer.addPass(bloom); composer.addPass(grade);
   const fit = () => { if (!w) return; const r = Math.min(devicePixelRatio, sharp && level ? 2 : [1, 1.25, 1, 1.25][level]); renderer.setPixelRatio(r); renderer.setSize(w, h, false); composer.setPixelRatio(r); composer.setSize(w, h); bloom.setSize(w * r / 2, h * r / 2); for (const q of mirrors) q.target.setSize(Math.max(2, w * r / 2 | 0), Math.max(2, h * r / 2 | 0)); };
-  const hook = {}, mood = () => { const n = dark, fx = level > 0; scene.background.set(n ? 0x0a1420 : 0xdbe6ee); scene.fog.color.copy(scene.background); scene.environmentIntensity = n ? 0.18 : 0.34; sky.color.set(n ? 0xa9bedc : 0xffffff); sky.groundColor.set(n ? 0x26323f : 0xb9c0bd); sky.intensity = (n ? 0.6 : 0.92) * (inside ? 1 : 1.1); sun.color.set(n ? 0x9fbcff : 0xffe7c2); sun.intensity = n ? 1.0 : 3.0; lamps.color.set(n ? 0xffe6c8 : 0xffffff); lamps.intensity = inside ? (n ? 0.95 : 0.9) : (n ? 0.3 : 0.4); bloom.strength = n ? 0.55 : 0.32; bloom.threshold = n ? 1.0 : 1.7; grade.uniforms.uDark.value = n ? 1 : 0; for (const s of shafts) { s.visible = fx && inside; s.material.uniforms.uColor.value.set(n ? 0x86a8f0 : 0xffdca0); s.material.uniforms.uPower.value = n ? 0.55 : 0.75; } hook.mood?.(n, level, inside); };
+  // n: 0 is day and 1 is night, a: 0 is the closed building and 1 the open one. The opening of the website goes slowly from one to the other.
+  const hook = {}, mood = () => {
+    const n = dark, a = inside, fx = level > 0, mix = (x, y, k = n) => x + (y - x) * k, tone = (c, day, night) => c.set(day).lerp(tint.set(night), n);
+    tone(scene.background, 0xdbe6ee, 0x0a1420); scene.fog.color.copy(scene.background); scene.environmentIntensity = mix(0.34, 0.18); tone(sky.color, 0xffffff, 0xa9bedc); tone(sky.groundColor, 0xb9c0bd, 0x26323f); sky.intensity = mix(0.92, 0.6) * mix(1.1, 1, a); tone(sun.color, 0xffe7c2, 0x9fbcff); sun.intensity = mix(3, 1);
+    tone(lamps.color, 0xffffff, 0xffe6c8); lamps.intensity = mix(mix(0.4, 0.3), mix(0.9, 0.95), a); bloom.strength = mix(0.32, 0.55); bloom.threshold = mix(1.7, 1); grade.uniforms.uDark.value = n;
+    for (const s of shafts) { s.visible = fx && a > 0.01; tone(s.material.uniforms.uColor.value, 0xffdca0, 0x86a8f0); s.material.uniforms.uPower.value = mix(0.75, 0.55) * a; } hook.mood?.(n, level, a);
+  };
   return {
     get level() { return level; }, set level(v) { level = v; fit(); mood(); }, composer, bloom, hook,
     /** A picture that stands still gets all the pixels of the screen. */
     get sharp() { return sharp; }, set sharp(v) { if (v !== sharp) { sharp = v; fit(); } },
-    size(a, b) { w = a; h = b; fit(); }, theme(on) { dark = on; mood(); },
+    size(a, b) { w = a; h = b; fit(); }, theme(night, open = inside) { dark = +night; inside = +open; mood(); },
     /** full(true) shows the whole building for the sun's shadow, full(false) brings the open picture back. */
-    shadows(open, full) { inside = open; mood(); renderer.shadowMap.needsUpdate = true; lamps.shadow.needsUpdate = true; if (!open || !full) { sun.shadow.needsUpdate = true; return; } const was = roof.visible; full(true); roof.visible = true; sun.shadow.needsUpdate = true; lamps.shadow.needsUpdate = false; renderer.shadowMap.needsUpdate = true; renderer.setRenderTarget(mirror.target); lamps.visible = false; renderer.render(scene, camera); lamps.visible = true; renderer.setRenderTarget(null); roof.visible = was; full(false); lamps.shadow.needsUpdate = true; renderer.shadowMap.needsUpdate = true; },
+    shadows(open, full) { inside = +open; mood(); renderer.shadowMap.needsUpdate = true; lamps.shadow.needsUpdate = true; if (!open || !full) { sun.shadow.needsUpdate = true; return; } const was = roof.visible; full(true); roof.visible = true; sun.shadow.needsUpdate = true; lamps.shadow.needsUpdate = false; renderer.shadowMap.needsUpdate = true; lamps.visible = false; into(renderer, mirror, () => renderer.render(scene, camera)); lamps.visible = true; roof.visible = was; full(false); lamps.shadow.needsUpdate = true; renderer.shadowMap.needsUpdate = true; },
     /** near: draw the reflection in the floor at height y. more: other mirrors, as [height, mirror]. */
     render(dt, y, near, more = []) {
       time.value += Math.min(dt, 0.1); for (const s of shafts) s.material.uniforms.uFloor.value = s.parent.position.y + 0.05;

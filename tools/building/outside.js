@@ -41,16 +41,18 @@ const night = []; const bulb = new THREE.MeshStandardMaterial({ color: 0xfff3dc,
   scene.add(cast(set(one([new THREE.CylinderGeometry(0.06, 0.1, HI, 10).translate(0, HI / 2, 0), block(0.08, 0.08, 3.2, 0, HI, 0), new THREE.CylinderGeometry(0.22, 0.26, 0.3, 12).translate(0, 0.15, 0)]), real(0x39444f, { metalness: 0.7, roughness: 0.4 }))), set(one([-1.45, 1.45].map(z => block(0.26, 0.07, 0.7, 0, HI - 0.07, z))), bulb));
   const both = at.flatMap(([x, y]) => [[x, y - 1.45], [x, y + 1.45]]), R = 3.4, put = (g, m, h) => { const o = scatter(g, m, both.length, (a, i) => { a.position.set(X(both[i][0]), h, Z(both[i][1])); return 1; }); o.receiveShadow = false; o.renderOrder = 4; o.visible = false; night.push(o); scene.add(only(o)); };
   put(new THREE.CylinderGeometry(0.15, R, HI, 28, 1, true).translate(0, -HI / 2, 0), air(`float h = -p.y / ${HI.toFixed(1)}; if (h < 0. || h > 1.) return 0.; float w = .15 + ${(R - 0.15).toFixed(2)} * h, r = length(p.xz); if (r > w) return 0.; float a = 1. - r / w; return a * a * .55 * (1. - h) / (.06 + h * 1.2);`, 7, 0xffd9a0, 12), STREET + HI - 0.12);
-  put(new THREE.CircleGeometry(R * 1.5, 40).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec2 q; void main() { q = position.xz; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }', fragmentShader: `varying vec2 q; void main() { float r = length(q) / ${(R * 1.5).toFixed(2)}; gl_FragColor = vec4(vec3(1., .78, .5) * .34 * pow(max(0., 1. - r), 1.6), 1.); }` }), STREET + 0.05); }
+  put(new THREE.CircleGeometry(R * 1.5, 40).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uPower: { value: 1 } }, vertexShader: 'varying vec2 q; void main() { q = position.xz; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }', fragmentShader: `uniform float uPower; varying vec2 q; void main() { float r = length(q) / ${(R * 1.5).toFixed(2)}; gl_FragColor = vec4(vec3(1., .78, .5) * .34 * uPower * pow(max(0., 1. - r), 1.6), 1.); }` }), STREET + 0.05); }
 // A line of light under the edge of both entrance roofs.
 const edge = (c, l) => { const m = new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.4 }), o = new THREE.Mesh(mergeGeometries(l.map(([x0, y0, x1, y1, z]) => new THREE.BoxGeometry(x1 - x0, 0.07, y1 - y0).translate(X((x0 + x1) / 2), z, Z((y0 + y1) / 2)))), m); scene.add(o); return m; };
 const entrance = [edge(0x5fffe0, [[0.5, -2.66, 6.5, -2.6, 3.06], [0.44, -2.6, 0.5, 0, 3.06], [6.5, -2.6, 6.56, 0, 3.06]]), edge(0xff5a55, [[48, -5.06, 57, -5, 3.36], [47.94, -5, 48, 0, 3.36], [57, -5, 57.06, 0, 3.36]])];
 
-/** Called when the theme, the view or the quality changes. n: dark colours. */
+const mix = (a, b, k) => a + (b - a) * k, tint = new THREE.Color(); M.glass.emissive.set(0xffb45a);
+/** Called when the theme, the view or the quality changes. n: from 0 (day) to 1 (night), open: from 0 (closed building) to 1. */
 export function evening(n, level, open) {
-  scene.background.set(n ? 0x15222f : 0xd3e2ee); scene.fog.color.copy(scene.background); street.power = n ? 1 : 0.6; const one = open && lamps.shadow.intensity > 0;
-  sun.intensity = n ? 1.0 : one ? 2.5 : 1.9; if (!n) { sun.color.set(one ? 0xffe7c2 : 0xfff0da); if (!one) sky.intensity = 0.72; }
-  for (const o of night) o.visible = n && level > 0;
-  M.glass.emissive.set(n ? 0xffb45a : 0); M.glass.emissiveIntensity = n ? 1.5 : 0; M.glass.opacity = n ? 0.5 : 0.3;
-  bulb.emissiveIntensity = n ? 5 : 0; OUT.lights.emissiveIntensity = n ? 3.2 : 0.9; headlamps.emissiveIntensity = n ? 0.5 : 0.2; tail.emissiveIntensity = n ? 0.6 : 0.15; for (const m of entrance) m.emissiveIntensity = n ? 2.6 : 0.4;
+  const one = open > 0.5 && lamps.shadow.intensity > 0;
+  scene.background.set(0xd3e2ee).lerp(tint.set(0x15222f), n); scene.fog.color.copy(scene.background); street.power = mix(0.6, 1, n);
+  sun.intensity = mix(one ? 2.5 : 1.9, 1, n); sun.color.set(one ? 0xffe7c2 : 0xfff0da).lerp(tint.set(0x9fbcff), n); sky.intensity = mix(one ? 0.92 : 0.72, 0.6 * mix(1.1, 1, open), n);
+  for (const o of night) { o.visible = n > 0.01 && level > 0; o.material.uniforms.uPower.value = n; }
+  M.glass.emissiveIntensity = 1.5 * n; M.glass.opacity = mix(0.3, 0.5, n);
+  bulb.emissiveIntensity = 5 * n; OUT.lights.emissiveIntensity = mix(0.9, 3.2, n); headlamps.emissiveIntensity = mix(0.2, 0.5, n); tail.emissiveIntensity = mix(0.15, 0.6, n); for (const m of entrance) m.emissiveIntensity = mix(0.4, 2.6, n);
 }
