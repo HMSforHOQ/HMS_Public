@@ -41,7 +41,7 @@ Architectural, ways of people and goods, structural, electrical, mechanical, civ
 [![3D model](media/screenshots/building_3d.jpg)](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/)
 
 ### Hospital robots
-Six simulated robots deliver medicine and samples, disinfect rooms, guide visitors, carry linen, and make rounds: [send one in your browser](https://hmsforhoq.github.io/HMS_Public/diagrams/robots/). They plan their way on the same building data as the 3D model, call the lift, and stop for people.
+Six simulated robots deliver medicine and samples, disinfect rooms, guide visitors, carry linen, and make rounds: [send one in your browser](https://hmsforhoq.github.io/HMS_Public/diagrams/robots/). They plan their way on the same building data as the 3D model, call the lift, and stop for people. Their 3D shapes are for display, not plans to build from.
 
 A small real version is ready to build: an Arduino Uno that waters one plant, with [program, wiring and parts](arduino/watering/README.md) and a [simulator](https://hmsforhoq.github.io/HMS_Public/arduino/watering/simulator.html) that runs the real program. Neither was tested on real machines yet.
 
