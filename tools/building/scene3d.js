@@ -113,6 +113,15 @@ export const roof = new THREE.Group(); { const c = D.courtyard, l = []; for (con
   r(28 + 30.1, 30 + 9.4, 28 + 53.9, 30 + 17.6, -0.31, -0.2, OUT.court);
   const tr = [], lf = []; for (const [x, y, s] of [...[20, 32, 44, 56, 68, 80, 92, 104].map(x => [x, 71, 1]), [21, 34, 1], [21, 42, 1], [21, 50, 1], [21, 57, 1], [116, 8, 1], [121, 14, 1], [116, 20, 1], [121, 26, 1], [4, 22, 1], [4, 14, 1]]) { SITE.trees.push([x + ox, y + oy, 1.9 * s]); const t = new THREE.CylinderGeometry(0.18 * s, 0.25 * s, 2.6 * s, 7); t.translate(X(x + ox), 0.8 * s, Z(y + oy)); tr.push(t); const c = new THREE.IcosahedronGeometry(1.9 * s, 1); c.translate(X(x + ox), 3.3 * s, Z(y + oy)); lf.push(c); } scene.add(mesh(tr, M.trunk), mesh(lf, OUT.crown)); }
 
+// The logo of the hospital on the south wall. It hangs on its floor, so it moves and hides with it.
+const face = document.createElement('canvas'); face.width = face.height = 1024; const faceMap = new THREE.CanvasTexture(face); faceMap.colorSpace = THREE.SRGBColorSpace; faceMap.anisotropy = 8;
+const paint = img => { const k = face.getContext('2d'), h = 780; k.fillStyle = '#fff'; k.fillRect(0, 0, 1024, 1024); if (img) { const w = h * img.naturalWidth / img.naturalHeight; k.drawImage(img, 512 - w / 2, 512 - h / 2, w, h); } faceMap.needsUpdate = true; }; paint();
+export const signFace = new THREE.MeshStandardMaterial({ map: faceMap, emissive: 0xffffff, emissiveMap: faceMap, emissiveIntensity: 0.12, roughness: 0.35 });
+{ const s = D.sign, g = new THREE.Group(), put = (geo, m) => { const o = new THREE.Mesh(geo, m); o.castShadow = o.receiveShadow = true; g.add(o); }; g.position.set(X(s.x), s.z, Z(-0.15));
+  put(new THREE.CylinderGeometry(s.r + 0.08, s.r + 0.08, 0.26, 72).rotateX(Math.PI / 2).translate(0, 0, 0.13), mat(0x091420, { metalness: 0.4, roughness: 0.4 })); put(new THREE.CircleGeometry(s.r, 72).translate(0, 0, 0.27), signFace); floors[s.floor - 1].g.add(g); }
+/** Ready when the logo is painted: a page that draws only after a change has to draw once more. */
+export const signReady = (async () => { const i = new Image(); i.src = D.logo; await i.decode(); paint(i); })().catch(e => console.warn('The logo could not be drawn:', e.message));
+
 /** Corner points of a way through the building, at the present height of each floor. */
 export function wayPoints(path) {
   const pts = [];

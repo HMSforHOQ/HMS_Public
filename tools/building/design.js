@@ -40,6 +40,9 @@ function sunOnGlass(side, day, hour, { shade = 0, screen = false } = {}) {
   return Math.max(0, 1 - drop / 1.9) * (screen ? openPart : 1);
 }
 
+// ---------- The logo on the south wall: a round light box on the closed part of floor 2 ----------
+const SIGN = { floor: 2, x: 38, z: 2.25, r: 1.95 };                            // middle and radius in metres, z above that floor
+
 // ---------- Courtyard garden ----------
 const C = B.courtyard;
 const garden = {
@@ -98,6 +101,7 @@ const roomAt = (f, [x, y]) => f.rooms.find(m => x > m.x0 + 0.05 && x < m.x1 - 0.
 
 function check() {
   const out = [];
+  if (B.windows(B.floors[SIGN.floor - 1]).some(w => w.h && w.y === 0 && Math.abs(w.x - SIGN.x) < w.w / 2 + SIGN.r + 0.3)) out.push('the logo hangs over a window');
   if (openPart < 0.4 || openPart > 0.6) out.push(`the screen is ${(openPart * 100).toFixed(0)}% open`);
   // garden: the path is free and wide enough for a wheelchair to turn round
   const g = garden, l = g.loop, hit = (a, b) => a[0] < b[2] - 0.01 && b[0] < a[2] - 0.01 && a[1] < b[3] - 0.01 && b[1] < a[3] - 0.01;
@@ -114,7 +118,7 @@ function check() {
   }
   return out;
 }
-module.exports = { SITE, qibla, sunAt, TILE, STAR, CROSS, OUT, star, cross, openPart, screens, sunOnGlass, garden, KINDS, LIFT, ways, check };
+module.exports = { SITE, qibla, sunAt, TILE, STAR, CROSS, OUT, star, cross, openPart, screens, sunOnGlass, SIGN, garden, KINDS, LIFT, ways, check };
 if (require.main === module) {
   const p = check(); console.log(p.length ? p.join('\n') : 'design: screens, garden and ways are consistent'); process.exitCode = p.length ? 1 : 0;
   console.log(`screens: ${(openPart * 100).toFixed(0)}% open, ${B.floors.map(f => screens(f).length).join(' + ')} pieces; direction of prayer ${qibla.toFixed(0)} degrees`);

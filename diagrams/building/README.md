@@ -26,7 +26,7 @@ Student concept design. It is not for construction: a licensed engineer must che
 cd tools\building
 npm install
 node building.js                      # checks the plan and the walking distances
-node design.js                        # checks the screens, the garden and the ways
+node design.js                        # checks the screens, the garden, the logo and the ways
 node fire.js                          # checks the ways out, hose cabinets and smoke compartments
 node drawings.js sheets.html          # 30 SVG sheets, and one HTML file to print as a PDF
 node build3d.js                       # 3d/index.html

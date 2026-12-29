@@ -4,7 +4,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
-import { D, scene, sun, floors, roof, M, X, Z, wayPoints, shortest } from './scene3d.js';
+import { D, scene, sun, floors, roof, M, X, Z, wayPoints, shortest, signReady } from './scene3d.js';
 import { studio, only, lamps } from '../robots/looks.js';
 import { street, STREET, evening } from './outside.js';
 
@@ -84,7 +84,7 @@ function size() {
   if (w > 900) camera.setViewOffset(w, h, -w * 0.19, -h * 0.02, w, h); else camera.setViewOffset(w, h, 0, h * 0.13, w, h);
   [...wires, trunk].forEach(o => o.material.resolution.set(w, h)); camera.updateProjectionMatrix(); dirty = true;
 }
-let now = 0, before = 0, dirty = true; const goal = () => clamp(-film.getBoundingClientRect().top / (film.offsetHeight - innerHeight));
+let now = 0, before = 0, dirty = true; signReady.then(() => { dirty = true; }); const goal = () => clamp(-film.getBoundingClientRect().top / (film.offsetHeight - innerHeight));
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 new ResizeObserver(size).observe(canvas); size(); now = still ? 0 : goal();
 document.documentElement.classList.add('film-on');

@@ -1,7 +1,7 @@
 // The outside of the hospital for the 3D model: lawns, street, cars, trees, window screens and street lamps with the materials of looks.js.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { D, M, X, Z, OUT, SITE, scene, sky, sun } from './scene3d.js';
+import { D, M, X, Z, OUT, SITE, scene, sky, sun, signFace } from './scene3d.js';
 import { T, lamps, coat, metres, mirrorAt, reflects, air, only, scatter, cast, leafShape, wind } from '../robots/looks.js';
 
 /** Height of the street, and its mirror. */
@@ -53,6 +53,6 @@ export function evening(n, level, open) {
   scene.background.set(0xd3e2ee).lerp(tint.set(0x15222f), n); scene.fog.color.copy(scene.background); street.power = mix(0.6, 1, n);
   sun.intensity = mix(one ? 2.5 : 1.9, 1, n); sun.color.set(one ? 0xffe7c2 : 0xfff0da).lerp(tint.set(0x9fbcff), n); sky.intensity = mix(one ? 0.92 : 0.72, 0.6 * mix(1.1, 1, open), n);
   for (const o of night) { o.visible = n > 0.01 && level > 0; o.material.uniforms.uPower.value = n; }
-  M.glass.emissiveIntensity = 1.5 * n; M.glass.opacity = mix(0.3, 0.5, n);
+  M.glass.emissiveIntensity = 1.5 * n; signFace.emissiveIntensity = mix(0.12, 0.2, n); M.glass.opacity = mix(0.3, 0.5, n);
   bulb.emissiveIntensity = 5 * n; OUT.lights.emissiveIntensity = mix(0.9, 3.2, n); headlamps.emissiveIntensity = mix(0.2, 0.5, n); tail.emissiveIntensity = mix(0.15, 0.6, n); for (const m of entrance) m.emissiveIntensity = mix(0.4, 2.6, n);
 }

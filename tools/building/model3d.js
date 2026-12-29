@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { D, H, COLOR, VC, css, scene, M, X, Z, box, floors, roomMeshes, roof, garden, label, wayPoints, shortest } from './scene3d.js';
+import { D, H, COLOR, VC, css, scene, M, X, Z, box, floors, roomMeshes, roof, garden, label, wayPoints, shortest, signReady } from './scene3d.js';
 import { studio, only, lamps } from '../robots/looks.js';
 import { street, STREET, evening } from './outside.js';
 const $ = id => document.getElementById(id);
@@ -31,7 +31,7 @@ for (const f of floors) { only(f.names); only(f.net); only(f.ways); f.net.traver
 function light() { look3.theme(document.documentElement.dataset.theme === 'dark'); dirty = true; }
 /** One floor on its own keeps the sunlight of the whole building: it comes in through the windows only. */
 function shade() { const one = state.floor && !route; lamps.shadow.intensity = one ? 1 : 0; look3.shadows(!roof.visible, one ? full => floors.forEach(({ g }, i) => { g.visible = full || i + 1 === state.floor; g.position.y = full ? i * D.STOREY : yOf(i); }) : null); dirty = true; }
-addEventListener('themechange', light);
+addEventListener('themechange', light); signReady.then(() => { dirty = true; });
  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const far = () => Math.max(1, 1.75 / camera.aspect);                               // a narrow window needs more distance
 function look(px, py, pz, tx, ty, tz) { const to = { p: new THREE.Vector3(px, py, pz), t: new THREE.Vector3(tx, ty, tz) }; to.p.sub(to.t).multiplyScalar(far()).add(to.t); if (still) { camera.position.copy(to.p); controls.target.copy(to.t); dirty = true; } else fly = { p0: camera.position.clone(), t0: controls.target.clone(), ...to, s: performance.now() }; }

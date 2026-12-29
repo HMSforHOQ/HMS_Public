@@ -3,6 +3,7 @@ const fs = require('fs'), path = require('path');
 const B = require('./building'), { furnish, bath } = require('./furniture'), P3 = require('./design');
 const OUT = path.join(__dirname, '../../diagrams/building'), HTML = process.argv[2];
 const logo = 'data:image/png;base64,' + fs.readFileSync(path.join(__dirname, '../../media/logo/logo_small.png')).toString('base64');
+const signLogo = 'data:image/webp;base64,' + fs.readFileSync(path.join(__dirname, '../../media/logo/logo_sign.webp')).toString('base64');
 const NAVY = '#091420', TEAL = '#00C9A7', DEEP = '#007A66', MUTED = '#5B6470', RED = '#C9353A', BLUE = '#2559C7', AMBER = '#A86400', LINE = '#C9D0D8';
 const FILL = { public: '#E9F7F4', clinical: '#E8F0FD', ward: '#F1F9E8', critical: '#FDECEC', support: '#F1F2F4', staff: '#FFF6E3', core: '#E3E6EA', corridor: '#FFFFFF' };
 const KIND = { public: 'Public', clinical: 'Clinics and tests', ward: 'Patient rooms', critical: 'Emergency, ICU, operating', support: 'Stores and services', staff: 'Staff', core: 'Lifts, stairs, toilets' };
@@ -40,7 +41,7 @@ class Sheet {
     t.rect(6, 6, 408, 285, 'none', NAVY, 0.6).line(T, 6, T, 291, NAVY, 0.4);
     f.push(`<image href="${logo}" x="${T + 20}" y="10" width="28" height="28"/>`);
     t.text('Hospital Management System', T + 34, 44, 3.4, { a: 'middle', b: 1 }).text('Hospital building', T + 34, 49, 2.8, { a: 'middle', c: MUTED }).line(T, 54, 414, 54, LINE);
-    const kv = [['Sheet', this.title], ['Discipline', this.dir[0].toUpperCase() + this.dir.slice(1)], ['Scale', this.scale ? `1:${this.scale} on A3` : 'As shown, on A3'], ['Units', 'Metres, unless noted'], ['Date', '2026-12-27']];
+    const kv = [['Sheet', this.title], ['Discipline', this.dir[0].toUpperCase() + this.dir.slice(1)], ['Scale', this.scale ? `1:${this.scale} on A3` : 'As shown, on A3'], ['Units', 'Metres, unless noted'], ['Date', '2026-12-29']];
     kv.forEach(([a, b], i) => { t.text(a, T + 4, 61 + i * 13, 2.2, { c: MUTED }); wrap(b, 30).forEach((l, j) => t.text(l, T + 4, 65.2 + i * 13 + j * 3.4, 2.9, { b: 1 })); });
     t.line(T, 126, 414, 126, LINE);
     // key plan: where this sheet is in the building, and the cut lines
@@ -54,7 +55,7 @@ class Sheet {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm" font-family="Segoe UI, Arial, sans-serif"><rect width="420" height="297" fill="#fff"/>${this.s.join('\n')}${f.join('\n')}</svg>`;
   }
 }
-const REVISIONS = [['First set: 16 sheets'], ['Storeys of 4.50 m, isolation room,', 'fire, gas, power, roof: 24 sheets'], ['Screens, garden, ways of people', 'and goods: 30 sheets'], ['Smart devices on floor 1:', 'sheets N-01 and N-04'], ['Columns clear of doors and windows,', 'exit doors open outwards, a corridor', 'door for every room'], ['Single doors next to the corner,', 'open against the side wall']];
+const REVISIONS = [['First set: 16 sheets'], ['Storeys of 4.50 m, isolation room,', 'fire, gas, power, roof: 24 sheets'], ['Screens, garden, ways of people', 'and goods: 30 sheets'], ['Smart devices on floor 1:', 'sheets N-01 and N-04'], ['Columns clear of doors and windows,', 'exit doors open outwards, a corridor', 'door for every room'], ['Single doors next to the corner,', 'open against the side wall'], ['Logo on the south wall: sheet A-04']];
 const wrap = (t, m) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= m) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
 const sheets = [], sheet = (...a) => { const s = new Sheet(...a); sheets.push(s); return s; };
 const T = 346;
@@ -146,7 +147,8 @@ const hatchMark = (g, x, y, r) => g.raw(`<path d="M${n(x - r)} ${n(y - r * 0.8)}
   for (let i = 0; i <= 3; i++) g.line(ex(0) - 14, ey(i * F), ex(70), ey(i * F), MUTED, 0.13, '2 1').text(`+${(i * F).toFixed(2)}`, ex(0) - 23, ey(i * F) - 0.8, 2.3);
   B.floors.forEach((f, i) => { for (const w of B.windows(f)) if (w.h && w.y === 0) { g.rect(ex(w.x - w.w / 2), ey(i * F + 2.8), w.w * 4, 1.9 * 4, '#DCE9FB', BLUE, 0.2); for (let k = 0; k < 3; k++) if (!i) g.line(ex(w.x - w.w / 2) - 1, ey(i * F + 2.95) - k * 0.001, ex(w.x + w.w / 2) + 1, ey(i * F + 2.95), NAVY, 0.6); } });
   g.cuts = [['A', 42, -2, 29]]; B.floors.forEach((f, i) => { for (const s of P3.screens(f)) if (s.side === 'south') { lattice(g, ex(s.x - s.w / 2), ey(i * F + s.z1), s.w, s.z1 - s.z0, 4); if (s.hatch) hatchMark(g, ex(s.x), ey(i * F + 1.8), 1.7); } });
-  g.rect(ex(2.3), ey(2.8), 9.6, 11.2, '#CFF3EB', NAVY, 0.25).rect(ex(0.5), ey(3.3), 24, 1.6, TEAL, NAVY).text('HOSPITAL', ex(35), ey(H + 0.2), 3.2, { a: 'middle', b: 1, c: DEEP }).text('Main entrance', ex(3.5), base + 4, 2.3, { a: 'middle' });
+  g.circ(ex(P3.SIGN.x), ey((P3.SIGN.floor - 1) * F + P3.SIGN.z), P3.SIGN.r * 4, '#fff', NAVY, 0.4);
+  g.rect(ex(2.3), ey(2.8), 9.6, 11.2, '#CFF3EB', NAVY, 0.25).rect(ex(0.5), ey(3.3), 24, 1.6, TEAL, NAVY).raw(`<image href="${signLogo}" x="${n(ex(P3.SIGN.x) - 5.6)}" y="${n(ey((P3.SIGN.floor - 1) * F + P3.SIGN.z) - 5.9)}" width="11.2" height="11.8"/>`).text('HOSPITAL', ex(35), ey(H + 0.2), 3.2, { a: 'middle', b: 1, c: DEEP }).text('Main entrance', ex(3.5), base + 4, 2.3, { a: 'middle' });
   g.rect(ex(51.3), ey(2.8), 9.6, 11.2, '#FBDCDC', NAVY, 0.25).rect(ex(48), ey(3.5), 36, 1.6, RED, NAVY).text('EMERGENCY', ex(52.5), ey(3.17), 1.7, { a: 'middle', b: 1, c: '#fff' }).text('Ambulance entrance', ex(52.5), base + 4, 2.3, { a: 'middle' });
   const k = 6, b2 = 236, sx = y => 80 + y * k, sy = z => b2 - z * k;
   g.h('Section A-A through the courtyard at grid 7, looking west, 1:167', 14, 134); g.line(30, b2, 300, b2, NAVY, 0.7);

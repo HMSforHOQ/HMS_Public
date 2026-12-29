@@ -731,7 +731,7 @@
 <text x="350" y="100" font-size="2.2" fill="#5B6470" text-anchor="start">Units</text>
 <text x="350" y="104.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">Metres, unless noted</text>
 <text x="350" y="113" font-size="2.2" fill="#5B6470" text-anchor="start">Date</text>
-<text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-27</text>
+<text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-29</text>
 <line x1="346" y1="126" x2="414" y2="126" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="131.5" font-size="2.2" fill="#5B6470" text-anchor="start">Key plan</text>
 <rect x="350" y="133.64" width="47.6" height="18.36" fill="#CFF3EB" stroke="#091420" stroke-width="0.2" />
@@ -762,6 +762,8 @@
 <text x="350" y="215" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">6</text>
 <text x="354" y="215" font-size="2.3" fill="#091420" text-anchor="start">Single doors next to the corner,</text>
 <text x="354" y="218.4" font-size="2.3" fill="#091420" text-anchor="start">open against the side wall</text>
+<text x="350" y="224.2" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">7</text>
+<text x="354" y="224.2" font-size="2.3" fill="#091420" text-anchor="start">Logo on the south wall: sheet A-04</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>
