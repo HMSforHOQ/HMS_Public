@@ -17,6 +17,9 @@ export const box = (x0, y0, x1, y1, z0, z1) => { const g = new THREE.BoxGeometry
 export const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, ...o });
 export const mesh = (geos, m, shadow = true) => { const o = new THREE.Mesh(mergeGeometries(geos), m); o.castShadow = shadow; o.receiveShadow = true; return o; };
 export const M = { wall: mat(0xffffff), ext: mat(0xe8ecef), glass: mat(0x8fc3ea, { transparent: true, opacity: 0.45, roughness: 0.1 }), door: mat(0x9a7448), bed: mat(0xffffff), pillow: mat(0x7fd8c8), wood: mat(0xb98d5a), metal: mat(0x7a8794, { metalness: 0.3 }), chair: mat(0x1f8f7d), rack: mat(0x1a2430), slab: mat(0xc3cad1), shade: mat(0x091420), wc: mat(0xf9fbfc), leaf: mat(0x6fae58), trunk: mat(0x7a5b3a) };
+/** Materials and places outside the rooms, by name, so that outside.js can give them a better look. */
+export const OUT = { bronze: null, rim: mat(0x8a5a2b, { roughness: 0.5 }), sand: mat(0xe9dfcb), lawn: mat(0x8fc279), soil: mat(0x7a5b3a), paths: [0xc9c1b2, 0xdccb9c, 0xb98d5a].map(c => mat(c)), star: mat(0x00a58c), herb: mat(0x5f9f49, { flatShading: true }), lights: mat(0xffe3a0, { emissive: 0xffc873, emissiveIntensity: 0.9 }), crown: mat(0x6fae58, { flatShading: true }), solar: mat(0x17345c, { roughness: 0.25 }), grass: mat(0xa9c795), road: mat(0x8b939c), line: mat(0xffffff), plaza: mat(0xd9dee3), redPad: mat(0xe5686c), tealPad: mat(0x4fd1b8), van: mat(0xffffff), stripe: mat(0xd6383d), tank: mat(0x9ccfe0), teal: mat(0x00c9a7), red: mat(0xd6383d), court: mat(0x9fcb88), cars: [0xe9edf0, 0x33597d, 0x5a646e].map(c => mat(c, { roughness: 0.4 })) };
+export const SITE = { cars: [], trees: [], carBlocks: [], crowns: null };
 const PART = { bed: M.bed, couch: M.bed, ortable: M.pillow, desk: M.wood, table: M.wood, counter: M.wood, bench: M.metal, shelf: M.metal, cart: M.metal, scanner: M.wc, chair: M.chair, rack: M.rack, wc: M.wc, basin: M.wc, mat: M.chair };
 export const roomMeshes = [], floors = [];
 
@@ -26,11 +29,11 @@ export function label(text, color = '#091420', size = 1) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(w / 68 * 1.25 * size, 1.25 * size, 1); s.renderOrder = 10; return s;
 }
 // Screens: the pattern is drawn once and repeated, so that each floor needs only one mesh.
-const bronze = (() => {
+OUT.bronze = (() => {
   const s = 256, c = document.createElement('canvas'), k = c.getContext('2d'); c.width = c.height = s; k.fillStyle = '#b07a3e'; k.fillRect(0, 0, s, s); k.globalCompositeOperation = 'destination-out';
   const cut = (p, x, y) => { k.beginPath(); p.forEach(([a, b], i) => k[i ? 'lineTo' : 'moveTo']((a + x) * s, (b + y) * s)); k.fill(); }; cut(D.pattern.star, 0, 0); for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1]]) cut(D.pattern.cross, x, y);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return mat(0xffffff, { map: t, transparent: true, alphaTest: 0.03, side: THREE.DoubleSide, roughness: 0.55 });
-})(), rim = mat(0x8a5a2b, { roughness: 0.5 });
+})();
 function lattice(to, f) {
   const l = [], e = [], o = D.pattern.OUT, t = D.pattern.TILE; if (!f.screens.length) return;
   for (const s of f.screens) {
@@ -39,7 +42,7 @@ function lattice(to, f) {
     const r = 0.05, bar = (a, b, z0, z1) => e.push(south ? box(x + a, y - r, x + b, y + r, z0, z1) : box(x - r, y + a, x + r, y + b, z0, z1)), w = s.w / 2; bar(-w, w, s.z0 - r, s.z0 + r); bar(-w, w, s.z1 - r, s.z1 + r); bar(-w - r, -w + r, s.z0, s.z1); bar(w - r, w + r, s.z0, s.z1);
     for (const a of [-w + 0.3, w - 0.3]) for (const z of [s.z0 + 0.1, s.z1 - 0.1]) e.push(south ? box(x + a - 0.03, -o, x + a + 0.03, 0, z - 0.03, z + 0.03) : box(Math.min(x, s.x), y + a - 0.03, Math.max(x, s.x), y + a + 0.03, z - 0.03, z + 0.03));
   }
-  const m = mesh(l, bronze, false); m.renderOrder = 2; to.add(m, mesh(e, rim));
+  const m = mesh(l, OUT.bronze, false); m.renderOrder = 2; to.add(m, mesh(e, OUT.rim));
 }
 /** Ways of people and goods: flat bands on the floor with an arrow at the end. */
 function routes(to, f) {
@@ -90,25 +93,25 @@ D.floors.forEach((f, i) => {
 
 // Courtyard garden
 export const garden = new THREE.Group(); {
-  const q = D.garden, c = D.courtyard, add = (m, l, s) => garden.add(mesh(l, m, s)), lawn = mat(0x8fc279), soil = mat(0x7a5b3a);
-  add(mat(0xe9dfcb), [box(c.x0 + 0.1, c.y0 + 0.1, c.x1 - 0.1, c.y1 - 0.1, -0.2, 0.02)], false); add(lawn, q.green.map(b => box(...b, 0, 0.14))); q.surfaces.forEach((b, i) => add(mat([0xc9c1b2, 0xdccb9c, 0xb98d5a][i]), [box(...b.slice(0, 4), 0, 0.05)], false));
-  const s = new THREE.Shape(D.pattern.star.map(([x, y]) => new THREE.Vector2((x - 0.5) / D.pattern.STAR * q.square.r, (y - 0.5) / D.pattern.STAR * q.square.r))), g = new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: false }); g.rotateX(-Math.PI / 2).translate(X(q.square.x), 0, Z(q.square.y)); const o = new THREE.Mesh(g, mat(0x00a58c)); o.receiveShadow = true; garden.add(o);
-  add(soil, q.raised.map(b => box(...b, 0, 0.7))); add(mat(0x5f9f49, { flatShading: true }), q.raised.flatMap(b => [0, 1, 2, 3].map(i => { const t = new THREE.IcosahedronGeometry(0.42, 0); t.translate(X((b[0] + b[2]) / 2), 0.85, Z(b[1] + 0.35 + i * 0.63)); return t; })));
+  const q = D.garden, c = D.courtyard, add = (m, l, s) => garden.add(mesh(l, m, s));
+  add(OUT.sand, [box(c.x0 + 0.1, c.y0 + 0.1, c.x1 - 0.1, c.y1 - 0.1, -0.2, 0.02)], false); add(OUT.lawn, q.green.map(b => box(...b, 0, 0.14))); q.surfaces.forEach((b, i) => add(OUT.paths[i], [box(...b.slice(0, 4), 0, 0.05)], false));
+  const s = new THREE.Shape(D.pattern.star.map(([x, y]) => new THREE.Vector2((x - 0.5) / D.pattern.STAR * q.square.r, (y - 0.5) / D.pattern.STAR * q.square.r))), g = new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: false }); g.rotateX(-Math.PI / 2).translate(X(q.square.x), 0, Z(q.square.y)); const o = new THREE.Mesh(g, OUT.star); o.receiveShadow = true; garden.add(o);
+  add(OUT.soil, q.raised.map(b => box(...b, 0, 0.7))); add(OUT.herb, q.raised.flatMap(b => [0, 1, 2, 3].map(i => { const t = new THREE.IcosahedronGeometry(0.42, 0); t.translate(X((b[0] + b[2]) / 2), 0.85, Z(b[1] + 0.35 + i * 0.63)); return t; })));
   add(M.wood, q.benches.flatMap(b => [box(...b, 0.4, 0.48), box(b[0] + 0.05, b[1] + 0.05, b[2] - 0.05, b[3] - 0.05, 0.05, 0.4)]));
   const [x0, y, x1] = q.rail; add(M.metal, [box(x0, y - 0.03, x1, y + 0.03, 0.86, 0.92), ...Array.from({ length: 6 }, (_, i) => box(x0 + i * (x1 - x0 - 0.06) / 5, y - 0.03, x0 + 0.06 + i * (x1 - x0 - 0.06) / 5, y + 0.03, 0, 0.86))]);
-  add(mat(0xffe3a0, { emissive: 0xffc873, emissiveIntensity: 0.9 }), q.lights.map(([x, y]) => box(x - 0.08, y - 0.08, x + 0.08, y + 0.08, 0, 0.6)));
-  const tr = [], lf = []; for (const [x, y, r] of q.trees) { const t = new THREE.CylinderGeometry(0.08, 0.12, 2, 7); t.translate(X(x), 1.05, Z(y)); tr.push(t); const k = new THREE.IcosahedronGeometry(r, 1); k.translate(X(x), 2 + r * 0.8, Z(y)); lf.push(k); } add(M.trunk, tr); add(mat(0x6fae58, { flatShading: true }), lf);
+  add(OUT.lights, q.lights.map(([x, y]) => box(x - 0.08, y - 0.08, x + 0.08, y + 0.08, 0, 0.6)));
+  const tr = [], lf = []; for (const [x, y, r] of q.trees) { const t = new THREE.CylinderGeometry(0.08, 0.12, 2, 7); t.translate(X(x), 1.05, Z(y)); tr.push(t); const k = new THREE.IcosahedronGeometry(r, 1); k.translate(X(x), 2 + r * 0.8, Z(y)); lf.push(k); } add(M.trunk, tr); add(OUT.crown, lf);
 } scene.add(garden);
 
 // Roof and site
-export const roof = new THREE.Group(); { const c = D.courtyard, l = []; for (const q of [[14, 0, D.W, c.y0], [14, c.y1, D.W, D.D], [14, c.y0, c.x0, c.y1], [c.x1, c.y0, D.W, c.y1], [0, 0, 14, D.GY[1]], [0, D.GY[4], 14, D.D]]) l.push(box(...q, -0.3, 0)); for (const q of [[0, 0, D.W, 0.25], [0, D.D - 0.25, D.W, D.D], [0, 0, 0.25, D.D], [D.W - 0.25, 0, D.W, D.D]]) l.push(box(...q, 0, 1.1)); roof.add(mesh(l, M.slab)); roof.add(mesh(D.roofUnits.map(([, x0, y0, x1, y1, h]) => box(x0, y0, x1, y1, 0, h)), M.metal)); const p = D.solar.map(q => box(...q, 0.25, 0.35)); roof.add(mesh(p, mat(0x17345c, { roughness: 0.25 }))); roof.userData.base = 3 * D.STOREY; } scene.add(roof);
-{ const ox = -28, oy = -30, r = (a, b, c, d, z0, z1, m) => scene.add(mesh([box(a + ox, b + oy, c + ox, d + oy, z0, z1)], m, false)); r(-60, -60, 190, 140, -0.9, -0.62, mat(0xa9c795)); const road = mat(0x8b939c), ln = mat(0xffffff);
-  for (const q of [[-60, -9, 190, -1.5], [8, -1.5, 15, 68], [105, -1.5, 112, 68], [15, 18, 105, 25], [15, 61, 105, 68], [15, 1.5, 105, 18]]) r(...q, -0.62, -0.5, road); r(26, 25, 100, 59, -0.62, -0.31, mat(0xd9dee3)); r(75, 25, 86, 30, -0.31, -0.28, mat(0xe5686c)); r(27, 25, 37, 30, -0.31, -0.28, mat(0x4fd1b8));
-  const l = [], cars = [[], [], []]; for (let i = 0; i <= 30; i++) for (const y of [1.6, 12.9]) { l.push(box(19 + i * 2.5 + ox, y + oy, 19.1 + i * 2.5 + ox, y + 5 + oy, -0.5, -0.47)); if (i < 30 && (i * 7 + y * 10 | 0) % 5 < 2) cars[(i + (y | 0)) % 3].push(box(19.5 + i * 2.5 + ox, y + 0.4 + oy, 21.2 + i * 2.5 + ox, y + 4.6 + oy, -0.2, 0.55), box(19.65 + i * 2.5 + ox, y + 1.4 + oy, 21.05 + i * 2.5 + ox, y + 3.6 + oy, 0.55, 1.05)); } scene.add(mesh(l, ln, false)); [0xe9edf0, 0x33597d, 0x5a646e].forEach((c, i) => scene.add(mesh(cars[i], mat(c, { roughness: 0.4 }))));
-  scene.add(mesh([box(50.6, -4.6, 52.8, -0.6, 0.1, 2.3)], mat(0xffffff)), mesh([box(50.55, -4.7, 52.85, -0.55, 1.2, 1.45)], mat(0xd6383d))); r(116, 33, 125, 40, -0.62, 2.4, M.metal); r(116, 43, 125, 50, -0.62, 2.8, mat(0x9ccfe0)); r(116, 53, 125, 58, -0.62, 3.2, M.wc);
-  scene.add(mesh([box(0.5, -2.6, 6.5, 0, 3, 3.3)], mat(0x00c9a7)), mesh([box(48, -5, 57, 0, 3.3, 3.6)], mat(0xd6383d)), mesh([box(0.7, -2.5, 0.95, -2.25, -0.3, 3), box(6.05, -2.5, 6.3, -2.25, -0.3, 3), box(48.2, -4.8, 48.5, -4.5, -0.3, 3.3), box(56.5, -4.8, 56.8, -4.5, -0.3, 3.3)], M.metal));
-  r(28 + 30.1, 30 + 9.4, 28 + 53.9, 30 + 17.6, -0.31, -0.2, mat(0x9fcb88));
-  const tr = [], lf = []; for (const [x, y, s] of [...[20, 32, 44, 56, 68, 80, 92, 104].map(x => [x, 71, 1]), [21, 34, 1], [21, 42, 1], [21, 50, 1], [21, 57, 1], [116, 8, 1], [121, 14, 1], [116, 20, 1], [121, 26, 1], [4, 22, 1], [4, 14, 1]]) { const t = new THREE.CylinderGeometry(0.18 * s, 0.25 * s, 2.6 * s, 7); t.translate(X(x + ox), 0.8 * s, Z(y + oy)); tr.push(t); const c = new THREE.IcosahedronGeometry(1.9 * s, 1); c.translate(X(x + ox), 3.3 * s, Z(y + oy)); lf.push(c); } scene.add(mesh(tr, M.trunk), mesh(lf, mat(0x6fae58, { flatShading: true }))); }
+export const roof = new THREE.Group(); { const c = D.courtyard, l = []; for (const q of [[14, 0, D.W, c.y0], [14, c.y1, D.W, D.D], [14, c.y0, c.x0, c.y1], [c.x1, c.y0, D.W, c.y1], [0, 0, 14, D.GY[1]], [0, D.GY[4], 14, D.D]]) l.push(box(...q, -0.3, 0)); for (const q of [[0, 0, D.W, 0.25], [0, D.D - 0.25, D.W, D.D], [0, 0, 0.25, D.D], [D.W - 0.25, 0, D.W, D.D]]) l.push(box(...q, 0, 1.1)); roof.add(mesh(l, M.slab)); roof.add(mesh(D.roofUnits.map(([, x0, y0, x1, y1, h]) => box(x0, y0, x1, y1, 0, h)), M.metal)); const p = D.solar.map(q => box(...q, 0.25, 0.35)); roof.add(mesh(p, OUT.solar)); roof.userData.base = 3 * D.STOREY; } scene.add(roof);
+{ const ox = -28, oy = -30, r = (a, b, c, d, z0, z1, m) => scene.add(mesh([box(a + ox, b + oy, c + ox, d + oy, z0, z1)], m, false)); r(-60, -60, 190, 140, -0.9, -0.62, OUT.grass); const road = OUT.road, ln = OUT.line;
+  for (const q of [[-60, -9, 190, -1.5], [8, -1.5, 15, 68], [105, -1.5, 112, 68], [15, 18, 105, 25], [15, 61, 105, 68], [15, 1.5, 105, 18]]) r(...q, -0.62, -0.5, road); r(26, 25, 100, 59, -0.62, -0.31, OUT.plaza); r(75, 25, 86, 30, -0.31, -0.28, OUT.redPad); r(27, 25, 37, 30, -0.31, -0.28, OUT.tealPad);
+  const l = [], cars = [[], [], []]; for (let i = 0; i <= 30; i++) for (const y of [1.6, 12.9]) { l.push(box(19 + i * 2.5 + ox, y + oy, 19.1 + i * 2.5 + ox, y + 5 + oy, -0.5, -0.47)); if (i < 30 && (i * 7 + y * 10 | 0) % 5 < 2) SITE.cars.push([20.35 + i * 2.5 + ox, y + 2.5 + oy, (i + (y | 0)) % 3]), cars[(i + (y | 0)) % 3].push(box(19.5 + i * 2.5 + ox, y + 0.4 + oy, 21.2 + i * 2.5 + ox, y + 4.6 + oy, -0.2, 0.55), box(19.65 + i * 2.5 + ox, y + 1.4 + oy, 21.05 + i * 2.5 + ox, y + 3.6 + oy, 0.55, 1.05)); } scene.add(mesh(l, ln, false)); SITE.carBlocks = cars.map((c, i) => mesh(c, OUT.cars[i])); scene.add(...SITE.carBlocks);
+  scene.add(mesh([box(50.6, -4.6, 52.8, -0.6, 0.1, 2.3)], OUT.van), mesh([box(50.55, -4.7, 52.85, -0.55, 1.2, 1.45)], OUT.stripe)); r(116, 33, 125, 40, -0.62, 2.4, M.metal); r(116, 43, 125, 50, -0.62, 2.8, OUT.tank); r(116, 53, 125, 58, -0.62, 3.2, M.wc);
+  scene.add(mesh([box(0.5, -2.6, 6.5, 0, 3, 3.3)], OUT.teal), mesh([box(48, -5, 57, 0, 3.3, 3.6)], OUT.red), mesh([box(0.7, -2.5, 0.95, -2.25, -0.3, 3), box(6.05, -2.5, 6.3, -2.25, -0.3, 3), box(48.2, -4.8, 48.5, -4.5, -0.3, 3.3), box(56.5, -4.8, 56.8, -4.5, -0.3, 3.3)], M.metal));
+  r(28 + 30.1, 30 + 9.4, 28 + 53.9, 30 + 17.6, -0.31, -0.2, OUT.court);
+  const tr = [], lf = []; for (const [x, y, s] of [...[20, 32, 44, 56, 68, 80, 92, 104].map(x => [x, 71, 1]), [21, 34, 1], [21, 42, 1], [21, 50, 1], [21, 57, 1], [116, 8, 1], [121, 14, 1], [116, 20, 1], [121, 26, 1], [4, 22, 1], [4, 14, 1]]) { SITE.trees.push([x + ox, y + oy, 1.9 * s]); const t = new THREE.CylinderGeometry(0.18 * s, 0.25 * s, 2.6 * s, 7); t.translate(X(x + ox), 0.8 * s, Z(y + oy)); tr.push(t); const c = new THREE.IcosahedronGeometry(1.9 * s, 1); c.translate(X(x + ox), 3.3 * s, Z(y + oy)); lf.push(c); } scene.add(mesh(tr, M.trunk), mesh(lf, OUT.crown)); }
 
 /** Corner points of a way through the building, at the present height of each floor. */
 export function wayPoints(path) {
