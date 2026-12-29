@@ -259,6 +259,11 @@ if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e
 // "Open sheet" on a part inside the model
 addEventListener('message', (e) => { if (!frame || e.source !== frame.contentWindow || typeof e.data?.sheet !== 'string') return; for (const g in SHEETS) for (const [t, f] of Object.entries(SHEETS[g][1])) if (f.startsWith(e.data.sheet + '_')) view(sheetPath(g, f), `${g}: ${t}`); });
 
+/* ---------- Robots ---------- */
+const startTeam = () => { const f = el('iframe', { src: 'diagrams/robots/?embed', title: 'Interactive 3D simulation of the hospital robots' }); f.onload = () => $('#team img')?.remove(); $('#team').append(f); };
+if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); startTeam(); } }, { rootMargin: '300px 0px' }).observe($('#team')); else startTeam();
+$$('#robot-send button').forEach((b) => { b.onclick = () => $('#team iframe')?.contentWindow.postMessage({ send: b.dataset.send }, '*'); });
+
 /* ---------- Diagrams and viewer ---------- */
 // A card shows one part of the diagram up close: [name, what it shows, icon, file, zoom, place]. On hover it moves back to the whole diagram, a click opens it.
 [['Use cases', 'Who does what', 'users', 'analysis/use_case_diagram', 2.1, '4% 12%'], ['Context', 'What goes in and out', 'swap', 'analysis/context_diagram', 1.9, '50% 50%'], ['Data flow', 'Where the data is kept', 'db', 'analysis/dfd_level1', 2, '44% 20%'],

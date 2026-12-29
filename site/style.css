@@ -1,7 +1,7 @@
 /* HMS showcase. The coloured lines are the wayfinding lines painted on a hospital floor. */
 :root{
   --navy:#091420;--navy2:#13243A;--teal:#00C9A7;--teal-dark:#007A66;--surface:#F4F6F8;--border:#DCE1E7;--outline:#8C95A1;--text:#0F1B2A;--muted:#5B6470;
-  --emergency:#E5484D;--corridors:#00C9A7;--laboratory:#E9B116;--reception:#3E7BFA;--server-room:#8B6CF6;--security:#F07F2E;--building:#62B13C;--records:#8C95A1;
+  --emergency:#E5484D;--corridors:#00C9A7;--laboratory:#E9B116;--reception:#3E7BFA;--server-room:#8B6CF6;--security:#F07F2E;--building:#62B13C;--robots:#E56AA6;--records:#8C95A1;
   --card:#fff;--hover:#EAEEF3;--off:#E3E7EC;--off-text:#6A727D;--panel:#091420;--panel-hover:#13243A;--on:#091420;--on-text:#fff;--link:#A9B2BD;--on-way:#D5F7F0;--stop:#C4262E;
   --high:#FDE7E8;--high-text:#8E1B21;--medium:#FFF1D6;--medium-text:#8A5300;--arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%230F1B2A' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
   color-scheme:light;--rail:128px;--gap:clamp(16px,4vw,48px)
@@ -141,10 +141,11 @@ figcaption{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:
 .model{position:relative;background:var(--navy);border-radius:6px;overflow:hidden;height:min(82vh,760px)}
 .model img,.model iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
 .under{margin-top:16px}
+#watering{scroll-margin-top:24px}.wiring{display:block;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#f7fafb}.wiring:hover{border-color:var(--teal)}.wiring img{width:100%}
 #systems{scroll-margin-top:24px}.sub{color:var(--muted);margin:-6px 0 16px}#system-pick{margin-bottom:16px}#system-pick button{gap:9px}
 #sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px;margin-top:28px}
 .sheet{display:grid;gap:8px;padding:0;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:zoom-in}.sheet img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:6px;background:#fff;transition:border-color .15s}.sheet:hover img{border-color:var(--teal)}.sheet span{display:flex;gap:10px;font-weight:600;line-height:1.3}.sheet b{color:var(--muted);font-weight:400}
-main h3+div,main h3+ul{margin-top:0}#building h3,#records h3{margin:40px 0 12px}
+main h3+div,main h3+ul{margin-top:0}#building h3,#robots h3,#records h3{margin:40px 0 12px}
 .group{display:grid;grid-template-columns:150px 1fr;gap:4px 24px;padding:10px 0;border-top:1px solid var(--border);align-items:center}
 .group b{display:flex;align-items:center;gap:10px;font-weight:600}.group b .ic{color:var(--teal-dark)}
 .group div{display:flex;flex-wrap:wrap;gap:0 24px}
