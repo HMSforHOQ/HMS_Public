@@ -12,7 +12,7 @@
 | **Database** | MySQL 8: 25 tables, 17 triggers, 8 procedures and functions, 5 views |
 | **Tests** | 189 automated checks, 171 of them end to end on a real database |
 | **Network** | 3 floors, 12 VLANs, OSPF and RIPv2, wireless with WPA2, tested in Cisco Packet Tracer |
-| **Building** | 32 drawing sheets and an interactive 3D model, all made from the same data |
+| **Building** | 33 drawing sheets and an interactive 3D model, all made from the same data |
 
 > Student project with sample data only. Not for real patients, and the drawings are not for construction.
 
@@ -36,7 +36,7 @@ Floor 1 also has eight smart devices (cameras, smoke detector, siren, server roo
 [![Floor 1 with every network device in its room](diagrams/network/network_3d_floor1.webp)](diagrams/network/network_3d.webp)
 
 ### Building and 3D model
-Architectural, ways of people and goods, structural, electrical, mechanical, civil, fire and network sheets: [all 32 sheets (PDF)](diagrams/building/HMS_Building_Drawings.pdf). They include a climate study for Qatif and solar panels on the roof and over the parking, about 190 kW. The [3D model](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/) opens in the browser, shows the network and finds the shortest way between two rooms. A [second model](https://hmsforhoq.github.io/HMS_Public/diagrams/building/systems/) shows what is inside the walls: structure, power, air, water, gases, network and fire safety.
+Architectural, ways of people and goods, structural, electrical, mechanical, civil, fire and network sheets: [all 33 sheets (PDF)](diagrams/building/HMS_Building_Drawings.pdf). They include a climate study for Qatif and solar panels on the roof and over the parking, about 190 kW, and solar cells in the glass of two windows and both entrance roofs. The [3D model](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/) opens in the browser, shows the network and finds the shortest way between two rooms. A [second model](https://hmsforhoq.github.io/HMS_Public/diagrams/building/systems/) shows what is inside the walls: structure, power, air, water, gases, network and fire safety.
 
 [![3D model](media/screenshots/building_3d.jpg)](https://hmsforhoq.github.io/HMS_Public/diagrams/building/3d/)
 

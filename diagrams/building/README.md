@@ -10,13 +10,13 @@ Student concept design. It is not for construction: a licensed engineer must che
 | `civil/` | C-01 site plan, levels and drainage |
 | `structural/` | S-01 foundations, S-02 floor framing |
 | `mechanical/` | M-01 to M-03 air conditioning, water and medical gases, M-04 medical gas diagram |
-| `electrical/` | E-01 to E-03 lighting and power, E-04 single line diagram, E-05 solar power |
+| `electrical/` | E-01 to E-03 lighting and power, E-04 single line diagram, E-05 solar power, E-06 glass with solar cells |
 | `fire/` | F-01 to F-03 fire walls, smoke barrier, ways out, sprinklers and detectors |
 | `network/` | N-01 to N-03 network points, cables and access points, N-04 riser diagram |
 | `3d/index.html` | Interactive 3D model. Open it in a browser; it works without internet |
 | `systems/index.html` | 3D model of what is inside the walls, for all eight disciplines. Click a part to see its data and its sheet |
 
-`HMS_Building_Drawings.pdf` has all 32 sheets on A3.
+`HMS_Building_Drawings.pdf` has all 33 sheets on A3.
 
 ## Changes after the review of an architect
 
@@ -25,6 +25,7 @@ Student concept design. It is not for construction: a licensed engineer must che
 - Nurse stations are open counters on the corridor, with a drug room and a supply store.
 - Visitors have their own toilets beside the clinics.
 - Solar panels cover more of the roof and two roofs over the parking: about 190 kW.
+- Two south windows and the roofs over both entrances have solar cells in the glass: about 7 kW more.
 
 The climate and solar figures are first estimates. The sheets name the values that are assumptions.
 
@@ -39,7 +40,7 @@ node building.js                      # checks the plan and the walking distance
 node design.js                        # checks the screens, the garden, the logo and the ways
 node fire.js                          # checks the ways out, hose cabinets and smoke compartments
 node climate.js                       # solar power, heat and humidity; checks the solar tables
-node drawings.js sheets.html          # 32 SVG sheets, and one HTML file to print as a PDF
+node drawings.js sheets.html          # 33 SVG sheets, and one HTML file to print as a PDF
 node build3d.js                       # 3d/index.html
 node build-systems.js                 # systems/index.html
 node thumbs.js                        # small pictures of the sheets for the website, needs Microsoft Edge

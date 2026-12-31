@@ -131,6 +131,10 @@ const solar = [];
 for (let x = 15; x < 67; x += 2.6) for (const y of [1.2, 4]) solar.push([x, y, x + 2.3, y + 1.8]);
 for (let x = 56; x < 67; x += 2.6) for (const y of [9.9, 12.7, 15.5]) solar.push([x, y, x + 2.3, y + 1.8]);
 // Parking roofs in metres of the site plan (C-01), where the building stands at 28,30: [x0, y0, x1, y1]. low, high = height of the south and the north edge above the ground.
+// Glass with solar cells: the two windows of floor 1 in the south, and the roofs over both entrances: [name, x0, y0, x1, y1, underside, top]. Sheet E-06.
+const solarGlass = { windows: [10.5, 17.5], roofs: [['Main entrance', 0.5, -2.6, 6.5, 0, 3, 3.3], ['Ambulance entrance', 48, -5, 57, 0, 3.3, 3.6]] };
+/** The cells in a pane of w x h metres, as [x, y, size] from its corner. A cell is 0.182 m; the free glass between the cells is as large as the cells. */
+const solarCells = (w, h) => { const c = 0.182, p = 0.257, nx = Math.floor((w - 0.08) / p), ny = Math.floor((h - 0.08) / p), o = []; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) o.push([(w - nx * p + p - c) / 2 + i * p, (h - ny * p + p - c) / 2 + j * p, c]); return o; };
 const canopy = { low: 2.6, high: 3.2, roofs: [[19, 1.5, 94, 6.5], [19, 12.9, 94, 17.9]] };
 
 // Walking routes of app/src/hms/db/sql/04_map.sql, drawn on the plan. Same names as the corridor table.
@@ -227,6 +231,7 @@ function windows(f) {
   }
   // courtyard glass stands between the columns; the garden doors of floor 1 take the place of a window
   for (const x of [32.5, 36.85, 40.15, 43.85, 47.15, 51.5]) for (const y of [9.3, 17.7]) if (!f.rooms.some(m => m.doors.some(k => k[1] === y && Math.abs(k[0] - x) < 1.5 + k[2] / 2))) res.push({ x, y, w: 3, h: true });
+  if (f.n === 1) for (const w of res) if (w.h && w.y === 0 && solarGlass.windows.includes(w.x)) w.pv = true;
   return res;
 }
 /** Columns stand on every crossing of the grid. The core walls stand in for the two columns of grid 5 between rows C and D. */
@@ -293,5 +298,5 @@ function check() {
 }
 /** Where the sink of a room stands along the corridor wall: near the west corner, or the east one when a door is there. */
 const sinkX = m => { const at = x => m.doors.some(d => (d[1] === m.y0 || d[1] === m.y1) && Math.abs(d[0] - x) < d[2] / 2 + 0.2), w = m.x0 + 0.8, e = m.x1 - 0.8; return at(w) && !at(e) ? e : w; };
-module.exports = { W, D, STOREY, WALL, EXT, GX, GY, floors, courtyard, roofUnits, solar, canopy, places, route, length, vlans, devices, smartVlans, smart, cableLength, walls, windows, columns, swing, hinge, leaves, sinkX, area, check };
+module.exports = { W, D, STOREY, WALL, EXT, GX, GY, floors, courtyard, roofUnits, solar, canopy, solarGlass, solarCells, places, route, length, vlans, devices, smartVlans, smart, cableLength, walls, windows, columns, swing, hinge, leaves, sinkX, area, check };
 if (require.main === module) { const c = check(); console.log(c.problems.length ? c.problems.join('\n') : `plan is consistent; ${c.map.length} map distances checked`); console.log('longest cable', Math.max(...[...devices, ...smart].filter(v => v.port).map(cableLength)), 'm'); process.exitCode = c.problems.length ? 1 : 0; }

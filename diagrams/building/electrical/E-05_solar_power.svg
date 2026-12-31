@@ -188,14 +188,19 @@
 <rect x="137.57" y="91.22" width="3.6" height="3.6" fill="#17345C" stroke="#fff" stroke-width="0.12" />
 <rect x="141.32" y="94.97" width="3.6" height="3.6" fill="#17345C" stroke="#fff" stroke-width="0.12" />
 <rect x="141.32" y="91.22" width="3.6" height="3.6" fill="#17345C" stroke="#fff" stroke-width="0.12" />
+<rect x="46.75" y="73" width="9" height="3.9" fill="#00C9A7" stroke="#091420" stroke-width="0.25" />
+<rect x="118" y="73" width="13.5" height="7.5" fill="#00C9A7" stroke="#091420" stroke-width="0.25" />
+<rect x="59.05" y="72.4" width="5.4" height="1.2" fill="#00C9A7" stroke="#091420" stroke-width="0.2" />
+<rect x="69.55" y="72.4" width="5.4" height="1.2" fill="#00C9A7" stroke="#091420" stroke-width="0.2" />
+<text x="88.75" y="85" font-size="2.3" fill="#091420" text-anchor="middle" font-weight="700">Green: glass with solar cells, 7.4 kW, sheet E-06</text>
 <text x="98.5" y="30.7" font-size="2.1" fill="#5B6470" text-anchor="middle">Air units and chillers</text>
 <text x="109" y="53.5" font-size="2.2" fill="#2F5D23" text-anchor="middle">Courtyard</text>
 <text x="88.75" y="104.5" font-size="2.6" fill="#091420" text-anchor="middle" font-weight="700">Visitor parking: 142 kW on two solar roofs</text>
-<text x="88.75" y="77.8" font-size="2.6" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Roof: 48 kW, 55 tables</text>
+<text x="98.5" y="62.5" font-size="2.6" fill="#091420" text-anchor="middle" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="0.7" stroke-linejoin="round">Roof: 48 kW, 55 tables</text>
 <text x="176" y="20" font-size="3.4" fill="#091420" text-anchor="start" font-weight="700">How it is connected</text>
 <rect x="190" y="26" width="62" height="13" fill="#EAF0F9" stroke="#17345C" stroke-width="0.35" rx="0.8"/>
 <text x="221" y="31.85" font-size="2.5" fill="#091420" text-anchor="middle" font-weight="700">Panels</text>
-<text x="221" y="35.05" font-size="2" fill="#5B6470" text-anchor="middle">190 kW at full sun</text>
+<text x="221" y="35.05" font-size="2" fill="#5B6470" text-anchor="middle">197 kW at full sun</text>
 <line x1="221" y1="39" x2="221" y2="45" stroke="#007A66" stroke-width="0.6"/>
 <rect x="190" y="45" width="62" height="13" fill="#fff" stroke="#C9353A" stroke-width="0.35" rx="0.8"/>
 <text x="221" y="50.85" font-size="2.5" fill="#091420" text-anchor="middle" font-weight="700">DC switch and fuses</text>
@@ -230,41 +235,41 @@
 <text x="22" y="162.3" font-size="2.2" fill="#5B6470" text-anchor="end">30</text>
 <line x1="24" y1="146" x2="168" y2="146" stroke="#C9D0D8" stroke-width="0.15"/>
 <text x="22" y="146.8" font-size="2.2" fill="#5B6470" text-anchor="end">40</text>
-<rect x="25.5" y="179.7" width="9" height="28.3" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="30" y="178.5" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">18</text>
+<rect x="25.5" y="178.83" width="9" height="29.17" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="30" y="177.63" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">19</text>
 <text x="30" y="212" font-size="2.3" fill="#091420" text-anchor="middle">Jan</text>
-<rect x="37.5" y="177.59" width="9" height="30.41" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="42" y="176.39" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">20</text>
+<rect x="37.5" y="176.68" width="9" height="31.32" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="42" y="175.48" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">20</text>
 <text x="42" y="212" font-size="2.3" fill="#091420" text-anchor="middle">Feb</text>
-<rect x="49.5" y="168.12" width="9" height="39.88" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="54" y="166.92" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">26</text>
+<rect x="49.5" y="166.97" width="9" height="41.03" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="54" y="165.77" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">26</text>
 <text x="54" y="212" font-size="2.3" fill="#091420" text-anchor="middle">Mar</text>
-<rect x="61.5" y="164.08" width="9" height="43.92" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="66" y="162.88" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">28</text>
+<rect x="61.5" y="162.87" width="9" height="45.13" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="66" y="161.67" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">29</text>
 <text x="66" y="212" font-size="2.3" fill="#091420" text-anchor="middle">Apr</text>
-<rect x="73.5" y="159.5" width="9" height="48.5" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="78" y="158.3" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">31</text>
+<rect x="73.5" y="158.3" width="9" height="49.7" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="78" y="157.1" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">32</text>
 <text x="78" y="212" font-size="2.3" fill="#091420" text-anchor="middle">May</text>
-<rect x="85.5" y="160.11" width="9" height="47.89" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="90" y="158.91" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">31</text>
+<rect x="85.5" y="159.02" width="9" height="48.98" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="90" y="157.82" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">32</text>
 <text x="90" y="212" font-size="2.3" fill="#091420" text-anchor="middle">Jun</text>
-<rect x="97.5" y="159.15" width="9" height="48.85" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="102" y="157.95" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">32</text>
+<rect x="97.5" y="157.99" width="9" height="50.01" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="102" y="156.79" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">32</text>
 <text x="102" y="212" font-size="2.3" fill="#091420" text-anchor="middle">Jul</text>
-<rect x="109.5" y="161.58" width="9" height="46.42" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="114" y="160.38" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">30</text>
+<rect x="109.5" y="160.33" width="9" height="47.67" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="114" y="159.13" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">31</text>
 <text x="114" y="212" font-size="2.3" fill="#091420" text-anchor="middle">Aug</text>
-<rect x="121.5" y="167.6" width="9" height="40.4" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="126" y="166.4" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">26</text>
+<rect x="121.5" y="166.44" width="9" height="41.56" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="126" y="165.24" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">27</text>
 <text x="126" y="212" font-size="2.3" fill="#091420" text-anchor="middle">Sep</text>
-<rect x="133.5" y="172.6" width="9" height="35.4" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="138" y="171.4" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">23</text>
+<rect x="133.5" y="171.55" width="9" height="36.45" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="138" y="170.35" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">24</text>
 <text x="138" y="212" font-size="2.3" fill="#091420" text-anchor="middle">Oct</text>
-<rect x="145.5" y="179.44" width="9" height="28.56" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="150" y="178.24" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">18</text>
+<rect x="145.5" y="178.57" width="9" height="29.43" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="150" y="177.37" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">19</text>
 <text x="150" y="212" font-size="2.3" fill="#091420" text-anchor="middle">Nov</text>
-<rect x="157.5" y="181.29" width="9" height="26.71" fill="#00C9A7" stroke="none" stroke-width="0" />
-<text x="162" y="180.09" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">17</text>
+<rect x="157.5" y="180.46" width="9" height="27.54" fill="#00C9A7" stroke="none" stroke-width="0" />
+<text x="162" y="179.26" font-size="2.4" fill="#091420" text-anchor="middle" font-weight="700">18</text>
 <text x="162" y="212" font-size="2.3" fill="#091420" text-anchor="middle">Dec</text>
 <text x="190" y="134" font-size="3.4" fill="#091420" text-anchor="start" font-weight="700">What it gives</text>
 <rect x="190" y="138" width="114" height="4.8" fill="#091420" stroke="#091420" stroke-width="0.15" />
@@ -275,29 +280,31 @@
 <rect x="190" y="147.2" width="114" height="4.4" fill="#F4F6F8" stroke="none" stroke-width="0" />
 <text x="191" y="150.6" font-size="2.4" fill="#091420" text-anchor="start">Panels now, roof and parking</text>
 <text x="265" y="150.6" font-size="2.4" fill="#091420" text-anchor="start">48 + 142 = 190 kW</text>
-<text x="191" y="155" font-size="2.4" fill="#091420" text-anchor="start">Highest demand of the building</text>
-<text x="265" y="155" font-size="2.4" fill="#091420" text-anchor="start">467 kW</text>
+<text x="191" y="155" font-size="2.4" fill="#091420" text-anchor="start">Glass with solar cells, sheet E-06</text>
+<text x="265" y="155" font-size="2.4" fill="#091420" text-anchor="start">7.4 kW</text>
 <rect x="190" y="156" width="114" height="4.4" fill="#F4F6F8" stroke="none" stroke-width="0" />
-<text x="191" y="159.4" font-size="2.4" fill="#091420" text-anchor="start">Part of that demand at full sun</text>
-<text x="265" y="159.4" font-size="2.4" fill="#091420" text-anchor="start">36%</text>
-<text x="191" y="163.8" font-size="2.4" fill="#091420" text-anchor="start">Solar electricity in a year</text>
-<text x="265" y="163.8" font-size="2.4" fill="#091420" text-anchor="start">300 MWh</text>
+<text x="191" y="159.4" font-size="2.4" fill="#091420" text-anchor="start">Highest demand of the building</text>
+<text x="265" y="159.4" font-size="2.4" fill="#091420" text-anchor="start">467 kW</text>
+<text x="191" y="163.8" font-size="2.4" fill="#091420" text-anchor="start">Part of that demand at full sun</text>
+<text x="265" y="163.8" font-size="2.4" fill="#091420" text-anchor="start">36%</text>
 <rect x="190" y="164.8" width="114" height="4.4" fill="#F4F6F8" stroke="none" stroke-width="0" />
-<text x="191" y="168.2" font-size="2.4" fill="#091420" text-anchor="start">Electricity the building needs in a year</text>
-<text x="265" y="168.2" font-size="2.4" fill="#091420" text-anchor="start">about 2,252 MWh</text>
-<text x="191" y="172.6" font-size="2.4" fill="#091420" text-anchor="start">Part of the year that is solar</text>
-<text x="265" y="172.6" font-size="2.4" fill="#091420" text-anchor="start">about 13%</text>
+<text x="191" y="168.2" font-size="2.4" fill="#091420" text-anchor="start">Solar electricity in a year</text>
+<text x="265" y="168.2" font-size="2.4" fill="#091420" text-anchor="start">308 MWh</text>
+<text x="191" y="172.6" font-size="2.4" fill="#091420" text-anchor="start">Electricity the building needs in a year</text>
+<text x="265" y="172.6" font-size="2.4" fill="#091420" text-anchor="start">about 2,252 MWh</text>
 <rect x="190" y="173.6" width="114" height="4.4" fill="#F4F6F8" stroke="none" stroke-width="0" />
-<text x="191" y="177" font-size="2.4" fill="#091420" text-anchor="start">Money saved in a year</text>
-<text x="265" y="177" font-size="2.4" fill="#091420" text-anchor="start">about 105 thousand riyals</text>
-<rect x="190" y="138" width="114" height="40" fill="none" stroke="#C9D0D8" stroke-width="0.15" />
-<text x="190" y="188" font-size="3.4" fill="#091420" text-anchor="start" font-weight="700">How it is worked out</text>
-<text x="190" y="194" font-size="2.2" fill="#091420" text-anchor="start">Sun on flat ground: 2,030 kWh/m² a year, measured in Dhahran. The months follow the height of the sun.</text>
-<text x="190" y="198" font-size="2.2" fill="#091420" text-anchor="start">78% is left after heat, dust, cables and inverters. This is an assumption.</text>
-<text x="190" y="202" font-size="2.2" fill="#091420" text-anchor="start">Panels: 0.21 kW/m². 90% of each parking roof is covered.</text>
-<text x="190" y="206" font-size="2.2" fill="#091420" text-anchor="start">The building runs at 55% of its highest demand on average. This is an assumption.</text>
-<text x="190" y="210" font-size="2.2" fill="#091420" text-anchor="start">Price: 35 halalas for a kWh above 6,000 kWh in a month, private hospitals, from 1 January 2027.</text>
-<text x="190" y="214" font-size="2.2" fill="#091420" text-anchor="start">Not counted: the price of the panels and the pay for electricity that goes to the network.</text>
+<text x="191" y="177" font-size="2.4" fill="#091420" text-anchor="start">Part of the year that is solar</text>
+<text x="265" y="177" font-size="2.4" fill="#091420" text-anchor="start">about 14%</text>
+<text x="191" y="181.4" font-size="2.4" fill="#091420" text-anchor="start">Money saved in a year</text>
+<text x="265" y="181.4" font-size="2.4" fill="#091420" text-anchor="start">about 108 thousand riyals</text>
+<rect x="190" y="138" width="114" height="44.4" fill="none" stroke="#C9D0D8" stroke-width="0.15" />
+<text x="190" y="191" font-size="3.4" fill="#091420" text-anchor="start" font-weight="700">How it is worked out</text>
+<text x="190" y="197" font-size="2.2" fill="#091420" text-anchor="start">Sun on flat ground: 2,030 kWh/m² a year, measured in Dhahran. The months follow the height of the sun.</text>
+<text x="190" y="201" font-size="2.2" fill="#091420" text-anchor="start">78% is left after heat, dust, cables and inverters. This is an assumption.</text>
+<text x="190" y="205" font-size="2.2" fill="#091420" text-anchor="start">Panels: 0.21 kW/m². 90% of each parking roof is covered. The glass is worked out on sheet E-06.</text>
+<text x="190" y="209" font-size="2.2" fill="#091420" text-anchor="start">The building runs at 55% of its highest demand on average. This is an assumption.</text>
+<text x="190" y="213" font-size="2.2" fill="#091420" text-anchor="start">Price: 35 halalas for a kWh above 6,000 kWh in a month, private hospitals, from 1 January 2027.</text>
+<text x="190" y="217" font-size="2.2" fill="#091420" text-anchor="start">Not counted: the price of the panels and the pay for electricity that goes to the network.</text>
 <text x="14" y="226" font-size="3.4" fill="#091420" text-anchor="start" font-weight="700">Notes</text>
 <text x="14" y="232" font-size="2.4" fill="#091420" text-anchor="start">Parking roofs are 2.60 m high in the south and 3.20 m in the north. They also shade 60 cars.</text>
 <text x="14" y="236.2" font-size="2.4" fill="#091420" text-anchor="start">Dust: wash with little water early in the morning, every two weeks, and after each dust storm.</text>
@@ -332,29 +339,31 @@
 <text x="350" y="163.5" font-size="2.2" fill="#5B6470" text-anchor="start">Revisions of the set</text>
 <text x="350" y="169" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">1</text>
 <text x="354" y="169" font-size="2.3" fill="#091420" text-anchor="start">First set: 16 sheets</text>
-<text x="350" y="174.8" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">2</text>
-<text x="354" y="174.8" font-size="2.3" fill="#091420" text-anchor="start">Storeys of 4.50 m, isolation room,</text>
-<text x="354" y="178.2" font-size="2.3" fill="#091420" text-anchor="start">fire, gas, power, roof: 24 sheets</text>
-<text x="350" y="184" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">3</text>
-<text x="354" y="184" font-size="2.3" fill="#091420" text-anchor="start">Screens, garden, ways of people</text>
-<text x="354" y="187.4" font-size="2.3" fill="#091420" text-anchor="start">and goods: 30 sheets</text>
-<text x="350" y="193.2" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">4</text>
-<text x="354" y="193.2" font-size="2.3" fill="#091420" text-anchor="start">Smart devices on floor 1:</text>
-<text x="354" y="196.6" font-size="2.3" fill="#091420" text-anchor="start">sheets N-01 and N-04</text>
-<text x="350" y="202.4" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">5</text>
-<text x="354" y="202.4" font-size="2.3" fill="#091420" text-anchor="start">Columns clear of doors and windows,</text>
-<text x="354" y="205.8" font-size="2.3" fill="#091420" text-anchor="start">exit doors open outwards, a corridor</text>
-<text x="354" y="209.2" font-size="2.3" fill="#091420" text-anchor="start">door for every room</text>
-<text x="350" y="215" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">6</text>
-<text x="354" y="215" font-size="2.3" fill="#091420" text-anchor="start">Single doors next to the corner,</text>
-<text x="354" y="218.4" font-size="2.3" fill="#091420" text-anchor="start">open against the side wall</text>
-<text x="350" y="224.2" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">7</text>
-<text x="354" y="224.2" font-size="2.3" fill="#091420" text-anchor="start">Logo on the south wall: sheet A-04</text>
-<text x="350" y="230" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">8</text>
-<text x="354" y="230" font-size="2.3" fill="#091420" text-anchor="start">Architect's review: dressing room at</text>
-<text x="354" y="233.4" font-size="2.3" fill="#091420" text-anchor="start">the emergency, fewer windows, visitor</text>
-<text x="354" y="236.8" font-size="2.3" fill="#091420" text-anchor="start">WC, open nurse stations; solar power</text>
-<text x="354" y="240.2" font-size="2.3" fill="#091420" text-anchor="start">and climate: 32 sheets</text>
+<text x="350" y="174.1" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">2</text>
+<text x="354" y="174.1" font-size="2.3" fill="#091420" text-anchor="start">Storeys of 4.50 m, isolation room,</text>
+<text x="354" y="177.4" font-size="2.3" fill="#091420" text-anchor="start">fire, gas, power, roof: 24 sheets</text>
+<text x="350" y="182.5" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">3</text>
+<text x="354" y="182.5" font-size="2.3" fill="#091420" text-anchor="start">Screens, garden, ways of people</text>
+<text x="354" y="185.8" font-size="2.3" fill="#091420" text-anchor="start">and goods: 30 sheets</text>
+<text x="350" y="190.9" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">4</text>
+<text x="354" y="190.9" font-size="2.3" fill="#091420" text-anchor="start">Smart devices on floor 1:</text>
+<text x="354" y="194.2" font-size="2.3" fill="#091420" text-anchor="start">sheets N-01 and N-04</text>
+<text x="350" y="199.3" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">5</text>
+<text x="354" y="199.3" font-size="2.3" fill="#091420" text-anchor="start">Columns clear of doors and windows,</text>
+<text x="354" y="202.6" font-size="2.3" fill="#091420" text-anchor="start">exit doors open outwards, a corridor</text>
+<text x="354" y="205.9" font-size="2.3" fill="#091420" text-anchor="start">door for every room</text>
+<text x="350" y="211" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">6</text>
+<text x="354" y="211" font-size="2.3" fill="#091420" text-anchor="start">Single doors next to the corner,</text>
+<text x="354" y="214.3" font-size="2.3" fill="#091420" text-anchor="start">open against the side wall</text>
+<text x="350" y="219.4" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">7</text>
+<text x="354" y="219.4" font-size="2.3" fill="#091420" text-anchor="start">Logo on the south wall: sheet A-04</text>
+<text x="350" y="224.5" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">8</text>
+<text x="354" y="224.5" font-size="2.3" fill="#091420" text-anchor="start">Architect's review: dressing room at</text>
+<text x="354" y="227.8" font-size="2.3" fill="#091420" text-anchor="start">the emergency, fewer windows, visitor</text>
+<text x="354" y="231.1" font-size="2.3" fill="#091420" text-anchor="start">WC, open nurse stations; solar power</text>
+<text x="354" y="234.4" font-size="2.3" fill="#091420" text-anchor="start">and climate: 32 sheets</text>
+<text x="350" y="239.5" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">9</text>
+<text x="354" y="239.5" font-size="2.3" fill="#091420" text-anchor="start">Glass with solar cells: 33 sheets</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>
