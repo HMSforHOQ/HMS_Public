@@ -81,7 +81,7 @@ function captionsAt(p) {
 }
 function size() {
   const w = canvas.clientWidth, h = canvas.clientHeight; look.size(w, h); camera.aspect = w / h;
-  if (w > 900) camera.setViewOffset(w, h, -w * 0.19, -h * 0.02, w, h); else camera.setViewOffset(w, h, 0, h * 0.13, w, h);
+  if (w > 900) camera.setViewOffset(w, h, w * (document.documentElement.dir === 'rtl' ? 0.19 : -0.19), -h * 0.02, w, h); else camera.setViewOffset(w, h, 0, h * 0.13, w, h);
   [...wires, trunk].forEach(o => o.material.resolution.set(w, h)); camera.updateProjectionMatrix(); dirty = true;
 }
 let now = 0, before = 0, dirty = true; signReady.then(() => { dirty = true; }); const goal = () => clamp(-film.getBoundingClientRect().top / (film.offsetHeight - innerHeight));

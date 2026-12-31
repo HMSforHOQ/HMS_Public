@@ -23,7 +23,8 @@ export const SITE = { cars: [], trees: [], carBlocks: [], crowns: null };
 const PART = { bed: M.bed, couch: M.bed, ortable: M.pillow, desk: M.wood, table: M.wood, counter: M.wood, bench: M.metal, shelf: M.metal, cart: M.metal, scanner: M.wc, chair: M.chair, rack: M.rack, wc: M.wc, basin: M.wc, mat: M.chair };
 export const roomMeshes = [], floors = [];
 
-export function label(text, color = '#091420', size = 1) {
+export function label(name, color = '#091420', size = 1) {
+  const text = window.tr ? window.tr(name) : name;      // the website has an Arabic version
   const c = document.createElement('canvas'), k = c.getContext('2d'), f = '600 44px Segoe UI, Arial'; k.font = f; const w = Math.ceil(k.measureText(text).width) + 36; c.width = w; c.height = 68;
   k.font = f; k.fillStyle = 'rgba(255,255,255,.93)'; k.beginPath(); k.roundRect(0, 0, w, 68, 16); k.fill(); k.fillStyle = color; k.textBaseline = 'middle'; k.fillText(text, 18, 36);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(w / 68 * 1.25 * size, 1.25 * size, 1); s.renderOrder = 10; return s;

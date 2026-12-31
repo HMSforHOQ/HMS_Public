@@ -144,7 +144,8 @@ D.floors.forEach((f, i) => {
   const MORE = { water: row('From', 'Water tank, 90 m³'), power: row('From', 'Transformer and generators'), oxygen: row('From', 'Oxygen and gas plant'), sewer: row('Slope', '1:80') + row('To', 'Public road'), rain: row('Slope', '1:150') + row('To', 'Public road') };
   for (const p of S.pipes) run(store('civil', p.kind, 1), p.pts.map(([x, y]) => [x - S.bx, y - S.by, -1.2]), 0.35, tint('civil', p.kind), 20, c(LAYERS.civil[p.kind][0], MORE[p.kind])); for (const [x, y] of S.manholes) block(store('civil', 'sewer', 1), 'unit', x - S.bx - 0.7, y - S.by - 0.7, x - S.bx + 0.7, y - S.by + 0.7, -1.7, 0, 0xb98050, 40, c('Manhole', row('Line', 'Sewer')));
 }
-function label(text, size = 1) {
+function label(name, size = 1) {
+  const text = window.tr ? window.tr(name) : name;
   const c = document.createElement('canvas'), k = c.getContext('2d'), f = '600 44px Segoe UI, Arial'; k.font = f; const w = Math.ceil(k.measureText(text).width) + 36; c.width = w; c.height = 68; k.font = f; k.fillStyle = 'rgba(255,255,255,.94)'; k.beginPath(); k.roundRect(0, 0, w, 68, 16); k.fill(); k.fillStyle = '#091420'; k.textBaseline = 'middle'; k.fillText(text, 18, 36);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(w / 68 * 1.25 * size, 1.25 * size, 1); s.renderOrder = 10; return s;
 }

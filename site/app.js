@@ -6,16 +6,17 @@ const icon = (k) => { const s = svg('svg', { class: 'ic', 'aria-hidden': 'true' 
 const css = (n) => getComputedStyle(document.documentElement).getPropertyValue('--' + n).trim();
 
 /* ---------- Floor lines: from each directory row, down the left side, to its department ---------- */
-const links = $$('.directory a');
+const links = $$('.directory a'), rtl = document.documentElement.dir === 'rtl';      // Arabic: the lines are drawn as in English, and the style sheet mirrors them
 $$('[data-line]').forEach((e) => e.style.setProperty('--c', `var(--${e.dataset.line})`));
 function drawLines() {
   const box = $('#lines'), page = $('#page').getBoundingClientRect();
+  const near = (b) => rtl ? page.right - b.right : b.left - page.left;
   box.replaceChildren(); lines = [];
   if (innerWidth <= 900) return;
   const n = links.length, pitch = 11, x0 = 30, lane = (i) => x0 + i * pitch, r = 14;
   const y = links.map((a) => { const b = a.getBoundingClientRect(); return b.top + b.height / 2 - page.top; });
-  const ends = links.map((a) => { const b = $('#' + a.dataset.line + ' h2').getBoundingClientRect(); return { x: b.left - page.left - 18, y: b.top + b.height / 2 - page.top }; });
-  const start = links[0].getBoundingClientRect().left - page.left + 8;
+  const ends = links.map((a) => { const b = $('#' + a.dataset.line + ' h2').getBoundingClientRect(); return { x: near(b) - 18, y: b.top + b.height / 2 - page.top }; });
+  const start = near(links[0].getBoundingClientRect()) + 8;
   links.forEach((a, i) => {
     const x = lane(i), e = ends[i];
     // Gaps where this line passes over lines that already turned off
@@ -164,10 +165,10 @@ $$('#screens button').forEach((b, i) => { b.dataset.k = Object.keys(SCREENS)[i];
 function setRole(r) {
   role = r; const ok = ROLES[r].split(' ');
   $$('#screens button').forEach((b) => { b.disabled = !ok.includes(b.dataset.k); b.title = b.disabled ? `Closed for this role: ${r}` : ''; $('.shut', b)?.remove(); if (b.disabled) { const s = icon('lock'); s.classList.add('shut'); b.append(s); } });
-  $$('#roles button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === r));
+  pressed($('#roles'), $(`#roles [data-role="${r}"]`));
   openScreen(ok[1]);
 }
-for (const r in ROLES) $('#roles').append(el('button', { type: 'button', onclick: () => setRole(r) }, icon(ROLE_ICON[r]), r));
+for (const r in ROLES) { const b = el('button', { type: 'button', onclick: () => setRole(r) }, icon(ROLE_ICON[r]), r); b.dataset.role = r; $('#roles').append(b); }
 setRole(role);
 
 /* ---------- Network ---------- */
@@ -232,10 +233,25 @@ function pickPoint(p, b, list) { pressed($('#findings'), b); $('#sec-msg').repla
 [['Fixed', 'check', FIXED], ['Still open', 'unlock', OPEN]].forEach(([t, k, l]) => { const b = el('button', { type: 'button' }, icon(k), `${t} (${l.length})`); b.onclick = () => findings(l, b); $('#sec-filter').append(b); });
 findings(FIXED, $('#sec-filter').firstChild);
 
+/* ---------- 3D frames ---------- */
+// A frame starts by itself shortly before it comes into view. The picture stays until it is ready, and messages wait for it.
+const frames = {};
+function frame(id, title, src, margin) {
+  const box = $('#' + id), f = frames[id] = { box, later: [] };
+  const start = () => { f.el = el('iframe', { src: src(), title }); f.el.onload = () => { f.ready = true; $('img', box)?.remove(); f.later.splice(0).forEach((d) => tell(id, d)); }; box.append(f.el); };
+  if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); start(); } }, { rootMargin: margin + 'px 0px' }).observe(box); else start();
+}
+function tell(id, data) { const f = frames[id]; if (f.ready) f.el.contentWindow.postMessage(data, '*'); else f.later.push(data); }
+const goTo = (target) => $(target).scrollIntoView({ behavior: calm ? 'instant' : 'smooth' });
+addEventListener('message', (e) => {
+  const id = Object.keys(frames).find((k) => frames[k].el?.contentWindow === e.source), d = e.data; if (!id || !d) return;
+  if (typeof d.sheet === 'string') { for (const g in SHEETS) for (const [t, f] of Object.entries(SHEETS[g][1])) if (f.startsWith(d.sheet + '_')) view(sheetPath(g, f), `${g}: ${t}`); }      // "Open sheet" on a part
+  if (typeof d.lab === 'string' && Object.hasOwn(MODELS, d.lab)) { pickModel(d.lab); goTo('#watering'); }      // a room with a monitor, or a card of the control room
+  if (id === 'control' && d.height > 0) frames.control.box.style.height = Math.min(d.height, 4000) + 'px';
+});
+
 /* ---------- Building ---------- */
-// The model starts by itself shortly before it comes into view. The picture stays until it is ready.
-const start3d = () => { const f = el('iframe', { src: 'diagrams/building/3d/?embed', title: 'Interactive 3D model of the hospital' }); f.onload = () => $('#model img')?.remove(); $('#model').append(f); };
-if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); start3d(); } }, { rootMargin: '700px 0px' }).observe($('#building')); else start3d();
+frame('model', 'Interactive 3D model of the hospital', () => 'diagrams/building/3d/?embed', 900);
 const SHEETS = { Architectural: ['architectural', { Cover: 'A-00_cover_and_list_of_sheets', 'Floor 1': 'A-01_floor_1_plan', 'Floor 2': 'A-02_floor_2_plan', 'Floor 3': 'A-03_floor_3_plan', 'Elevation and section': 'A-04_south_elevation_and_section', Roof: 'A-05_roof_plan', 'Wall and ceiling': 'A-06_wall_section_and_ceiling_space', 'Window screens': 'A-07_screens_on_the_sunny_sides', 'Courtyard garden': 'A-08_courtyard_garden' }],
   Ways: ['routes', { 'Floor 1': 'R-01_floor_1_ways_of_people_and_goods', 'Floor 2': 'R-02_floor_2_ways_of_people_and_goods', 'Floor 3': 'R-03_floor_3_ways_of_people_and_goods' }],
   Structural: ['structural', { Foundations: 'S-01_foundation_plan', 'Floor framing': 'S-02_floor_framing_floors_2_3_and_roof' }],
@@ -246,23 +262,19 @@ const SHEETS = { Architectural: ['architectural', { Cover: 'A-00_cover_and_list_
   Fire: ['fire', { 'Floor 1': 'F-01_floor_1_fire_plan', 'Floor 2': 'F-02_floor_2_fire_plan', 'Floor 3': 'F-03_floor_3_fire_plan' }] };
 const SHEET_ICON = { Architectural: 'plan', Ways: 'route', Structural: 'columns', Electrical: 'bolt', Mechanical: 'wind', Civil: 'hill', Network: 'net', Fire: 'flame' };
 // The second model shows the systems inside the walls. The buttons choose the system for the model and for the sheets below it.
-const inside = $('#inside'); let system = 'Mechanical', frame = null;
+let system = 'Mechanical';
 const sheetPath = (g, file) => `diagrams/building/${SHEETS[g][0]}/${file}.svg`;
 function pickSystem(g) {
   system = g; const id = SHEETS[g][0], list = SHEETS[g][1]; pressed($('#system-pick'), [...$('#system-pick').children].find((b) => b.dataset.system === g));
   $('#sheets').replaceChildren(...Object.keys(list).map((t) => el('button', { type: 'button', className: 'sheet', onclick: () => view(sheetPath(g, list[t]), `${g}: ${t}`) }, el('img', { src: `diagrams/building/thumbs/${list[t].slice(0, 4)}.webp`, width: 720, height: 509, loading: 'lazy', alt: '' }), el('span', {}, el('b', {}, list[t].slice(0, 4)), t))));
-  $('#inside-full').href = `diagrams/building/systems/?system=${id}`; frame?.contentWindow?.postMessage({ system: id }, '*');
+  $('#inside-full').href = `diagrams/building/systems/?system=${id}`; if (frames.inside.ready) tell('inside', { system: id });
 }
 for (const g in SHEETS) { const b = el('button', { type: 'button', onclick: () => pickSystem(g) }, icon(SHEET_ICON[g]), g); b.dataset.system = g; $('#system-pick').append(b); }
-const startInside = () => { frame = el('iframe', { src: `diagrams/building/systems/?embed&system=${SHEETS[system][0]}`, title: 'Interactive 3D model of the systems inside the building' }); frame.onload = () => pickSystem(system); inside.append(frame); };
-if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); startInside(); } }, { rootMargin: '500px 0px' }).observe(inside); else startInside();
-// "Open sheet" on a part inside the model
-addEventListener('message', (e) => { if (!frame || e.source !== frame.contentWindow || typeof e.data?.sheet !== 'string') return; for (const g in SHEETS) for (const [t, f] of Object.entries(SHEETS[g][1])) if (f.startsWith(e.data.sheet + '_')) view(sheetPath(g, f), `${g}: ${t}`); });
+frame('inside', 'Interactive 3D model of the systems inside the building', () => `diagrams/building/systems/?embed&system=${SHEETS[system][0]}`, 500);
 
 /* ---------- Robots ---------- */
-const startTeam = () => { const f = el('iframe', { src: 'diagrams/robots/?embed', title: 'Interactive 3D simulation of the hospital robots' }); f.onload = () => $('#team img')?.remove(); $('#team').append(f); };
-if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); startTeam(); } }, { rootMargin: '300px 0px' }).observe($('#team')); else startTeam();
-$$('#robot-send button').forEach((b) => { b.onclick = () => $('#team iframe')?.contentWindow.postMessage({ send: b.dataset.send }, '*'); });
+frame('team', 'Interactive 3D simulation of the hospital robots', () => 'diagrams/robots/?embed', 300);
+$$('#robot-send button').forEach((b) => { b.onclick = () => tell('team', { send: b.dataset.send }); });
 
 /* ---------- Arduino models ---------- */
 // The 3D lab starts when the visitor comes near it. The buttons change the project inside it.
@@ -271,14 +283,16 @@ const MODELS = {
   gases: 'Watches the line pressure. Changes to the full bank of cylinders.', fridge: 'Watches the temperature, 2 to 8 °C, and the door. Remembers when medicine must be checked.',
   nurse_call: 'Two beds and a bathroom cord. Gets louder when nobody comes.', watering: 'Waters one plant when its soil is dry. Stops the pump when something is wrong.',
 };
+const MODEL_ROOM = { water: 'K12', energy: 'F1-ELE', gases: 'C-301', fridge: 'F1-PHA', nurse_call: 'B-203A', watering: 'F3-TER' };      // as in tools/arduino/status.js
 let model = 'water';
-const showModel = () => $('#lab iframe')?.contentWindow.postMessage({ model }, '*');
-const startLab = () => { const f = el('iframe', { src: 'arduino/?embed&model=' + model, title: 'Arduino models in 3D with the real program' }); f.onload = () => { $('#lab img')?.remove(); showModel(); }; $('#lab').append(f); };
-if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); startLab(); } }, { rootMargin: '300px 0px' }).observe($('#lab')); else startLab();
-$$('#model-pick button').forEach((b) => { b.onclick = () => {
-  model = b.dataset.model; pressed($('#model-pick'), b); $('#model-say').textContent = MODELS[model]; showModel();
-  $('#model-try').href = 'arduino/?model=' + model; $('#model-wiring').href = `arduino/${model}/wiring.svg`; $('#model-code').href = `https://github.com/HMSforHOQ/HMS_Public/tree/main/arduino/${model}`;
-}; });
+function pickModel(m) {
+  model = m; pressed($('#model-pick'), $(`#model-pick [data-model=${m}]`)); $('#model-say').textContent = MODELS[m]; if (frames.lab.ready) tell('lab', { model });
+  $('#model-try').href = 'arduino/?model=' + m; $('#model-wiring').href = `arduino/${m}/wiring.svg`; $('#model-code').href = `https://github.com/HMSforHOQ/HMS_Public/tree/main/arduino/${m}`;
+}
+frame('lab', 'Arduino models in 3D with the real program', () => 'arduino/?embed&model=' + model, 300);
+$$('#model-pick button').forEach((b) => { b.onclick = () => pickModel(b.dataset.model); });
+$('#model-room').onclick = () => { tell('model', { room: MODEL_ROOM[model] }); goTo('#model'); };
+frame('control', 'Control room of the six Arduino models', () => 'arduino/control.html?embed', 300);
 
 /* ---------- Diagrams and viewer ---------- */
 // A card shows one part of the diagram up close: [name, what it shows, icon, file, zoom, place]. On hover it moves back to the whole diagram, a click opens it.
@@ -298,6 +312,32 @@ viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(
 viewer.addEventListener('close', () => $('#viewer-img').removeAttribute('src'));
 pickSystem(system);
 relayout(); addEventListener('themechange', relayout);
+
+/* ---------- Guided tour ---------- */
+// [where, what to say, what to do there, seconds before it]. It goes on by itself, and stops as soon as the visitor does something else.
+const STOPS = [
+  ['#emergency', 'The most urgent patient is called first, not the first to arrive.', () => $('#call').click(), 4],
+  ['#corridors', 'The program finds the shortest way through three floors.', () => { $('#from').value = 'Main entrance'; $('#to').value = 'C-303'; route(); }, 2],
+  ['#reception', 'A doctor sees the patients. The other screens stay locked.', () => setRole('Doctor'), 2],
+  ['#server-room', 'A forbidden request to the database server is stopped on the way.', () => { $('#task').value = 'db80'; trace(); }, 2],
+  ['#model', 'This is the pharmacy. Its fridge has a monitor of its own.', () => tell('model', { room: 'F1-PHA' }), 2],
+  ['#team', 'A robot takes medicine to a patient by itself.', () => tell('team', { send: 'medicine' }), 2],
+  ['#lab', 'The pipe breaks. The Arduino notices it and closes the valve.', () => { pickModel('water'); tell('lab', { model: 'water', press: 'burst' }); }, 4],
+  ['#control-room', 'All alarms of the hospital come together here.', () => tell('control', { break: 'gases' }), 4],
+  ['footer', 'The whole project is open on GitHub. Look around as you like.', () => {}, 0]];
+const tour = $('#tour'), tourTime = $('#tour-time'); let stop = -1, act;
+function hold(on) { tour.classList.toggle('held', on); $('#tour-pause').textContent = on ? 'Continue' : 'Pause'; }
+function visit(n) {
+  clearTimeout(act); stop = n; const s = STOPS[n]; if (!s) { tour.hidden = true; stop = -1; return; }
+  tour.hidden = false; hold(calm); $('#tour-at').textContent = `Stop ${n + 1} of ${STOPS.length}`; $('#tour-say').textContent = s[1]; $('#tour-back').disabled = !n; $('#tour-next').textContent = n === STOPS.length - 1 ? 'Finish' : 'Next';
+  goTo(s[0]); act = setTimeout(s[2], s[3] * 1000); tourTime.style.animation = 'none'; void tourTime.offsetWidth; tourTime.style.animation = '';
+}
+tourTime.addEventListener('animationend', () => { if (stop < STOPS.length - 1) visit(stop + 1); });
+$$('[data-tour]').forEach((b) => { b.onclick = () => { visit(0); $('#tour-next').focus({ preventScroll: true }); }; });
+$('#tour-next').onclick = () => visit(stop + 1); $('#tour-back').onclick = () => visit(stop - 1); $('#tour-end').onclick = () => visit(-1); $('#tour-pause').onclick = () => hold(!tour.classList.contains('held'));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && stop >= 0 && !viewer.open) visit(-1); });
+['wheel', 'touchstart', 'pointerdown'].forEach((t) => addEventListener(t, (e) => { if (stop >= 0 && !tour.contains(e.target)) hold(true); }, { passive: true }));
+addEventListener('blur', () => { if (stop >= 0 && document.activeElement?.tagName === 'IFRAME') hold(true); });      // a click inside a 3D frame
 
 /* A link to a department (as from Exit in the 3D page) stays on it while pictures above still load, until the visitor moves. */
 const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
