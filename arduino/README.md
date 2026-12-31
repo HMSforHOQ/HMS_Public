@@ -1,6 +1,8 @@
 # Arduino projects
 
-Six small models of things that a hospital needs. Each folder has the program, the rules in a file of their own, the parts, the wiring and a **simulator.html**: open it in a browser, it runs the real program on an Arduino Uno in software.
+Six small models of things that a hospital needs. Each folder has the program, the rules in a file of their own, the parts and the wiring.
+
+**Try them in 3D:** open `index.html` in a browser (works without internet). The board, the breadboard and every wire are where you would put them, and an Arduino Uno in software runs the real program. Press the buttons, turn the tap, pull out a cable, and read the serial monitor and the program next to it.
 
 | Project | What it does | When something is wrong |
 |---|---|---|

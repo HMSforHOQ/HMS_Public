@@ -4,7 +4,7 @@ It watches the temperature and the door of a fridge for medicine and vaccines, 2
 
 **In the hospital:** the pharmacy, the laboratory and the blood bank.
 
-**Try it first:** open `simulator.html` in a browser. It runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
+**Try it first:** open `simulator.html` in a browser. It shows the board, the breadboard and the parts in 3D, runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
 
 The program is tested in the simulator only, not on a real board yet. It is a student model, not a certified device.
 

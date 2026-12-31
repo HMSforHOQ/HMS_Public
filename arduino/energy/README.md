@@ -4,7 +4,7 @@ It measures current, power and energy of a small 12 V network. When it is too mu
 
 **In the hospital:** the same three groups as on sheets E-01 to E-04: essential loads always run, normal loads wait for the generator, comfort loads go first.
 
-**Try it first:** open `simulator.html` in a browser. It runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
+**Try it first:** open `simulator.html` in a browser. It shows the board, the breadboard and the parts in 3D, runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
 
 The program is tested in the simulator only, not on a real board yet. It is a student model, not a certified device.
 

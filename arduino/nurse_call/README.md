@@ -4,7 +4,7 @@ The calls of one patient room: two beds, the bathroom cord, and a button for the
 
 **In the hospital:** every patient room. Room A-101 in the picture is one of the rooms of the 3D model.
 
-**Try it first:** open `simulator.html` in a browser. It runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
+**Try it first:** open `simulator.html` in a browser. It shows the board, the breadboard and the parts in 3D, runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
 
 The program is tested in the simulator only, not on a real board yet. It is a student model, not a certified device.
 

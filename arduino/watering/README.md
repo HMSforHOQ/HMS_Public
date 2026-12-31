@@ -2,7 +2,7 @@
 
 A small real model of what Raed, the garden robot, does in the simulation: it measures the soil and waters one plant when it is dry.
 
-**Try it first:** open `simulator.html` in a browser. It runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
+**Try it first:** open `simulator.html` in a browser. It shows the board, the breadboard and the parts in 3D, runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
 
 The program is tested in the simulator only, not on a real board yet.
 

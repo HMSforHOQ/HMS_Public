@@ -4,7 +4,7 @@ A model of the alarm panel for medical gas. It watches the pressure of the line 
 
 **In the hospital:** the gas plant and the panel in the corridor, sheet M-04 (medical gas diagram).
 
-**Try it first:** open `simulator.html` in a browser. It runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
+**Try it first:** open `simulator.html` in a browser. It shows the board, the breadboard and the parts in 3D, runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
 
 The program is tested in the simulator only, not on a real board yet. It is a student model, not a certified device.
 

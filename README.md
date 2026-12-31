@@ -46,7 +46,7 @@ Six simulated robots deliver medicine and samples, disinfect rooms, guide visito
 They were not tested on real machines.
 
 ### Arduino models
-Six small models to build with an Arduino Uno: [water](arduino/water/README.md), [energy](arduino/energy/README.md), [medical gases](arduino/gases/README.md), [medicine fridge](arduino/fridge/README.md), [nurse call](arduino/nurse_call/README.md) and [plant watering](arduino/watering/README.md). Each has the program, wiring, parts and a [simulator](https://hmsforhoq.github.io/HMS_Public/#watering) that runs the real program. Tested in the simulator, not on a real board yet.
+Six small models to build with an Arduino Uno: [water](arduino/water/README.md), [energy](arduino/energy/README.md), [medical gases](arduino/gases/README.md), [medicine fridge](arduino/fridge/README.md), [nurse call](arduino/nurse_call/README.md) and [plant watering](arduino/watering/README.md). Each has the program, wiring and parts. [Try them in 3D](https://hmsforhoq.github.io/HMS_Public/arduino/): the board, breadboard and wires are shown as you would build them, and run the real program. Tested in the simulator, not on a real board yet.
 
 ### Analysis and design
 [Use cases](diagrams/analysis/use_case_diagram.png), [data flow](diagrams/analysis/dfd_level1.png), [appointment process](diagrams/analysis/bpmn1_appointment.png), [billing process](diagrams/analysis/bpmn2_dispense_billing.png), [class hierarchy](diagrams/uml/class_hierarchy.png)

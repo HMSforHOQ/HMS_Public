@@ -265,16 +265,19 @@ if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e
 $$('#robot-send button').forEach((b) => { b.onclick = () => $('#team iframe')?.contentWindow.postMessage({ send: b.dataset.send }, '*'); });
 
 /* ---------- Arduino models ---------- */
-// [what it does, height of the wiring picture, its width]
+// The 3D lab starts when the visitor comes near it. The buttons change the project inside it.
 const MODELS = {
-  water: ['Measures the tank and the flow. Closes the valve when water is lost.', 640], energy: ['Measures current and power at 12 V. Switches off the less important loads first.', 912],
-  gases: ['Watches the line pressure. Changes to the full bank of cylinders.', 526], fridge: ['Watches the temperature, 2 to 8 °C, and the door. Remembers when medicine must be checked.', 420],
-  nurse_call: ['Two beds and a bathroom cord. Gets louder when nobody comes.', 454], watering: ['Waters one plant when its soil is dry. Stops the pump when something is wrong.', 780, 1220],
+  water: 'Measures the tank and the flow. Closes the valve when water is lost.', energy: 'Measures current and power at 12 V. Switches off the less important loads first.',
+  gases: 'Watches the line pressure. Changes to the full bank of cylinders.', fridge: 'Watches the temperature, 2 to 8 °C, and the door. Remembers when medicine must be checked.',
+  nurse_call: 'Two beds and a bathroom cord. Gets louder when nobody comes.', watering: 'Waters one plant when its soil is dry. Stops the pump when something is wrong.',
 };
+let model = 'water';
+const showModel = () => $('#lab iframe')?.contentWindow.postMessage({ model }, '*');
+const startLab = () => { const f = el('iframe', { src: 'arduino/?embed&model=' + model, title: 'Arduino models in 3D with the real program' }); f.onload = () => { $('#lab img')?.remove(); showModel(); }; $('#lab').append(f); };
+if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); startLab(); } }, { rootMargin: '300px 0px' }).observe($('#lab')); else startLab();
 $$('#model-pick button').forEach((b) => { b.onclick = () => {
-  const k = b.dataset.model, [say, height, width = 1120] = MODELS[k], page = `arduino/${k}/simulator.html`; pressed($('#model-pick'), b); $('#model-say').textContent = say;
-  $('#model-try').href = $('#model-wiring').href = page; $('#model-code').href = `https://github.com/HMSforHOQ/HMS_Public/tree/main/arduino/${k}`;
-  Object.assign($('#model-wiring img'), { width, height, src: `arduino/${k}/wiring.svg`, alt: `Wiring of the model: ${b.textContent}` });
+  model = b.dataset.model; pressed($('#model-pick'), b); $('#model-say').textContent = MODELS[model]; showModel();
+  $('#model-try').href = 'arduino/?model=' + model; $('#model-wiring').href = `arduino/${model}/wiring.svg`; $('#model-code').href = `https://github.com/HMSforHOQ/HMS_Public/tree/main/arduino/${model}`;
 }; });
 
 /* ---------- Diagrams and viewer ---------- */

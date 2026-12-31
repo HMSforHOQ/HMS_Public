@@ -4,7 +4,7 @@ It measures the tank, the flow and the floor of one ward, and closes the water v
 
 **In the hospital:** the water of one ward. A real hospital must never lose all its water, so such a valve belongs on one branch, never on the main pipe.
 
-**Try it first:** open `simulator.html` in a browser. It runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
+**Try it first:** open `simulator.html` in a browser. It shows the board, the breadboard and the parts in 3D, runs this program on an Arduino in software, and works without internet. Nothing has to be bought for that.
 
 The program is tested in the simulator only, not on a real board yet. It is a student model, not a certified device.
 
