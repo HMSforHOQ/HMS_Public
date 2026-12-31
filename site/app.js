@@ -264,6 +264,19 @@ const startTeam = () => { const f = el('iframe', { src: 'diagrams/robots/?embed'
 if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); startTeam(); } }, { rootMargin: '300px 0px' }).observe($('#team')); else startTeam();
 $$('#robot-send button').forEach((b) => { b.onclick = () => $('#team iframe')?.contentWindow.postMessage({ send: b.dataset.send }, '*'); });
 
+/* ---------- Arduino models ---------- */
+// [what it does, height of the wiring picture, its width]
+const MODELS = {
+  water: ['Measures the tank and the flow. Closes the valve when water is lost.', 640], energy: ['Measures current and power at 12 V. Switches off the less important loads first.', 912],
+  gases: ['Watches the line pressure. Changes to the full bank of cylinders.', 526], fridge: ['Watches the temperature, 2 to 8 °C, and the door. Remembers when medicine must be checked.', 420],
+  nurse_call: ['Two beds and a bathroom cord. Gets louder when nobody comes.', 454], watering: ['Waters one plant when its soil is dry. Stops the pump when something is wrong.', 780, 1220],
+};
+$$('#model-pick button').forEach((b) => { b.onclick = () => {
+  const k = b.dataset.model, [say, height, width = 1120] = MODELS[k], page = `arduino/${k}/simulator.html`; pressed($('#model-pick'), b); $('#model-say').textContent = say;
+  $('#model-try').href = $('#model-wiring').href = page; $('#model-code').href = `https://github.com/HMSforHOQ/HMS_Public/tree/main/arduino/${k}`;
+  Object.assign($('#model-wiring img'), { width, height, src: `arduino/${k}/wiring.svg`, alt: `Wiring of the model: ${b.textContent}` });
+}; });
+
 /* ---------- Diagrams and viewer ---------- */
 // A card shows one part of the diagram up close: [name, what it shows, icon, file, zoom, place]. On hover it moves back to the whole diagram, a click opens it.
 [['Use cases', 'Who does what', 'users', 'analysis/use_case_diagram', 2.1, '4% 12%'], ['Context', 'What goes in and out', 'swap', 'analysis/context_diagram', 1.9, '50% 50%'], ['Data flow', 'Where the data is kept', 'db', 'analysis/dfd_level1', 2, '44% 20%'],
