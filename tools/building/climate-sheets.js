@@ -1,0 +1,55 @@
+// Sheets for the solar power and for the climate of the site. Called by drawings.js.
+const B = require('./building'), P = require('./design'), K = require('./climate');
+
+module.exports = ({ sheet, power, C }) => {
+  const { NAVY, TEAL, DEEP, MUTED, RED, BLUE, AMBER, LINE } = C, PV = '#17345C', rad = Math.PI / 180;
+  const card = (g, x, y, w, h, t, lines = [], c = NAVY, f = '#fff') => { g.rect(x, y, w, h, f, c, 0.35, 'rx="0.8"'); const y0 = y + (h - lines.length * 3.1) / 2 + 0.9; g.text(t, x + w / 2, y0, 2.5, { a: 'middle', b: 1 }); lines.forEach((l, i) => g.text(l, x + w / 2, y0 + 3.2 * (i + 1), 2, { a: 'middle', c: MUTED })); };
+  const num = v => Math.round(v).toLocaleString('en-US');
+
+  // ---------- Solar power ----------
+  {
+    const g = sheet('E-05', 'Solar power', 0, 'electrical'), s = K.solar, v = K.saving(power.total), k = 1.5; g.floors = [3];
+    g.h('Where the panels stand, 1:667', 14, 20); g.k = k; g.ox = 4; g.oy = 118;
+    g.mrect(17, 0.5, 100, 60, '#EEF6E9', LINE, 0.2); g.mrect(17, 6.6, 100, 12.8, '#D5D8DC', 'none', 0); g.mrect(17, 18, 100, 25, '#D5D8DC', 'none', 0);
+    g.mrect(28, 30, 98, 57, '#F1F3F5', NAVY, 0.6); const c = B.courtyard; g.mrect(28 + c.x0, 30 + c.y0, 28 + c.x1, 30 + c.y1, '#DDEFD6', NAVY, 0.3).mrect(28, 30 + B.GY[1], 42, 30 + B.GY[4], '#DDEFD6', NAVY, 0.3);
+    for (const [n, x0, y0, x1, y1] of B.roofUnits) g.mrect(28 + x0, 30 + y0, 28 + x1, 30 + y1, '#D6DEE6', MUTED, 0.2);
+    for (const q of B.solar) g.mrect(28 + q[0], 30 + q[1], 28 + q[2], 30 + q[3], PV, '#fff', 0.15);
+    for (const [x0, y0, x1, y1] of B.canopy.roofs) for (let x = x0; x < x1 - 0.1; x += 2.5) for (const y of [y0, y0 + 2.5]) g.mrect(x + 0.05, y + 0.05, x + 2.45, y + 2.45, PV, '#fff', 0.12);
+    g.mtext('Air units and chillers', 63, 58.2, 2.1, { c: MUTED }).mtext('Courtyard', 70, 43, 2.2, { c: '#2F5D23' }).mtext(`Visitor parking: ${s.park.toFixed(0)} kW on two solar roofs`, 56.5, 9, 2.6, { b: 1 }).mtext(`Roof: ${s.roof.toFixed(0)} kW, ${s.tables} tables`, 56.5, 26.8, 2.6, { b: 1, halo: 1 });
+
+    g.h('How it is connected', 176, 20); const X = 190, w = 62, line = (y0, y1, col = DEEP) => g.line(X + w / 2, y0, X + w / 2, y1, col, 0.6);
+    card(g, X, 26, w, 13, 'Panels', [`${s.kwp.toFixed(0)} kW at full sun`], PV, '#EAF0F9'); line(39, 45); card(g, X, 45, w, 13, 'DC switch and fuses', ['also a red switch at the main entrance'], RED); line(58, 64); card(g, X, 64, w, 13, 'Inverters', [`${s.ac} kW, in the shade of the stair head`], DEEP); line(77, 83); card(g, X, 83, w, 13, 'Meter in both directions', [`breaker ${power.breaker(s.ac)} A`], DEEP); line(96, 104);
+    g.line(X - 12, 104, X + w + 72, 104, NAVY, 1.3).text('NORMAL BUS 400 V, sheet E-04', X - 12, 109, 2.4, { b: 1 });
+    g.line(X + 98, 79, X + 98, 104, NAVY, 0.6); card(g, X + 76, 66, 44, 13, 'Public network', ['gives the rest'], NAVY); g.text('The generators and the UPS do not change:', X + 72, 40, 2.3).text('the solar power stops when the public', X + 72, 44, 2.3).text('network fails, so nobody who repairs', X + 72, 48, 2.3).text('the cable is hurt.', X + 72, 52, 2.3);
+
+    const x0 = 24, y0 = 208, H = 62, top = 40000, bw = 9; g.h('Electricity in a month (MWh)', 14, 134);
+    for (let m = 0; m <= 40; m += 10) g.line(x0, y0 - m * 1000 / top * H, x0 + 12 * 12, y0 - m * 1000 / top * H, m ? LINE : NAVY, m ? 0.15 : 0.35).text(m, x0 - 2, y0 - m * 1000 / top * H + 0.8, 2.2, { a: 'end', c: MUTED });
+    s.months.forEach((e, i) => { const h = e / top * H, x = x0 + i * 12 + 1.5; g.rect(x, y0 - h, bw, h, TEAL, 'none', 0).text((e / 1000).toFixed(0), x + bw / 2, y0 - h - 1.2, 2.4, { a: 'middle', b: 1 }).text('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[i], x + bw / 2, y0 + 4, 2.3, { a: 'middle' }); });
+
+    g.h('What it gives', 190, 134).table(190, 138, [['Item', 74], ['Value', 40]], [['Panels before this change', '17 kW'], ['Panels now, roof and parking', `${s.roof.toFixed(0)} + ${s.park.toFixed(0)} = ${s.kwp.toFixed(0)} kW`], ['Highest demand of the building', `${power.total.toFixed(0)} kW`], ['Part of that demand at full sun', `${(v.noon * 100).toFixed(0)}%`], ['Solar electricity in a year', `${num(s.year / 1000)} MWh`], ['Electricity the building needs in a year', `about ${num(v.need / 1000)} MWh`], ['Part of the year that is solar', `about ${(v.part * 100).toFixed(0)}%`], ['Money saved in a year', `about ${num(v.riyal / 1000)} thousand riyals`]], 2.4, 4.4);
+    g.h('How it is worked out', 190, 188).notes(190, 194, [`Sun on flat ground: ${num(K.PV.GHI)} kWh/m² a year, measured in Dhahran. The months follow the height of the sun.`, `${K.PV.PR * 100}% is left after heat, dust, cables and inverters. This is an assumption.`, `Panels: ${K.PV.perM2} kW/m². ${K.PV.fill * 100}% of each parking roof is covered.`, `The building runs at ${(K.PV.loadFactor * 100).toFixed(0)}% of its highest demand on average. This is an assumption.`, `Price: ${(K.PV.price * 100).toFixed(0)} halalas for a kWh above ${num(K.PV.cheapKwh)} kWh in a month, private hospitals, from 1 January 2027.`, 'Not counted: the price of the panels and the pay for electricity that goes to the network.'], 2.2, 4);
+    g.h('Notes', 14, 226).notes(14, 232, [`Parking roofs are ${B.canopy.low.toFixed(2)} m high in the south and ${B.canopy.high.toFixed(2)} m in the north. They also shade 60 cars.`, 'Dust: wash with little water early in the morning, every two weeks, and after each dust storm.', 'The tables on the roof stay clear of the air units, the drains and the edge, so people can work there safely.', 'Under full sun at noon the building still uses more than the panels give, so little goes to the network.'], 2.4, 4.2);
+  }
+
+  // ---------- Climate ----------
+  {
+    const g = sheet('A-09', 'Climate: heat, humidity, wind and sound', 0, 'architectural'), cx = 78, cy = 84, R = 50, k = 0.62; g.floors = [1, 2, 3];
+    g.h('Sun and wind round the building', 14, 20); for (const a of [0, 30, 60]) g.circ(cx, cy, R * (1 - a / 90), 'none', LINE, 0.2); for (const [t, x, y] of [['N', 0, -R - 2], ['S', 0, R + 4.2], ['E', R + 3.5, 1], ['W', -R - 3.5, 1]]) g.text(t, cx + x, cy + y, 3, { a: 'middle', b: 1 });
+    g.rect(cx - 35 * k, cy - 13.5 * k, 70 * k, 27 * k, '#E3E8EE', NAVY, 0.4).rect(cx - 5 * k, cy - 4.2 * k, 24 * k, 8.4 * k, '#DDEFD6', NAVY, 0.2);
+    for (const [t, d, c] of [['21 June', 172, RED], ['21 March', 80, AMBER], ['21 December', 355, BLUE]]) { const pts = [], at = h => { const s = P.sunAt(d, h), r = R * (1 - s.alt / 90); return [cx + r * Math.sin(s.az * rad), cy - r * Math.cos(s.az * rad)]; }; for (let h = 4; h <= 20; h += 0.1) if (P.sunAt(d, h).alt > 0) pts.push(at(h)); g.poly(pts, c, 0.7); for (const h of [8, 16]) g.circ(...at(h), 0.9, c, '#fff', 0.2); }
+    [['21 June', RED], ['21 March', AMBER], ['21 December', BLUE]].forEach(([t, c], i) => g.line(14, 142 + i * 4.4, 22, 142 + i * 4.4, c, 0.7).text(t, 24, 142.8 + i * 4.4, 2.3)); g.text('Dots: 8:00 and 16:00.', 48, 142.8, 2.2).text('Middle of the circle: sun overhead.', 48, 147.2, 2.2);
+    for (const a of [-45, -22]) { const s = Math.sin(a * rad), c = Math.cos(a * rad), p = r => [cx + r * s, cy - r * c]; g.poly([p(R + 14), p(R - 6)], '#0F8FB3', 1.4); g.raw(`<path d="M0 4 L2.4 -1.6 L-2.4 -1.6 Z" fill="#0F8FB3" transform="translate(${p(R - 8).map(v => v.toFixed(2)).join(' ')}) rotate(${a.toFixed(0)})"/>`); } g.text('Wind from the north', 14, 30, 2.4, { b: 1, c: '#0F8FB3' }).text('and north-west (shamal)', 14, 33.4, 2.4, { b: 1, c: '#0F8FB3' });
+
+    const h = K.peak, T = K.total(h), x0 = 200, col = ['#E0A100', RED, BLUE, MUTED, '#0F8FB3']; g.h(`Heat the cooling must take out, 21 July at ${h.hour}:00`, 156, 20);
+    K.parts.forEach((p, i) => { const y = 27 + i * 8; g.text(p, x0 - 2, y + 3.8, 2.4, { a: 'end' }).rect(x0, y, h[p] * 1.1, 5.4, col[i], 'none', 0).text(`${h[p].toFixed(0)} kW`, x0 + h[p] * 1.1 + 2, y + 3.9, 2.5, { b: 1 }); });
+    g.text(`Together ${T.toFixed(0)} kW, or ${(T * 1000 / K.floorArea).toFixed(0)} W for each square metre of floor.`, 156, 72, 2.6, { b: 1 });
+    g.notes(156, 78, [`Outside ${K.AIR.hot} °C, hotter in only 0.4% of the hours (weather data of Dhahran). Inside ${K.AIR.inside} °C.`, `Walls ${K.U.wall}, roof ${K.U.roof}, glass ${K.U.glass} W/m²K. The glass lets ${K.SHGC * 100}% of the sun heat in. These are the values to build.`, `Fresh air: ${K.FRESH} changes an hour. A wheel takes ${K.WHEEL * 100}% of its heat back.`, `The ${K.closed.n} windows that were closed save ${K.closed.kw.toFixed(1)} kW. Their main reason is clean rooms, radiation and privacy.`, 'Patient rooms, intensive care and clinics keep their windows: daylight is good for the people in them.'], 2.3, 4.1);
+    g.h('Humidity', 156, 106).notes(156, 112, [`A humid evening by the sea: ${K.AIR.humid} °C and ${K.AIR.wHumid} g of water in a kg of air (assumed for the coast).`, `Without the wheel the fresh air brings ${K.water.toFixed(0)} litres of water an hour into the building.`, `With the wheel, drying the air takes ${K.humid.toFixed(0)} kW. The chillers on sheet A-05 have room for it.`, 'Rooms stay at 40 to 60% humidity, operating rooms at 30 to 60%: less mould and fewer germs.', 'A sealed layer on the warm outer side of the insulation, and insulated cold pipes: no water in the walls.', 'All windows are fixed and sealed. A door lobby or an air curtain stands at each entrance.'], 2.3, 4.1);
+
+    g.h('Wind and dust', 14, 166).notes(14, 172, ['Entrances and the ambulance bay are in the south, away from the wind and the dust.', 'The courtyard is closed on four sides, so its garden stays calm.', 'Air comes in on the roof, 13.5 m up, through a sand filter and then fine filters.', 'Waste, oxygen and generators are in the east, so the wind', 'takes smells and smoke away from the building.', 'The isolation exhaust blows up and stands apart from the air intakes, sheet A-05.'], 2.3, 4.1);
+    g.h('Sound', 156, 146).table(156, 150, [['Room', 58], ['Noise, dB(A) or less', 38], ['Wall, Rw in dB or more', 40]], K.SOUND, 2.3, 4.2);
+    g.notes(156, 190, ['Chillers and fans stand on springs. The rooms below them are the training room and the IT office, not patient rooms.', 'The courtyard and the store rooms keep the road noise in the south away from the patient rooms in the north.', 'Rubber floors and sound-absorbing ceilings in the corridors. Trolleys and robots have soft wheels.', 'Doors of patient rooms close softly and have a seal. The nurse station has a sound-absorbing ceiling, as it is open.', 'These are targets of the design. Measure them when the building is ready.'], 2.3, 4.1);
+    g.h('What the plan does about it', 14, 206).notes(14, 212, ['South, west and east glass has screens or shades: sheet A-07.', 'No windows in radiology, treatment, emergency and resuscitation.', 'White gravel and solar tables shade the roof: sheets A-05 and E-05.', 'Small windows in the operating rooms, and none in stores.'], 2.3, 4.1);
+    g.text(`The sun is worked out for ${P.SITE.name}. These are first numbers by hand: an energy model of the real plot must check them.`, 14, 238, 2.4, { b: 1, c: RED });
+  }
+};

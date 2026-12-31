@@ -1,9 +1,9 @@
 // Air, water and medical gas of one floor: where every duct, pipe and outlet runs. The mechanical sheets (drawings.js) and the 3D model of the systems (build3d.js) both use it.
 const B = require('./building'), { furnish, bath } = require('./furniture');
-const DIRTY = /Toilets|Ensuite|Cleaner|Dirty/;                                              // air is only taken out
+const DIRTY = /Toilets|WC|Ensuite|Cleaner|Dirty/;                                              // air is only taken out
 const ACH = m => m.or ? 20 : m.kind === 'critical' || m.iso || m.name === 'Anteroom' ? 12 : DIRTY.test(m.name) ? 10 : { public: 6, clinical: 6, ward: 6, support: 4, staff: 4, core: 2, corridor: 4 }[m.kind];
 const flow = m => B.area(m) * 3 * ACH(m) / 3.6;                                          // l/s, 3 m ceiling
-const WET = /Laboratory|Clinic|clinic|Treatment|Cafe|Scrub|Sterile|Emergency|Resus|B-20|Pharmacy|Blood|utility|Drug room|Isolation|Anteroom|Ensuite|Cleaner|changing|Prayer|ECG|Sample/;
+const WET = /Laboratory|Clinic|clinic|Treatment|Cafe|Scrub|Sterile|Emergency|Resus|B-20|Pharmacy|Blood|utility|Drug room|WC|Isolation|Anteroom|Ensuite|Cleaner|changing|Prayer|ECG|Sample/;
 
 /** main: from the riser to the corridor and around it. arms: into the west wing. rooms: per room the outlets {pts, x, y}, the exhaust grille, the basin and the gas outlets. */
 function floor(f) {

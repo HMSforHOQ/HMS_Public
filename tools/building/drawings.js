@@ -41,7 +41,7 @@ class Sheet {
     t.rect(6, 6, 408, 285, 'none', NAVY, 0.6).line(T, 6, T, 291, NAVY, 0.4);
     f.push(`<image href="${logo}" x="${T + 20}" y="10" width="28" height="28"/>`);
     t.text('Hospital Management System', T + 34, 44, 3.4, { a: 'middle', b: 1 }).text('Hospital building', T + 34, 49, 2.8, { a: 'middle', c: MUTED }).line(T, 54, 414, 54, LINE);
-    const kv = [['Sheet', this.title], ['Discipline', this.dir[0].toUpperCase() + this.dir.slice(1)], ['Scale', this.scale ? `1:${this.scale} on A3` : 'As shown, on A3'], ['Units', 'Metres, unless noted'], ['Date', '2026-12-29']];
+    const kv = [['Sheet', this.title], ['Discipline', this.dir[0].toUpperCase() + this.dir.slice(1)], ['Scale', this.scale ? `1:${this.scale} on A3` : 'As shown, on A3'], ['Units', 'Metres, unless noted'], ['Date', '2026-12-31']];
     kv.forEach(([a, b], i) => { t.text(a, T + 4, 61 + i * 13, 2.2, { c: MUTED }); wrap(b, 30).forEach((l, j) => t.text(l, T + 4, 65.2 + i * 13 + j * 3.4, 2.9, { b: 1 })); });
     t.line(T, 126, 414, 126, LINE);
     // key plan: where this sheet is in the building, and the cut lines
@@ -55,7 +55,7 @@ class Sheet {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 297" width="420mm" height="297mm" font-family="Segoe UI, Arial, sans-serif"><rect width="420" height="297" fill="#fff"/>${this.s.join('\n')}${f.join('\n')}</svg>`;
   }
 }
-const REVISIONS = [['First set: 16 sheets'], ['Storeys of 4.50 m, isolation room,', 'fire, gas, power, roof: 24 sheets'], ['Screens, garden, ways of people', 'and goods: 30 sheets'], ['Smart devices on floor 1:', 'sheets N-01 and N-04'], ['Columns clear of doors and windows,', 'exit doors open outwards, a corridor', 'door for every room'], ['Single doors next to the corner,', 'open against the side wall'], ['Logo on the south wall: sheet A-04']];
+const REVISIONS = [['First set: 16 sheets'], ['Storeys of 4.50 m, isolation room,', 'fire, gas, power, roof: 24 sheets'], ['Screens, garden, ways of people', 'and goods: 30 sheets'], ['Smart devices on floor 1:', 'sheets N-01 and N-04'], ['Columns clear of doors and windows,', 'exit doors open outwards, a corridor', 'door for every room'], ['Single doors next to the corner,', 'open against the side wall'], ['Logo on the south wall: sheet A-04'], ['Architect\'s review: dressing room at', 'the emergency, fewer windows, visitor', 'WC, open nurse stations; solar power', 'and climate: 32 sheets']];
 const wrap = (t, m) => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; if (l && (l + ' ' + w).length <= m) a[a.length - 1] = l + ' ' + w; else a.push(w); return a; }, []);
 const sheets = [], sheet = (...a) => { const s = new Sheet(...a); sheets.push(s); return s; };
 const T = 346;
@@ -131,7 +131,7 @@ for (const f of B.floors) {
   g.h('Colours', 244, 183); Object.keys(KIND).forEach((k, i) => g.rect(244, 187 + i * 6, 7, 4, FILL[k]).text(KIND[k], 253, 190.2 + i * 6, 2.4));
   g.scalebar(244, 236).north(330, 192);
   const total = f.rooms.reduce((s, m) => s + (m.garden ? 0 : B.area(m)), 0);
-  g.line(244, 230.5, 251, 230.5, '#A8743A', 0.7, '1 0.35').text('Screen, sheet A-07', 253, 231.3, 2.4); g.notes(244, 250, [`Indoor area ${total.toFixed(0)} m². Courtyard ${B.area(B.courtyard).toFixed(0)} m².`, `Outside walls 0.30 m, inside walls 0.20 m, storey ${B.STOREY.toFixed(2)} m.`, 'Room numbers and bed counts are the ones in the HMS database.', ...(f.n === 2 ? ['B-203 and B-204 are two bays of 3 beds each. The isolation room is not in the database.'] : []), 'Door positions follow the distances of the HMS hospital map.'], 2.3, 3.6);
+  g.line(244, 230.5, 251, 230.5, '#A8743A', 0.7, '1 0.35').text('Screen, sheet A-07', 253, 231.3, 2.4); g.notes(244, 250, [`Indoor area ${total.toFixed(0)} m². Courtyard ${B.area(B.courtyard).toFixed(0)} m².`, `Outside walls 0.30 m, inside walls 0.20 m, storey ${B.STOREY.toFixed(2)} m.`, 'Room numbers and bed counts are the ones in the HMS database.', ...(f.n === 2 ? ['B-203 and B-204 are two bays of 3 beds each. The isolation room is not in the database.'] : []), 'Windows are fixed and sealed, also in patient rooms and intensive', 'care: they do not open, so the air stays clean.', 'Door positions follow the distances of the HMS hospital map.'], 2.3, 3.6);
 }
 /** A screen of w x h metres as one path, k mm for a metre. Not an SVG pattern: printing turns a pattern into a very large picture. */
 function lattice(g, x, y, w, h, k) {
@@ -285,6 +285,7 @@ for (const f of B.floors) {
   g.mtext('HOSPITAL', bx + 35, by + 22.5, 4.4, { b: 1 }).mtext(`3 floors, ${(3 * B.STOREY).toFixed(2)} m high. Ground floor level +0.00 = 101.20`, bx + 35, by + 20, 2.4).mtext('Courtyard', bx + 42, by + 13, 2.6, { c: '#2F5D23' });
   let bays = 0, acc = 0; const bay = (x, y, h, t) => { const o = parts.bayBox([x, y, h]); g.mrect(...o, t ? '#D9E6FD' : '#fff', MUTED, 0.15); if (t) { g.mtext('H', (o[0] + o[2]) / 2, (o[1] + o[3]) / 2 - 0.4, 2.4, { b: 1, c: BLUE }); acc++; } bays++; };
   S.bays.slice(0, 60).forEach(b => bay(...b)); g.mrect(...S.parking, road, 'none', 0); g.mtext('Visitor parking', 58, 9.1, 2.8, { b: 1, c: MUTED });
+  for (const q of B.canopy.roofs) g.mrect(...q, '#17345C', '#17345C', 0.4, 'fill-opacity="0.22"'); g.mtext('Solar roof over the parking, sheet E-05', 58, 3.6, 2.3, { b: 1, c: '#17345C', halo: 1 });
   S.bays.slice(60, 64).forEach(b => bay(...b));
   S.bays.slice(64).forEach(b => bay(...b)); g.mtext('Staff', 4, 59.3, 2.4, { b: 1, c: MUTED });
   g.mrect(116, 33, 125, 40, '#F1F2F4', NAVY, 0.25).mtext('Transformer', 120.5, 37, 2, {}).mtext('+ 2 generators', 120.5, 35.2, 2, {}); g.mrect(116, 43, 125, 50, '#E1F4FA', NAVY, 0.25).mtext('Water tank', 120.5, 46.9, 2, {}).mtext('90 m³', 120.5, 45, 2, {}); g.mrect(116, 53, 125, 58, '#F1F2F4', NAVY, 0.25).mtext('Oxygen', 120.5, 56, 2, {}).mtext('+ gas plant', 120.5, 54.2, 2, {}); 
@@ -299,6 +300,7 @@ for (const f of B.floors) {
 }
 
 require('./systems')({ Sheet, sheet, sheets, grid, plan, label, wrap, dim, tree, flow, power, DIRTY, C: { NAVY, TEAL, DEEP, MUTED, RED, BLUE, AMBER, LINE, FILL } });
+require('./climate-sheets')({ sheet, sheets, grid, plan, label, power, C: { NAVY, TEAL, DEEP, MUTED, RED, BLUE, AMBER, LINE, FILL } });
 require('./design-sheets')({ sheet, sheets, grid, plan, label, wrap, dim, garden, lattice, hatchMark, C: { NAVY, TEAL, DEEP, MUTED, RED, BLUE, AMBER, LINE, FILL } });
 
 for (const s of sheets) { const p = path.join(OUT, s.dir); fs.mkdirSync(p, { recursive: true }); s.file = path.join(p, `${s.no}_${s.title.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.svg`); fs.writeFileSync(s.file, s.svg()); }

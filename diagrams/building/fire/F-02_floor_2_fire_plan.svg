@@ -22,7 +22,9 @@
 <rect x="131.8" y="64" width="9.8" height="11.8" fill="#FDF3E1" stroke="none" stroke-width="0" />
 <rect x="141.6" y="64" width="8.4" height="11.8" fill="#FDF3E1" stroke="none" stroke-width="0" />
 <rect x="122" y="50" width="28" height="14" fill="#FDF3E1" stroke="none" stroke-width="0" />
-<rect x="150" y="50" width="28" height="25.8" fill="#FDF3E1" stroke="none" stroke-width="0" />
+<rect x="150" y="64" width="28" height="11.8" fill="#FDF3E1" stroke="none" stroke-width="0" />
+<rect x="150" y="50" width="14" height="14" fill="#FDF3E1" stroke="none" stroke-width="0" />
+<rect x="164" y="50" width="14" height="14" fill="#FDF3E1" stroke="none" stroke-width="0" />
 <rect x="178" y="50" width="28" height="25.8" fill="#E6F1FB" stroke="none" stroke-width="0" />
 <rect x="206" y="50" width="28" height="25.8" fill="#E6F1FB" stroke="none" stroke-width="0" />
 <rect x="234" y="50" width="28" height="25.8" fill="#E6F1FB" stroke="none" stroke-width="0" />
@@ -35,7 +37,8 @@
 <rect x="216" y="132.2" width="9.2" height="25.8" fill="#E6F1FB" stroke="none" stroke-width="0" />
 <rect x="225.2" y="132.2" width="8.8" height="25.8" fill="#E6F1FB" stroke="none" stroke-width="0" />
 <rect x="234" y="132.2" width="28" height="25.8" fill="#E6F1FB" stroke="none" stroke-width="0" />
-<rect x="262" y="132.2" width="21.2" height="25.8" fill="#E6F1FB" stroke="none" stroke-width="0" />
+<rect x="262" y="132.2" width="21.2" height="15.4" fill="#E6F1FB" stroke="none" stroke-width="0" />
+<rect x="262" y="147.6" width="21.2" height="10.4" fill="#E6F1FB" stroke="none" stroke-width="0" />
 <rect x="283.2" y="132.2" width="34.8" height="25.8" fill="#E6F1FB" stroke="none" stroke-width="0" />
 <line x1="38" y1="37" x2="38" y2="170.8" stroke="#9AA3AE" stroke-width="0.12" stroke-dasharray="3 1 0.6 1"/>
 <circle cx="38" cy="34.4" r="2.6" fill="#fff" stroke="#091420" stroke-width="0.15" />
@@ -202,8 +205,8 @@
 <line x1="92.8" y1="75.8" x2="116.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="120.8" y1="75.8" x2="124.8" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="128.8" y1="75.8" x2="134.2" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="139.4" y1="75.8" x2="160.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="167.6" y1="75.8" x2="191" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="139.4" y1="75.8" x2="153.2" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="174.8" y1="75.8" x2="191" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="197" y1="75.8" x2="223" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="229" y1="75.8" x2="237.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="242.6" y1="75.8" x2="263.4" y2="75.8" stroke="#8E97A2" stroke-width="0.45"/>
@@ -225,8 +228,8 @@
 <line x1="213.2" y1="132.2" x2="218.4" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="222.8" y1="132.2" x2="227.6" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="231.6" y1="132.2" x2="256.8" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="260.8" y1="132.2" x2="269" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="276.2" y1="132.2" x2="284.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="260.8" y1="132.2" x2="264.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="281" y1="132.2" x2="284.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="288.6" y1="132.2" x2="318" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="133.4" y1="120.8" x2="256" y2="120.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="260" y1="120.8" x2="278.6" y2="120.8" stroke="#8E97A2" stroke-width="0.45"/>
@@ -252,12 +255,15 @@
 <line x1="38" y1="50" x2="318" y2="50" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="122" y1="64" x2="134.2" y2="64" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="139.4" y1="64" x2="144" y2="64" stroke="#8E97A2" stroke-width="0.45"/>
-<line x1="148" y1="64" x2="150" y2="64" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="148" y1="64" x2="159.2" y2="64" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="163.6" y1="64" x2="173.2" y2="64" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="177.6" y1="64" x2="178" y2="64" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="131.8" y1="75.8" x2="131.8" y2="64" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="141.6" y1="75.8" x2="141.6" y2="64" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="150" y1="75.8" x2="150" y2="50" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="178" y1="158" x2="178" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="178" y1="75.8" x2="178" y2="50" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="164" y1="64" x2="164" y2="50" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="206" y1="158" x2="206" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="206" y1="75.8" x2="206" y2="50" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="234" y1="158" x2="234" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
@@ -267,6 +273,8 @@
 <line x1="290" y1="84.8" x2="318" y2="84.8" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="216" y1="158" x2="216" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="225.2" y1="158" x2="225.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="262" y1="147.6" x2="278.8" y2="147.6" stroke="#8E97A2" stroke-width="0.45"/>
+<line x1="282.8" y1="147.6" x2="283.2" y2="147.6" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="283.2" y1="158" x2="283.2" y2="132.2" stroke="#8E97A2" stroke-width="0.45"/>
 <line x1="38" y1="119.6" x2="38" y2="105.2" stroke="#fff" stroke-width="0.3"/>
 <line x1="38" y1="119.6" x2="38" y2="105.2" stroke="#8E97A2" stroke-width="0.2"/>
@@ -290,8 +298,6 @@
 <line x1="100.8" y1="50" x2="115.2" y2="50" stroke="#8E97A2" stroke-width="0.2"/>
 <line x1="128.8" y1="50" x2="143.2" y2="50" stroke="#fff" stroke-width="0.3"/>
 <line x1="128.8" y1="50" x2="143.2" y2="50" stroke="#8E97A2" stroke-width="0.2"/>
-<line x1="156.8" y1="50" x2="171.2" y2="50" stroke="#fff" stroke-width="0.3"/>
-<line x1="156.8" y1="50" x2="171.2" y2="50" stroke="#8E97A2" stroke-width="0.2"/>
 <line x1="184.8" y1="50" x2="199.2" y2="50" stroke="#fff" stroke-width="0.3"/>
 <line x1="184.8" y1="50" x2="199.2" y2="50" stroke="#8E97A2" stroke-width="0.2"/>
 <line x1="212.8" y1="50" x2="227.2" y2="50" stroke="#fff" stroke-width="0.3"/>
@@ -318,8 +324,6 @@
 <line x1="227.2" y1="158" x2="232" y2="158" stroke="#8E97A2" stroke-width="0.2"/>
 <line x1="240.8" y1="158" x2="255.2" y2="158" stroke="#fff" stroke-width="0.3"/>
 <line x1="240.8" y1="158" x2="255.2" y2="158" stroke="#8E97A2" stroke-width="0.2"/>
-<line x1="265.4" y1="158" x2="279.8" y2="158" stroke="#fff" stroke-width="0.3"/>
-<line x1="265.4" y1="158" x2="279.8" y2="158" stroke="#8E97A2" stroke-width="0.2"/>
 <line x1="162" y1="120.8" x2="174" y2="120.8" stroke="#fff" stroke-width="0.3"/>
 <line x1="162" y1="120.8" x2="174" y2="120.8" stroke="#8E97A2" stroke-width="0.2"/>
 <line x1="162" y1="87.2" x2="174" y2="87.2" stroke="#fff" stroke-width="0.3"/>
@@ -470,11 +474,13 @@
 <circle cx="129" cy="57" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
 <circle cx="143" cy="57" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
 <rect x="137.6" y="59.8" width="1.2" height="1.2" fill="#F3D9F7" stroke="#7B3FC4" stroke-width="0.2" />
-<circle cx="157" cy="69.35" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
-<circle cx="157" cy="56.45" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
-<circle cx="171" cy="69.35" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
-<circle cx="171" cy="56.45" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
-<rect x="165.6" y="65.7" width="1.2" height="1.2" fill="#F3D9F7" stroke="#7B3FC4" stroke-width="0.2" />
+<circle cx="157" cy="69.9" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
+<circle cx="171" cy="69.9" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
+<rect x="165.6" y="72.7" width="1.2" height="1.2" fill="#F3D9F7" stroke="#7B3FC4" stroke-width="0.2" />
+<circle cx="157" cy="53.6" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
+<rect x="158.6" y="59.8" width="1.2" height="1.2" fill="#F3D9F7" stroke="#7B3FC4" stroke-width="0.2" />
+<circle cx="171" cy="53.6" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
+<rect x="172.6" y="59.8" width="1.2" height="1.2" fill="#F3D9F7" stroke="#7B3FC4" stroke-width="0.2" />
 <circle cx="185" cy="69.35" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
 <circle cx="185" cy="56.45" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
 <circle cx="199" cy="69.35" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
@@ -538,11 +544,12 @@
 <circle cx="255" cy="151.55" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
 <circle cx="255" cy="138.65" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
 <rect x="249.6" y="147.9" width="1.2" height="1.2" fill="#F3D9F7" stroke="#7B3FC4" stroke-width="0.2" />
-<circle cx="267.3" cy="151.55" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
-<circle cx="267.3" cy="138.65" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
-<circle cx="277.9" cy="151.55" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
-<circle cx="277.9" cy="138.65" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
-<rect x="274.2" y="147.9" width="1.2" height="1.2" fill="#F3D9F7" stroke="#7B3FC4" stroke-width="0.2" />
+<circle cx="267.3" cy="139.9" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
+<circle cx="277.9" cy="139.9" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
+<rect x="274.2" y="142.7" width="1.2" height="1.2" fill="#F3D9F7" stroke="#7B3FC4" stroke-width="0.2" />
+<circle cx="267.3" cy="152.8" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
+<circle cx="277.9" cy="152.8" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
+<rect x="274.2" y="154.6" width="1.2" height="1.2" fill="#F3D9F7" stroke="#7B3FC4" stroke-width="0.2" />
 <circle cx="289" cy="151.55" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
 <circle cx="289" cy="138.65" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
 <circle cx="300.6" cy="151.55" r="0.5" fill="#fff" stroke="#2559C7" stroke-width="0.25" />
@@ -560,6 +567,16 @@
 <polyline points="260,120.8 266,120.8" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
 <polyline points="266,120.8 266,87.2" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
 <polyline points="254,120.8 254,87.2" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="150,50 164,50" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="150,64 159.2,64" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="163.6,64 164,64" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="150,64 150,50" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="164,64 164,50" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="164,50 178,50" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="164,64 173.2,64" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="177.6,64 178,64" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="178,64 178,50" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="164,64 164,50" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
 <polyline points="122,158 122,132.2" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
 <polyline points="122,132.2 141.8,132.2" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
 <polyline points="147,132.2 178,132.2" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
@@ -570,6 +587,11 @@
 <polyline points="225.2,158 234,158" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
 <polyline points="234,158 234,132.2" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
 <polyline points="225.2,158 225.2,132.2" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="262,158 283.2,158" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="262,158 262,147.6" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="262,147.6 278.8,147.6" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="282.8,147.6 283.2,147.6" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
+<polyline points="283.2,158 283.2,147.6" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
 <polyline points="283.2,132.2 284.2,132.2" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
 <polyline points="288.6,132.2 318,132.2" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
 <polyline points="318,158 318,132.2" fill="none" stroke="#A86400" stroke-width="0.6" stroke-linejoin="round" />
@@ -627,7 +649,10 @@
 <text x="136.7" y="70.3" font-size="1.8" fill="#2B333C" text-anchor="middle">Anteroom</text>
 <text x="145.8" y="70.3" font-size="1.8" fill="#2B333C" text-anchor="middle">Ensuite</text>
 <text x="136" y="57.6" font-size="1.8" fill="#2B333C" text-anchor="middle">Isolation room</text>
-<text x="164" y="63.5" font-size="1.8" fill="#2B333C" text-anchor="middle">ICU nurse station</text>
+<text x="164" y="70.5" font-size="1.8" fill="#2B333C" text-anchor="middle">ICU nurse station</text>
+<text x="157" y="57.6" font-size="1.8" fill="#2B333C" text-anchor="middle">Drug room ICU</text>
+<text x="171" y="57.6" font-size="1.8" fill="#2B333C" text-anchor="middle">Supply store</text>
+<text x="171" y="59.7" font-size="1.8" fill="#2B333C" text-anchor="middle">ICU</text>
 <text x="192" y="63.5" font-size="1.8" fill="#2B333C" text-anchor="middle">B-201</text>
 <text x="220" y="63.5" font-size="1.8" fill="#2B333C" text-anchor="middle">B-202</text>
 <text x="248" y="63.5" font-size="1.8" fill="#2B333C" text-anchor="middle">B-203 bay A</text>
@@ -643,10 +668,11 @@
 <text x="229.6" y="145.5" font-size="1.8" fill="#2B333C" text-anchor="middle">Drug</text>
 <text x="229.6" y="147.6" font-size="1.8" fill="#2B333C" text-anchor="middle">room</text>
 <text x="248" y="145.7" font-size="1.8" fill="#2B333C" text-anchor="middle">Doctors on call</text>
-<text x="272.6" y="145.7" font-size="1.8" fill="#2B333C" text-anchor="middle">Ward nurse station</text>
+<text x="272.6" y="140.5" font-size="1.8" fill="#2B333C" text-anchor="middle">Ward nurse station</text>
+<text x="272.6" y="153.4" font-size="1.8" fill="#2B333C" text-anchor="middle">Supply store B</text>
 <text x="300.6" y="145.7" font-size="1.8" fill="#2B333C" text-anchor="middle">Equipment store</text>
-<rect x="160.7" y="75.3" width="2.6" height="2.6" fill="#C9353A" stroke="#fff" stroke-width="0.2" />
-<text x="162" y="77.4" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">H</text>
+<rect x="150.5" y="75.3" width="2.6" height="2.6" fill="#C9353A" stroke="#fff" stroke-width="0.2" />
+<text x="151.8" y="77.4" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">H</text>
 <rect x="241.5" y="75.3" width="2.6" height="2.6" fill="#C9353A" stroke="#fff" stroke-width="0.2" />
 <text x="242.8" y="77.4" font-size="2.1" fill="#fff" text-anchor="middle" font-weight="700">H</text>
 <rect x="160.7" y="130.1" width="2.6" height="2.6" fill="#C9353A" stroke="#fff" stroke-width="0.2" />
@@ -691,7 +717,7 @@
 <text x="89" y="203" font-size="2.1" fill="#091420" text-anchor="start">4 m apart</text>
 <rect x="14" y="204" width="98" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
 <text x="15" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">Smoke detectors</text>
-<text x="65" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">51</text>
+<text x="65" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">54</text>
 <text x="89" y="206.6" font-size="2.1" fill="#091420" text-anchor="start">9 m apart</text>
 <rect x="14" y="182" width="98" height="25.6" fill="none" stroke="#C9D0D8" stroke-width="0.15" />
 <text x="14" y="216" font-size="2.3" fill="#091420" text-anchor="start">The way is measured round the walls, from the farthest corner of the farthest room.</text>
@@ -719,12 +745,13 @@
 <text x="232" y="178" font-size="3.4" fill="#091420" text-anchor="start" font-weight="700">Notes</text>
 <text x="232" y="184" font-size="2.3" fill="#091420" text-anchor="start">Doors in the smoke barrier stand open on magnets</text>
 <text x="232" y="187.9" font-size="2.3" fill="#091420" text-anchor="start">and close by themselves when the alarm starts.</text>
-<text x="232" y="191.8" font-size="2.3" fill="#091420" text-anchor="start">Doors in fire walls have closers and smoke seals.</text>
-<text x="232" y="195.7" font-size="2.3" fill="#091420" text-anchor="start">Dampers close the ducts at every fire wall</text>
-<text x="232" y="199.6" font-size="2.3" fill="#091420" text-anchor="start">and smoke barrier.</text>
-<text x="232" y="203.5" font-size="2.3" fill="#091420" text-anchor="start">Exit signs have their own battery.</text>
-<text x="232" y="207.4" font-size="2.3" fill="#091420" text-anchor="start">The limits come from international codes.</text>
-<text x="232" y="211.3" font-size="2.3" fill="#091420" text-anchor="start">The civil defence must check the design.</text>
+<text x="232" y="191.8" font-size="2.3" fill="#091420" text-anchor="start">S: room door in the barrier, closes by itself.</text>
+<text x="232" y="195.7" font-size="2.3" fill="#091420" text-anchor="start">Doors in fire walls have closers and smoke seals.</text>
+<text x="232" y="199.6" font-size="2.3" fill="#091420" text-anchor="start">Dampers close the ducts at every fire wall</text>
+<text x="232" y="203.5" font-size="2.3" fill="#091420" text-anchor="start">and smoke barrier.</text>
+<text x="232" y="207.4" font-size="2.3" fill="#091420" text-anchor="start">Exit signs have their own battery.</text>
+<text x="232" y="211.3" font-size="2.3" fill="#091420" text-anchor="start">The limits come from international codes.</text>
+<text x="232" y="215.2" font-size="2.3" fill="#091420" text-anchor="start">The civil defence must check the design.</text>
 <rect x="244" y="236" width="20" height="1.4" fill="#091420" stroke="#091420" stroke-width="0.15" />
 <rect x="264" y="236" width="20" height="1.4" fill="#fff" stroke="#091420" stroke-width="0.15" />
 <rect x="284" y="236" width="20" height="1.4" fill="#091420" stroke="#091420" stroke-width="0.15" />
@@ -735,9 +762,9 @@
 <text x="304" y="240.4" font-size="2" fill="#091420" text-anchor="middle">15</text>
 <text x="324" y="240.4" font-size="2" fill="#091420" text-anchor="middle">20</text>
 <text x="327" y="240.4" font-size="2" fill="#091420" text-anchor="start">m</text>
-<line x1="324.6" y1="264.62" x2="321" y2="266.37" stroke="#007A66" stroke-width="0.5"/>
-<path d="M0 -11 L1.3 -8.4 L-1.3 -8.4 Z" fill="#007A66" transform="translate(330 262) rotate(244.09)"/>
-<text x="330" y="272.4" font-size="2.1" fill="#007A66" text-anchor="middle" font-weight="700">Qibla 244°</text>
+<line x1="324.64" y1="264.7" x2="321.07" y2="266.5" stroke="#007A66" stroke-width="0.5"/>
+<path d="M0 -11 L1.3 -8.4 L-1.3 -8.4 Z" fill="#007A66" transform="translate(330 262) rotate(243.24)"/>
+<text x="330" y="272.4" font-size="2.1" fill="#007A66" text-anchor="middle" font-weight="700">Qibla 243°</text>
 <circle cx="330" cy="262" r="6" fill="none" stroke="#091420" stroke-width="0.15" />
 <path d="M330 256.5 L332 265 L330 263.4 L328 265 Z" fill="#091420"/>
 <text x="330" y="254.8" font-size="3" fill="#091420" text-anchor="middle" font-weight="700">N</text><rect x="6" y="6" width="408" height="285" fill="none" stroke="#091420" stroke-width="0.6" />
@@ -755,7 +782,7 @@
 <text x="350" y="100" font-size="2.2" fill="#5B6470" text-anchor="start">Units</text>
 <text x="350" y="104.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">Metres, unless noted</text>
 <text x="350" y="113" font-size="2.2" fill="#5B6470" text-anchor="start">Date</text>
-<text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-29</text>
+<text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-31</text>
 <line x1="346" y1="126" x2="414" y2="126" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="131.5" font-size="2.2" fill="#5B6470" text-anchor="start">Key plan</text>
 <rect x="350" y="133.64" width="47.6" height="18.36" fill="#CFF3EB" stroke="#091420" stroke-width="0.2" />
@@ -788,6 +815,11 @@
 <text x="354" y="218.4" font-size="2.3" fill="#091420" text-anchor="start">open against the side wall</text>
 <text x="350" y="224.2" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">7</text>
 <text x="354" y="224.2" font-size="2.3" fill="#091420" text-anchor="start">Logo on the south wall: sheet A-04</text>
+<text x="350" y="230" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">8</text>
+<text x="354" y="230" font-size="2.3" fill="#091420" text-anchor="start">Architect's review: dressing room at</text>
+<text x="354" y="233.4" font-size="2.3" fill="#091420" text-anchor="start">the emergency, fewer windows, visitor</text>
+<text x="354" y="236.8" font-size="2.3" fill="#091420" text-anchor="start">WC, open nurse stations; solar power</text>
+<text x="354" y="240.2" font-size="2.3" fill="#091420" text-anchor="start">and climate: 32 sheets</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>

@@ -252,10 +252,10 @@ addEventListener('message', (e) => {
 
 /* ---------- Building ---------- */
 frame('model', 'Interactive 3D model of the hospital', () => 'diagrams/building/3d/?embed', 900);
-const SHEETS = { Architectural: ['architectural', { Cover: 'A-00_cover_and_list_of_sheets', 'Floor 1': 'A-01_floor_1_plan', 'Floor 2': 'A-02_floor_2_plan', 'Floor 3': 'A-03_floor_3_plan', 'Elevation and section': 'A-04_south_elevation_and_section', Roof: 'A-05_roof_plan', 'Wall and ceiling': 'A-06_wall_section_and_ceiling_space', 'Window screens': 'A-07_screens_on_the_sunny_sides', 'Courtyard garden': 'A-08_courtyard_garden' }],
+const SHEETS = { Architectural: ['architectural', { Cover: 'A-00_cover_and_list_of_sheets', 'Floor 1': 'A-01_floor_1_plan', 'Floor 2': 'A-02_floor_2_plan', 'Floor 3': 'A-03_floor_3_plan', 'Elevation and section': 'A-04_south_elevation_and_section', Roof: 'A-05_roof_plan', 'Wall and ceiling': 'A-06_wall_section_and_ceiling_space', 'Window screens': 'A-07_screens_on_the_sunny_sides', 'Courtyard garden': 'A-08_courtyard_garden', Climate: 'A-09_climate_heat_humidity_wind_and_sound' }],
   Ways: ['routes', { 'Floor 1': 'R-01_floor_1_ways_of_people_and_goods', 'Floor 2': 'R-02_floor_2_ways_of_people_and_goods', 'Floor 3': 'R-03_floor_3_ways_of_people_and_goods' }],
   Structural: ['structural', { Foundations: 'S-01_foundation_plan', 'Floor framing': 'S-02_floor_framing_floors_2_3_and_roof' }],
-  Electrical: ['electrical', { 'Floor 1': 'E-01_floor_1_lighting_and_power', 'Floor 2': 'E-02_floor_2_lighting_and_power', 'Floor 3': 'E-03_floor_3_lighting_and_power', 'Single line': 'E-04_electrical_single_line_diagram' }],
+  Electrical: ['electrical', { 'Floor 1': 'E-01_floor_1_lighting_and_power', 'Floor 2': 'E-02_floor_2_lighting_and_power', 'Floor 3': 'E-03_floor_3_lighting_and_power', 'Single line': 'E-04_electrical_single_line_diagram', 'Solar power': 'E-05_solar_power' }],
   Mechanical: ['mechanical', { 'Floor 1': 'M-01_floor_1_air_conditioning_water_and_gases', 'Floor 2': 'M-02_floor_2_air_conditioning_water_and_gases', 'Floor 3': 'M-03_floor_3_air_conditioning_water_and_gases', 'Medical gas': 'M-04_medical_gas_diagram' }],
   Civil: ['civil', { 'Site, levels and drainage': 'C-01_site_plan_levels_and_drainage' }],
   Network: ['network', { 'Floor 1': 'N-01_floor_1_network_plan', 'Floor 2': 'N-02_floor_2_network_plan', 'Floor 3': 'N-03_floor_3_network_plan', Riser: 'N-04_network_riser_diagram' }],

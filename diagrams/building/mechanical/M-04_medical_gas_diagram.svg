@@ -131,8 +131,8 @@
 <text x="191" y="144" font-size="2.3" fill="#091420" text-anchor="middle" font-weight="700">Emergency bays</text>
 <text x="191" y="148" font-size="2" fill="#5B6470" text-anchor="middle">4 places, 2 valve sets with alarm</text>
 <rect x="222" y="140" width="52" height="11.5" fill="#fff" stroke="#091420" stroke-width="0.3" rx="0.8"/>
-<text x="248" y="144" font-size="2.3" fill="#091420" text-anchor="middle" font-weight="700">Triage and treatment room</text>
-<text x="248" y="148" font-size="2" fill="#5B6470" text-anchor="middle">2 rooms, 1 valve set with alarm</text>
+<text x="248" y="144" font-size="2.3" fill="#091420" text-anchor="middle" font-weight="700">Triage and dressing room</text>
+<text x="248" y="148" font-size="2" fill="#5B6470" text-anchor="middle">3 rooms, 1 valve set with alarm</text>
 <rect x="279" y="140" width="52" height="11.5" fill="#fff" stroke="#091420" stroke-width="0.3" rx="0.8"/>
 <text x="305" y="144" font-size="2.3" fill="#091420" text-anchor="middle" font-weight="700">Rooms A-101 to A-104</text>
 <text x="305" y="148" font-size="2" fill="#5B6470" text-anchor="middle">6 beds, 1 valve set with alarm</text>
@@ -187,14 +187,14 @@
 <text x="149" y="206.2" font-size="2.1" fill="#091420" text-anchor="start">32</text>
 <text x="164" y="206.2" font-size="2.1" fill="#091420" text-anchor="start">2</text>
 <text x="15" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">1</text>
-<text x="26" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">Triage and treatment room</text>
-<text x="70" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">2</text>
+<text x="26" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">Triage and dressing room</text>
+<text x="70" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">3</text>
 <text x="84" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">1</text>
 <text x="97" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">-</text>
 <text x="110" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">-</text>
 <text x="123" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">1</text>
 <text x="136" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">-</text>
-<text x="149" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">4</text>
+<text x="149" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">6</text>
 <text x="164" y="209.8" font-size="2.1" fill="#091420" text-anchor="start">1</text>
 <rect x="14" y="210.8" width="167" height="3.6" fill="#F4F6F8" stroke="none" stroke-width="0" />
 <text x="15" y="213.4" font-size="2.1" fill="#091420" text-anchor="start">1</text>
@@ -273,12 +273,12 @@
 <text x="15" y="238.6" font-size="2.1" fill="#091420" text-anchor="start"></text>
 <text x="26" y="238.6" font-size="2.1" fill="#091420" text-anchor="start">Outlets in the building</text>
 <text x="70" y="238.6" font-size="2.1" fill="#091420" text-anchor="start"></text>
-<text x="84" y="238.6" font-size="2.1" fill="#091420" text-anchor="start">68</text>
+<text x="84" y="238.6" font-size="2.1" fill="#091420" text-anchor="start">69</text>
 <text x="97" y="238.6" font-size="2.1" fill="#091420" text-anchor="start">28</text>
 <text x="110" y="238.6" font-size="2.1" fill="#091420" text-anchor="start">4</text>
-<text x="123" y="238.6" font-size="2.1" fill="#091420" text-anchor="start">56</text>
+<text x="123" y="238.6" font-size="2.1" fill="#091420" text-anchor="start">57</text>
 <text x="136" y="238.6" font-size="2.1" fill="#091420" text-anchor="start">4</text>
-<text x="149" y="238.6" font-size="2.1" fill="#091420" text-anchor="start">160</text>
+<text x="149" y="238.6" font-size="2.1" fill="#091420" text-anchor="start">162</text>
 <text x="164" y="238.6" font-size="2.1" fill="#091420" text-anchor="start">17</text>
 <rect x="14" y="196" width="167" height="43.6" fill="none" stroke="#C9D0D8" stroke-width="0.15" />
 <text x="192" y="192" font-size="3.4" fill="#091420" text-anchor="start" font-weight="700">Lines</text>
@@ -314,7 +314,7 @@
 <text x="350" y="100" font-size="2.2" fill="#5B6470" text-anchor="start">Units</text>
 <text x="350" y="104.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">Metres, unless noted</text>
 <text x="350" y="113" font-size="2.2" fill="#5B6470" text-anchor="start">Date</text>
-<text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-29</text>
+<text x="350" y="117.2" font-size="2.9" fill="#091420" text-anchor="start" font-weight="700">2026-12-31</text>
 <line x1="346" y1="126" x2="414" y2="126" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="131.5" font-size="2.2" fill="#5B6470" text-anchor="start">Key plan</text>
 <rect x="350" y="133.64" width="47.6" height="18.36" fill="#CFF3EB" stroke="#091420" stroke-width="0.2" />
@@ -347,6 +347,11 @@
 <text x="354" y="218.4" font-size="2.3" fill="#091420" text-anchor="start">open against the side wall</text>
 <text x="350" y="224.2" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">7</text>
 <text x="354" y="224.2" font-size="2.3" fill="#091420" text-anchor="start">Logo on the south wall: sheet A-04</text>
+<text x="350" y="230" font-size="2.5" fill="#091420" text-anchor="start" font-weight="700">8</text>
+<text x="354" y="230" font-size="2.3" fill="#091420" text-anchor="start">Architect's review: dressing room at</text>
+<text x="354" y="233.4" font-size="2.3" fill="#091420" text-anchor="start">the emergency, fewer windows, visitor</text>
+<text x="354" y="236.8" font-size="2.3" fill="#091420" text-anchor="start">WC, open nurse stations; solar power</text>
+<text x="354" y="240.2" font-size="2.3" fill="#091420" text-anchor="start">and climate: 32 sheets</text>
 <line x1="346" y1="250" x2="414" y2="250" stroke="#C9D0D8" stroke-width="0.2"/>
 <text x="350" y="255.5" font-size="2.3" fill="#091420" text-anchor="start">Student concept design. Not for construction.</text>
 <text x="350" y="259" font-size="2.3" fill="#091420" text-anchor="start">A licensed engineer must check it before any use.</text>

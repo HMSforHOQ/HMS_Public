@@ -26,8 +26,9 @@ function furnish(m) {
     for (let i = 0; i < n; i++) { const x = m.x0 + 0.9 + i * 3; add('desk', x, north ? m.y1 - 2 : Math.max(m.y0 + 1.2, 1.2), 1.6, 0.8); add('chair', x + 0.5, (north ? m.y1 - 2 : Math.max(m.y0 + 1.2, 1.2)) + 0.95, 0.5, 0.5, 0.45); }
   }
   if (m.name === 'Pharmacy') for (let i = 0; i < 3; i++) add('shelf', m.x0 + 0.5 + i * 1.3, m.y0 + 1.6, 0.4, 2.2, 1.9);
-  if (/nurse station|Nurse station/.test(m.name)) { const y = north ? m.y0 + 1.6 : m.y1 - 2.2; add('counter', cx - 2.2, y, 4.4, 0.6, 1.05); add('chair', cx - 1.2, north ? y + 0.9 : y - 0.8, 0.5, 0.5, 0.45); add('chair', cx + 0.6, north ? y + 0.9 : y - 0.8, 0.5, 0.5, 0.45); }
-  if (/store|Store|utility|Drug room|Blood|Linen|Sterile|Waste/.test(m.name)) for (let x = m.x0 + 0.6; x < m.x1 - 1.2 && o.length < 8; x += 2) add('shelf', x, north ? m.y1 - 2.6 : m.y0 + 0.5, 0.5, Math.min(2, h - 2), 1.9);
+  if (/nurse station|Nurse station/.test(m.name)) { const y = north ? m.y0 + 0.9 : m.y1 - 1.5, l = Math.min(4.4, w - 2.2); add('counter', cx - l / 2, y, l, 0.6, 1.05); add('chair', cx - 1.2, north ? y + 0.9 : y - 0.8, 0.5, 0.5, 0.45); add('chair', cx + 0.6, north ? y + 0.9 : y - 0.8, 0.5, 0.5, 0.45); }
+  // Long narrow stores have their door near the west corner, so the shelf stands along the east wall.
+  if (/store|Store|utility|Drug room|Blood|Linen|Sterile|Waste/.test(m.name)) for (let x = m.x0 + 0.6; x < m.x1 - 1.2 && o.length < 8; x += 2) add('shelf', w < 3.2 && h > 7 ? m.x1 - 0.65 : x, north ? m.y1 - 2.6 : m.y0 + 0.5, 0.5, Math.min(2, h - 2), 1.9);
   if (m.name === 'Dirty utility') { add('scanner', m.x1 - 0.9, m.y0 + 3, 0.7, 0.7, 1.4); add('basin', m.x1 - 0.8, m.y0 + 4, 0.6, 0.5, 0.9); }
   if (m.name === 'Cleaner room') { add('shelf', m.x0 + 0.3, m.y1 - 0.8, 1.6, 0.5, 1.9); add('basin', m.x0 + 0.25, m.y0 + 1.1, 0.5, 0.5, 0.6); }
   if (m.name === 'Anteroom') { add('basin', m.x0 + 0.2, m.y0 + 1.4, 0.4, 0.5, 0.85); add('cart', m.x1 - 0.6, m.y0 + 1.2, 0.4, 0.9, 1.3); }
@@ -40,7 +41,10 @@ function furnish(m) {
   if (m.id === 'F1-LOB') add('counter', 5.2, 12.5, 4.4, 0.7, 1.1);
   if (m.name === 'Cafe') { add('counter', m.x0 + 0.8, m.y0 + 0.8, 5, 0.7, 1.05); for (let i = 0; i < 3; i++) add('table', m.x0 + 1 + i * 2, 3.6, 0.8, 0.8); }
   if (m.name === 'Laboratory') for (let i = 0; i < 3; i++) add('bench', m.x0 + 1.2 + i * 4.3, 1, 3.2, 0.9, 0.9);
-  if (m.name === 'Radiology') { add('scanner', m.x0 + 2, 1.6, 2, 2, 1.8); add('couch', m.x0 + 4, 2.2, 2.2, 0.7, 0.9); add('scanner', m.x0 + 9, 1.4, 1.6, 1.4, 2); }
+  if (m.name === 'Radiology') { add('scanner', m.x0 + 1, 1.2, 2, 2, 1.8); add('couch', m.x0 + 3, 1.85, 2.2, 0.7, 0.9); add('desk', m.x0 + 4.7, 4.4, 1.6, 0.8); }
+  if (m.id === 'F1-TRE') { add('couch', m.x0 + 3.6, 0.4, 0.8, 1.9, 0.7); add('shelf', m.x1 - 2.2, m.y1 - 0.7, 1.2, 0.5, 1.9); add('cart', m.x0 + 4.7, 0.5, 0.6, 0.6, 1); }   // second couch, cabinet with sterile sets, dressing cart
+  if (/^WC/.test(m.name)) for (let i = 0; i < 3; i++) { add('wc', m.x0 + 0.2, m.y1 - 0.9 - i * 1.2, 0.6, 0.4, 0.45); if (i < 2) add('basin', m.x1 - 0.55, m.y0 + 2 + i * 0.8, 0.4, 0.5, 0.85); }
+  if (/^Accessible WC/.test(m.name)) { add('wc', m.x0 + 0.9, m.y1 - 0.8, 0.4, 0.6, 0.45); add('basin', m.x0 + 0.15, m.y0 + 3, 0.4, 0.5, 0.85); add('couch', m.x0 + 0.15, m.y0 + 1.1, 0.6, 1.3, 0.85); }
   if (/Server|Network/.test(m.name)) { add('rack', m.id === 'K15' ? 54.9 : 57.7, 11.9, 0.7, 5.4, 2); if (m.id === 'K15') add('rack', 57.7, 14, 0.7, 3, 2); }
   if (m.name === 'Electrical room') { add('rack', m.x0 + 1, m.y1 - 1, 4.5, 0.6, 2); add('scanner', m.x0 + 1, m.y0 + 0.5, 2.4, 1.1, 1.5); }
   if (m.wet) for (let i = 0; i < m.wet; i++) { add('wc', m.x0 + 2 + i * 1.05, m.y1 - 0.8, 0.4, 0.6, 0.45); if (i < 3) add('basin', m.x0 + 2 + i * 1.05, m.y0 + 0.2, 0.5, 0.4, 0.85); }

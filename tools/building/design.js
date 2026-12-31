@@ -3,7 +3,7 @@ const B = require('./building');
 const rad = Math.PI / 180;
 
 // ---------- Site: an example place, only used for the sun and for the direction of prayer ----------
-const SITE = { name: 'Dammam (example site)', lat: 26.43, lon: 50.10 }, KAABA = { lat: 21.4225, lon: 39.8262 };
+const SITE = { name: 'Qatif (example site)', lat: 26.56, lon: 50.01 }, KAABA = { lat: 21.4225, lon: 39.8262 };
 /** Direction of prayer in degrees from north, clockwise (great circle). */
 const qibla = (() => { const a = SITE.lat * rad, b = KAABA.lat * rad, d = (KAABA.lon - SITE.lon) * rad; return (Math.atan2(Math.sin(d) * Math.cos(b), Math.cos(a) * Math.sin(b) - Math.sin(a) * Math.cos(b) * Math.cos(d)) / rad + 360) % 360; })();
 /** Height and direction of the sun, solar time. */
